@@ -1,0 +1,541 @@
+name: lab-run-2
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full | part2 | part4 | offline'
+        required: false
+        default: 'full'
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 00 kvm gate
+        run: |
+          set +e
+          echo "### kvm"; ls -l /dev/kvm 2>&1; egrep -c '(vmx|svm)' /proc/cpuinfo
+          if [ ! -e /dev/kvm ]; then echo "### NO KVM on this runner"; exit 1; fi
+          test -r /dev/kvm -a -w /dev/kvm || { echo "### /dev/kvm not usable"; exit 1; }
+
+      - name: 01 host prep
+        run: |
+          set +e
+          mkdir -p out screenshots artifacts/pcaps artifacts/ids/Part2_Online artifacts/ids/Part3_Offline artifacts/ids/Part4_Custom
+          {
+            echo "### before"; df -h /
+            sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/.ghcup /usr/lib/jvm
+            sudo apt-get clean
+            echo "### swap"
+            sudo swapoff -a || true; sudo rm -f /swapfile
+            sudo dd if=/dev/zero of=/swapfile bs=1M count=6144 status=none
+            sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null && sudo swapon /swapfile
+            free -m
+            export DEBIAN_FRONTEND=noninteractive
+            sudo apt-get update -qq
+            sudo apt-get install -y linux-headers-$(uname -r) p7zip-full qemu-utils cloud-image-utils sshpass curl xvfb xterm x11-utils imagemagick xdotool openbox nbd-client unzip tshark netcat-openbsd
+            echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
+            sudo apt-get install -y wireshark
+            wireshark --version | head -2
+            curl -fsSL https://www.virtualbox.org/download/oracle_vbox_2016.asc -o /tmp/oracle.asc
+            sudo gpg --dearmor --yes -o /usr/share/keyrings/oracle_vbox.gpg /tmp/oracle.asc
+            CODENAME=$(. /etc/os-release; echo $VERSION_CODENAME)
+            echo "deb [signed-by=/usr/share/keyrings/oracle_vbox.gpg] https://download.virtualbox.org/virtualbox/debian $CODENAME contrib" | sudo tee /etc/apt/sources.list.d/vbox.list
+            sudo apt-get update -qq
+            sudo apt-get install -y virtualbox-7.1
+            VBoxManage --version
+            sudo modprobe vboxdrv; sudo /sbin/vboxconfig 2>&1 | tail -3
+            df -h /
+          } 2>&1 | tee out/01-host.txt
+
+      - name: 02 guests download
+        run: |
+          set +e
+          {
+            curl -fL --retry 3 -o /tmp/m2.zip 'https://downloads.sourceforge.net/project/metasploitable/Metasploitable2/metasploitable-linux-2.0.0.zip'
+            ls -l /tmp/m2.zip; mkdir -p /tmp/m2 && unzip -o -q /tmp/m2.zip -d /tmp/m2; find /tmp/m2 -name '*.vmdk' -o -name '*.vbox' | head
+            KALI=$(curl -sSL https://cdimage.kali.org/current/ | grep -oE 'kali-linux-[0-9.]+-virtualbox-amd64\.7z' | sort -u | head -1)
+            echo "kali=$KALI"
+            curl -fL --retry 3 -o /tmp/kali.7z "https://cdimage.kali.org/current/$KALI"
+            7z x -y -o/tmp/kali /tmp/kali.7z > /tmp/7z.log 2>&1; echo "7z=$?"; find /tmp/kali -name '*.vbox' | head -2
+            curl -fL --retry 3 -o /tmp/noble.img https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+            ls -l /tmp/noble.img; df -h /
+          } 2>&1 | tee out/02-download.txt
+
+      - name: 03 build the three VMs
+        run: |
+          set +e
+          {
+            M2VMDK=$(find /tmp/m2 -name '*.vmdk' | head -1); echo "m2vmdk=$M2VMDK"
+            echo "### pre-configure the Metasploitable 2 disk offline (interfaces, udev net rules)"
+            sudo modprobe nbd max_part=8
+            sudo qemu-nbd -c /dev/nbd0 "$M2VMDK"; sleep 4
+            sudo partprobe /dev/nbd0 2>/dev/null; sleep 2
+            ls -l /dev/nbd0* | head
+            MNT=/mnt/m2; sudo mkdir -p $MNT
+            sudo mount /dev/nbd0p1 $MNT 2>/tmp/m2mount.err || { sudo vgchange -ay 2>/dev/null; sudo mount $(sudo find /dev/mapper -name '*root*' | head -1) $MNT 2>>/tmp/m2mount.err; }
+            cat /tmp/m2mount.err
+            if mountpoint -q $MNT; then
+              sudo cat $MNT/etc/network/interfaces 2>/dev/null | head -20
+              sudo bash -c "printf 'auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n\nauto eth1\niface eth1 inet static\n    address 192.168.175.135\n    netmask 255.255.255.0\n' > $MNT/etc/network/interfaces"
+              sudo rm -f $MNT/etc/udev/rules.d/70-persistent-net.rules $MNT/etc/udev/rules.d/*persistent-net*
+              sudo grep -n 'root=' $MNT/boot/grub/menu.lst 2>/dev/null | head -5
+              sudo cat $MNT/etc/ssh/sshd_config 2>/dev/null | grep -E 'PermitRootLogin|PasswordAuthentication|UseDNS' | head -5
+              sudo umount $MNT && echo "m2 disk configured"
+            else
+              echo "### M2 DISK NOT MOUNTED - cannot pre-configure"; cat /tmp/m2mount.err
+            fi
+            sudo qemu-nbd -d /dev/nbd0
+            echo "### create the VMs"
+            VBoxManage createvm --name Metasploitable2 --ostype Ubuntu --register
+            VBoxManage modifyvm Metasploitable2 --memory 1024 --cpus 1 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
+            VBoxManage storagectl Metasploitable2 --name SCSI --add scsi --controller LsiLogic --portcount 2
+            VBoxManage storageattach Metasploitable2 --storagectl SCSI --port 0 --device 0 --type hdd --medium "$M2VMDK"
+            VBoxManage modifyvm Metasploitable2 --natpf1 'ssh,tcp,,2220,,22'
+            KVBOX=$(find /tmp/kali -name '*.vbox' | head -1)
+            VBoxManage registervm "$KVBOX"
+            KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
+            VBoxManage modifyvm "$KALINAME" --memory 3072 --cpus 2 --nic1 nat --nic2 intnet --intnet2 labnet --nicpromisc2 allow-all
+            VBoxManage modifyvm "$KALINAME" --natpf1 'ssh,tcp,,2222,,22'
+            qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
+            VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
+            VBoxManage modifyvm 'Ubuntu-Sensor' --memory 2048 --cpus 1 --vram 16 --nic1 nat --nic2 intnet --intnet2 labnet --nicpromisc2 allow-all --graphicscontroller vmsvga
+            VBoxManage storagectl 'Ubuntu-Sensor' --name SATA --add sata --controller IntelAhci --portcount 2
+            VBoxManage storageattach 'Ubuntu-Sensor' --storagectl SATA --port 0 --device 0 --type hdd --medium /tmp/ubuntu.vdi
+            VBoxManage modifyvm 'Ubuntu-Sensor' --natpf1 'ssh,tcp,,2230,,22'
+            VBoxManage list vms; df -h /
+          } 2>&1 | tee out/03-build.txt
+
+      - name: 04 cloud-init seed
+        run: |
+          set +e
+          {
+            printf '%s\n' \
+              '#cloud-config' \
+              'hostname: sensor' \
+              'users:' \
+              '  - name: lab' \
+              '    sudo: ALL=(ALL) NOPASSWD:ALL' \
+              '    shell: /bin/bash' \
+              '    lock_passwd: false' \
+              '    plain_text_passwd: "cne417"' \
+              'ssh_pwauth: true' \
+              'chpasswd:' \
+              '  expire: false' \
+              '  users:' \
+              '    - {name: lab, password: cne417, type: text}' \
+              '    - {name: root, password: cne417, type: text}' \
+              'write_files:' \
+              '  - path: /etc/netplan/99-labnet.yaml' \
+              '    permissions: "0600"' \
+              '    content: |' \
+              '      network:' \
+              '        version: 2' \
+              '        ethernets:' \
+              '          enp0s8:' \
+              '            addresses: [192.168.175.133/24]' \
+              '            dhcp4: no' \
+              'runcmd:' \
+              '  - netplan apply' \
+              '  - systemctl enable ssh' \
+              '  - systemctl start ssh' > /tmp/user-data
+            echo 'instance-id: sensor-2' > /tmp/meta-data
+            cloud-localds /tmp/seed.iso /tmp/user-data /tmp/meta-data; echo "seed=$?"
+            VBoxManage storagectl 'Ubuntu-Sensor' --name IDE --add ide --controller PIIX4 2>&1 | tail -1
+            VBoxManage storageattach 'Ubuntu-Sensor' --storagectl IDE --port 0 --device 0 --type dvddrive --medium /tmp/seed.iso
+          } 2>&1 | tee out/04-seed.txt
+
+      - name: 05 boot and wait for ssh
+        run: |
+          set +e
+          {
+            KALINAME=$(VBoxManage list vms | grep -oE 'kali-linux-[^"]+' | head -1)
+            VBoxManage startvm Metasploitable2 --type headless
+            VBoxManage startvm "$KALINAME" --type headless
+            VBoxManage startvm 'Ubuntu-Sensor' --type headless
+            sleep 100
+            echo "### enable ssh inside kali"
+            for i in 1 2 3 4 5 6; do
+              VBoxManage guestcontrol "$KALINAME" run --exe /bin/bash --username kali --password kali --wait-stdout -- -c "echo kali | sudo -S systemctl enable --now ssh; echo kali | sudo -S sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config; echo kali | sudo -S systemctl restart ssh" 2>&1 | tail -3
+              sleep 10
+              if timeout 10 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
+              sleep 10
+            done
+            VBoxManage list runningvms
+            LEGACY="-oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
+            SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8"
+            for i in $(seq 1 30); do
+              M=$(timeout 15 sshpass -p msfadmin ssh $SSHO $LEGACY -p 2220 msfadmin@127.0.0.1 'echo ok' 2>/dev/null)
+              K=$(timeout 15 sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'echo ok' 2>/dev/null)
+              U=$(timeout 15 sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'echo ok' 2>/dev/null)
+              echo "try $i ms2=$M kali=$K sensor=$U"
+              [ "$M" = "ok" ] && [ "$K" = "ok" ] && [ "$U" = "ok" ] && break
+              sleep 15
+            done
+            VBoxManage controlvm Metasploitable2 screenshotpng /tmp/m2-console.png 2>/dev/null; ls -l /tmp/m2-console.png
+          } 2>&1 | tee out/05-boot.txt
+
+      - name: 06 static addressing and ping matrix
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            echo "### before"
+            rsh kali 'ip -brief addr'
+            rsh ms2 'ifconfig -a 2>/dev/null | head -30'
+            rsh sens 'ip -brief addr'
+            echo "### copy helper scripts"
+            rput kali scripts/kali-net.sh /tmp/kali-net.sh && echo kali-scp=ok
+            rput ms2 scripts/ms2-net.sh /tmp/ms2-net.sh && echo ms2-scp=ok
+            echo "### kali static"
+            rsh kali "echo kali | sudo -S bash /tmp/kali-net.sh"
+            echo "### target static"
+            rsh ms2 "echo msfadmin | sudo -S bash /tmp/ms2-net.sh"
+            echo "### sensor addressing"
+            rsh sens 'ip -brief addr; echo cne417 | sudo -S cat /etc/netplan/99-labnet.yaml'
+            echo "### ping matrix"
+            echo "--- kali to target and sensor"
+            rsh kali 'ping -c 2 192.168.175.135; ping -c 2 192.168.175.133'
+            echo "--- sensor to kali and target"
+            rsh sens 'ping -c 2 192.168.175.131; ping -c 2 192.168.175.135'
+            echo "--- target to kali and sensor"
+            rsh ms2 'ping -c 2 192.168.175.131; ping -c 2 192.168.175.133'
+          } 2>&1 | tee out/06-network.txt
+          mkdir -p screenshots
+          bash scripts/shot.sh 1.2 out/06-network.txt 200x50 || true
+
+      - name: 07 install and configure the IDS stack on the sensor
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            echo "### packages"
+            rsh sens "echo cne417 | sudo -S bash -c 'apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y snort snort-rules-default suricata tshark wireshark xvfb xdotool imagemagick openbox > /tmp/apt.log 2>&1; echo apt=\$?; snort -V | head -2; suricata -V'"
+            echo "### zeek"
+            rsh sens "echo cne417 | sudo -S bash -c 'curl -fsSL https://download.opensuse.org/repositories/security:/zeek/xUbuntu_24.04/Release.key | gpg --dearmor > /usr/share/keyrings/zeek.gpg; echo \"deb [signed-by=/usr/share/keyrings/zeek.gpg] http://download.opensuse.org/repositories/security:/zeek/xUbuntu_24.04/ /\" > /etc/apt/sources.list.d/zeek.list; apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y zeek > /tmp/zeek.log 2>&1; echo zeek_rc=\$?; /opt/zeek/bin/zeek --version'"
+            echo "### versions recorded for the report"
+            rsh sens "snort -V 2>&1 | head -3; suricata -V; /opt/zeek/bin/zeek --version"
+          } 2>&1 | tee out/07-install.txt
+          bash scripts/shot.sh 1.10 out/07-install.txt 200x30 || true
+
+      - name: 08 deploy rules and configs
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            echo "### copy rule files to the sensor"
+            rput sens configs/local.rules /tmp/local.rules && echo local=ok
+            rput sens configs/scan.rules /tmp/scan.rules && echo scan=ok
+            rput sens /workspace/scripts/zeek-cne417.zeek /tmp/zeek-cne417.zeek 2>/dev/null || echo "zeek script comes from the repo"
+            echo "### install rules into snort and suricata"
+            rsh sens "echo cne417 | sudo -S bash -c '
+              cp /tmp/local.rules /etc/snort/rules/cne417-local.rules
+              cp /tmp/scan.rules /etc/snort/rules/cne417-scan.rules
+              sed -i \"s|^ipvar HOME_NET.*|ipvar HOME_NET 192.168.175.0/24|\" /etc/snort/snort.conf
+              sed -i \"s|^var HOME_NET.*|var HOME_NET 192.168.175.0/24|\" /etc/snort/snort.conf
+              grep -q cne417-local /etc/snort/snort.conf || echo \"include \\\$RULE_PATH/cne417-local.rules\" >> /etc/snort/snort.conf
+              grep -q cne417-scan /etc/snort/snort.conf || echo \"include \\\$RULE_PATH/cne417-scan.rules\" >> /etc/snort/snort.conf
+              cp /tmp/local.rules /etc/suricata/rules/cne417-local.rules
+              cp /tmp/scan.rules /etc/suricata/rules/cne417-scan.rules
+              cat /tmp/local.rules /tmp/scan.rules > /etc/suricata/rules/cne417.rules
+              sed -i \"s|HOME_NET:.*|HOME_NET: \\\"[192.168.175.0/24]\\\"|\" /etc/suricata/suricata.yaml
+              cp /tmp/zeek-cne417.zeek /opt/zeek/share/zeek/site/cne417-alerts.zeek
+              [ -f /opt/zeek/share/zeek/site/local.zeek ] || cp /opt/zeek/share/zeek/site/local.zeek.dpkg-new /opt/zeek/share/zeek/site/local.zeek
+              grep -q cne417-alerts /opt/zeek/share/zeek/site/local.zeek || echo \"@load cne417-alerts\" >> /opt/zeek/share/zeek/site/local.zeek
+              echo DEPLOYED'"
+            echo "### snort validate"
+            rsh sens "echo cne417 | sudo -S snort -T -c /etc/snort/snort.conf 2>&1 | grep -E 'successfully validated|ERROR|Fatal' | tail -3"
+            echo "### suricata validate"
+            rsh sens "echo cne417 | sudo -S suricata -T -S /etc/suricata/rules/cne417.rules -c /etc/suricata/suricata.yaml 2>&1 | tail -4"
+            echo "### config excerpts for the report"
+            rsh sens "grep -n 'HOME_NET' /etc/snort/snort.conf | head -3; grep -n 'HOME_NET' /etc/suricata/suricata.yaml | head -3; tail -4 /etc/snort/snort.conf; ls -l /etc/snort/rules/cne417-*.rules /etc/suricata/rules/cne417*.rules"
+          } 2>&1 | tee out/08-deploy.txt
+          bash scripts/shot.sh 2.1 out/08-deploy.txt 200x45 || true
+
+      - name: 09 sensor interface promiscuous and engines
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            echo "### promiscuous mode in the guest"
+            rsh sens "echo cne417 | sudo -S ip link set dev enp0s8 promisc on; ip -o link show dev enp0s8; ip -o link show dev enp0s8 | grep -o PROMISC"
+            echo "### virtualbox adapter settings for the sensor"
+            VBoxManage showvminfo 'Ubuntu-Sensor' --machinereadable | grep -E '^nic[12]=|^nicpromisc2=|^intnet2='
+            echo "### engines started"
+            rput sens scripts/engines.sh /tmp/engines.sh
+            rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh start" 2>&1 | tail -20
+            echo "### addressing of all three"
+            echo "--- kali"; rsh kali 'ip -brief addr show'
+            echo "--- target"; rsh ms2 'ifconfig 2>/dev/null | grep -E "^eth|inet addr"'
+            echo "--- sensor"; rsh sens 'ip -brief addr show'
+          } 2>&1 | tee out/09-network.txt
+          bash scripts/shot.sh 1.3 out/09-network.txt 200x50 || true
+          Xvfb :99 -screen 0 1600x1000x24 >/tmp/xvfb.log 2>&1 &
+          sleep 4
+          export DISPLAY=:99
+          VirtualBox >/tmp/vboxgui.log 2>&1 &
+          sleep 40
+          WID=""
+          for w in $(xdotool search --name '.' 2>/dev/null); do N=$(xdotool getwindowname "$w" 2>/dev/null); case "$N" in *"VirtualBox Manager"*) WID=$w;; esac; done
+          if [ -n "$WID" ]; then import -window "$WID" screenshots/shot-1.1.png; echo "shot 1.1=$?"; fi
+          pkill -f VirtualBox
+
+      - name: 10 part 1 nmap scan and capture
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/part1-nmap.sh /tmp/part1-nmap.sh && echo scp=ok
+            rsh kali 'echo kali | sudo -S bash /tmp/part1-nmap.sh' > out/10-nmap.txt 2>&1
+            cat out/10-nmap.txt
+            rget kali /home/kali/cne417/pcaps/part1-nmap.pcap artifacts/pcaps/part1-nmap.pcap
+            rget kali /home/kali/cne417/pcaps/part1-nmap-scan.txt artifacts/pcaps/part1-nmap-scan.txt
+            rsh kali 'ls -l /home/kali/cne417/pcaps' > out/10-ls.txt 2>&1
+            cat out/10-ls.txt
+          } 2>&1 | tee out/10-part1-nmap.txt
+          bash scripts/shot.sh 1.6 out/10-nmap.txt 200x60 || true
+          grep -n -A8 'Aggressive OS guesses' out/10-nmap.txt > out/10-os.txt; grep -n -A3 'No exact OS matches' out/10-nmap.txt >> out/10-os.txt
+          bash scripts/shot.sh 1.7 out/10-os.txt 200x20 || true
+          bash scripts/shot.sh 1.11 out/10-ls.txt 120x15 || true
+
+      - name: 11 part 1 wireshark on kali for the nmap capture
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/ws-shot.sh /tmp/ws-shot.sh
+            rsh kali 'chmod +x /tmp/ws-shot.sh; command -v wireshark; command -v xdotool; command -v import'
+            rsh kali 'bash /tmp/ws-shot.sh /home/kali/cne417/pcaps/part1-nmap.pcap "ip.addr==192.168.175.135" "part1-nmap.pcap" /tmp/shot-ws-nmap.png' > out/11-ws-nmap.txt 2>&1
+            cat out/11-ws-nmap.txt
+            rget kali /tmp/shot-ws-nmap.png screenshots/shot-1.8.png
+            ls -l screenshots/shot-1.8.png
+          } 2>&1 | tee out/11-part1-ws.txt
+
+      - name: 12 part 1 netcat reverse shell and capture
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/part1-netcat-kali.sh /tmp/part1-netcat-kali.sh
+            rput ms2 scripts/part1-netcat-ms2.sh /tmp/part1-netcat-ms2.sh
+            rsh ms2 'command -v nc; nc -h 2>&1 | head -3'
+            ( rsh kali 'echo kali | sudo -S bash /tmp/part1-netcat-kali.sh' > out/12-kali.txt 2>&1 & )
+            for i in $(seq 1 25); do
+              sleep 2
+              L=$(rsh kali 'ss -ltn 2>/dev/null | grep -c ":4444"' 2>/dev/null | tr -dc '0-9')
+              echo "listener check $i: ${L:-0}"
+              [ "${L:-0}" -ge 1 ] && break
+            done
+            rsh ms2 'bash /tmp/part1-netcat-ms2.sh' > out/12-target.txt 2>&1
+            echo "target shell returned rc=$?"
+            sleep 45
+            cat out/12-kali.txt
+            rget kali /home/kali/cne417/pcaps/part1-netcat.pcap artifacts/pcaps/part1-netcat.pcap
+            rget kali /tmp/part1-netcat.txt artifacts/pcaps/part1-netcat-shell.txt
+          } 2>&1 | tee out/12-part1-netcat.txt
+          bash scripts/shot.sh 1.9 out/12-part1-netcat.txt 200x45 || true
+
+      - name: 13 part 1 wireshark on kali for the netcat capture
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rsh kali 'bash /tmp/ws-shot.sh /home/kali/cne417/pcaps/part1-netcat.pcap "tcp.port==4444" "part1-netcat.pcap" /tmp/shot-ws-netcat.png' > out/13-ws-netcat.txt 2>&1
+            cat out/13-ws-netcat.txt
+            rget kali /tmp/shot-ws-netcat.png screenshots/shot-1.12.png
+          } 2>&1 | tee out/13-part1-ws2.txt
+
+      - name: 14 part 2 five exploits with the IDS live
+        if: github.event.inputs.mode != 'part4'
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/part2-six.rc /tmp/part2.rc && echo rc=ok
+            rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            echo "### engines live"
+            rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh start" 2>&1 | tail -12
+            echo "### capture started on the sensor"
+            rsh sens "echo cne417 | sudo -S bash /tmp/sensor-cap.sh start /tmp/part2-sensor.pcap" 2>&1 | tail -5
+            echo "### msfconsole"
+            RSH_TIMEOUT=900 RSH_RETRIES=2 rsh kali "echo kali | sudo -S bash -c 'rm -f /tmp/part2.status; timeout -k 10 780 msfconsole -q -r /tmp/part2.rc </dev/null > /tmp/part2-run.log 2>&1; echo rc=\$? > /tmp/part2.status; pkill -f msfconsole; true'" > out/14-msf-start.txt 2>&1
+            cat out/14-msf-start.txt
+            rsh kali 'cat /tmp/part2.status; cat /tmp/part2-run.log' > out/14-msf.txt 2>&1
+            tail -40 out/14-msf.txt
+            echo "### stop the capture"
+            rsh sens "echo cne417 | sudo -S bash /tmp/sensor-cap.sh stop /tmp/part2-sensor.pcap" 2>&1 | tail -6
+            rsh sens "capinfos /tmp/part2-sensor.pcap 2>/dev/null | head -12; tshark -r /tmp/part2-sensor.pcap -q -z conv,tcp 2>/dev/null | head -20" > out/14-capinfos.txt 2>&1
+            cat out/14-capinfos.txt
+            echo "### stop engines"
+            rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh stop" > out/14-alerts.txt 2>&1
+            cat out/14-alerts.txt
+            echo "### preserve the Part 2 outputs"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/ids2; mkdir -p /tmp/ids2; cp -f /tmp/ids/alert /tmp/ids2/snort-alert.txt; cp -f /var/log/suricata/fast.log /tmp/ids2/suricata-fast.log; cp -f /tmp/ids/*.log /tmp/ids2/; chmod -R a+r /tmp/ids2; ls -l /tmp/ids2'" 2>&1 | tail -12
+            rget sens /tmp/ids2/snort-alert.txt artifacts/ids/Part2_Online/alerts-snort.txt
+            rget sens /tmp/ids2/suricata-fast.log artifacts/ids/Part2_Online/alerts-suricata.txt
+            rput sens scripts/zeek-txt.sh /tmp/zeek-txt.sh
+            rsh sens "bash /tmp/zeek-txt.sh /tmp/ids2 /tmp/ids2/logs-zeek.txt; chmod a+r /tmp/ids2/logs-zeek.txt" 2>&1 | tail -2
+            rget sens /tmp/ids2/logs-zeek.txt artifacts/ids/Part2_Online/logs-zeek.txt
+            rget sens /tmp/part2-sensor.pcap artifacts/pcaps/part2-attacks.pcap
+            ls -l artifacts/ids/Part2_Online artifacts/pcaps
+          } 2>&1 | tee out/14-part2.txt
+          for sec in 2.6 2.7 2.8 2.9 2.10 2.11 2.12; do
+            awk -v m="=== $sec" 'index($0,m)==1{f=1;next} f && /^=== 2\./{exit} f' out/14-msf.txt > out/slot-$sec.txt
+            if [ -s out/slot-$sec.txt ]; then bash scripts/shot.sh $sec out/slot-$sec.txt 200x45 || true; else echo "### slot $sec EMPTY"; fi
+          done
+          sed -n '/--- snort alerts/,/--- suricata/p' out/14-alerts.txt > out/slot-2.13.txt
+          sed -n '/--- suricata fast.log/,/--- zeek logs/p' out/14-alerts.txt > out/slot-2.14.txt
+          sed -n '/--- zeek logs/,$p' out/14-alerts.txt > out/slot-2.15.txt
+          for s in 2.13 2.14 2.15; do [ -s out/slot-$s.txt ] && bash scripts/shot.sh $s out/slot-$s.txt 200x35 || true; done
+
+      - name: 15 part 2 wireshark on the sensor
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput sens scripts/ws-shot.sh /tmp/ws-shot.sh
+            rsh sens "chmod +x /tmp/ws-shot.sh; echo cne417 | sudo -S chmod a+r /tmp/part2-sensor.pcap"
+            rsh sens 'bash /tmp/ws-shot.sh /tmp/part2-sensor.pcap "tcp.flags.syn==1 && tcp.flags.ack==0" "part2-attacks.pcap" /tmp/shot-ws-p2.png' > out/15-ws-p2.txt 2>&1
+            cat out/15-ws-p2.txt
+            rget sens /tmp/shot-ws-p2.png screenshots/shot-2.16.png
+            rsh sens 'bash /tmp/ws-shot.sh /tmp/part2-sensor.pcap "tcp.port==4444" "part2 reverse shells" /tmp/shot-ws-p2b.png' > out/15-ws-p2b.txt 2>&1
+            rget sens /tmp/shot-ws-p2b.png screenshots/shot-2.17.png
+          } 2>&1 | tee out/15-part2-ws.txt
+
+      - name: 16 part 3 offline analysis of part3.pcap
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput sens pcap/part3.pcap /tmp/part3.pcap && echo pcap=ok
+            echo "### capinfos"
+            rsh sens 'capinfos /tmp/part3.pcap' > out/16-capinfos.txt 2>&1
+            cat out/16-capinfos.txt
+            echo "### snort offline"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3snort; mkdir -p /tmp/p3snort; snort -c /etc/snort/snort.conf -r /tmp/part3.pcap -A fast -k none -q -l /tmp/p3snort > /dev/null 2>&1; echo snort_rc=\$?; wc -l /tmp/p3snort/alert; head -40 /tmp/p3snort/alert'" > out/16-snort.txt 2>&1
+            echo "### suricata offline"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3suri; mkdir -p /tmp/p3suri; suricata -r /tmp/part3.pcap -S /etc/suricata/rules/cne417.rules -c /etc/suricata/suricata.yaml -l /tmp/p3suri -k none > /dev/null 2>&1; echo suri_rc=\$?; wc -l /tmp/p3suri/fast.log; head -40 /tmp/p3suri/fast.log'" > out/16-suricata.txt 2>&1
+            echo "### zeek offline"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3zeek; mkdir -p /tmp/p3zeek; chmod 777 /tmp/p3zeek'; cd /tmp/p3zeek && /opt/zeek/bin/zeek -C -r /tmp/part3.pcap /opt/zeek/share/zeek/site/local.zeek 2>&1 | tail -3; ls /tmp/p3zeek; echo '--- conn.log head'; head -6 /tmp/p3zeek/conn.log 2>/dev/null; echo '--- notice.log'; head -8 /tmp/p3zeek/notice.log 2>/dev/null" > out/16-zeek.txt 2>&1
+            head -20 out/16-snort.txt; head -20 out/16-suricata.txt; head -20 out/16-zeek.txt
+            echo "### collect the offline outputs"
+            rsh sens "echo cne417 | sudo -S chmod -R a+r /tmp/p3snort /tmp/p3suri /tmp/p3zeek; ls -l /tmp/p3snort /tmp/p3suri | head -20"
+            rget sens /tmp/p3snort/alert artifacts/ids/Part3_Offline/snort-offline-alerts.txt
+            rget sens /tmp/p3suri/fast.log artifacts/ids/Part3_Offline/suricata-offline-alerts.txt
+            rsh sens "echo cne417 | sudo -S tar czf /tmp/p3zeek.tgz -C /tmp p3zeek; ls -l /tmp/p3zeek.tgz"
+            rget sens /tmp/p3zeek.tgz artifacts/ids/Part3_Offline/zeek-offline-logs.tgz
+          } 2>&1 | tee out/16-part3.txt
+          bash scripts/shot.sh 3.1 out/16-capinfos.txt 200x22 || true
+          bash scripts/shot.sh 3.2 out/16-snort.txt 200x40 || true
+          bash scripts/shot.sh 3.3 out/16-suricata.txt 200x40 || true
+          bash scripts/shot.sh 3.4 out/16-zeek.txt 200x45 || true
+
+      - name: 17 part 4 six stage attack with the IDS live
+        if: github.event.inputs.mode != 'part2'
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/part4-six.sh /tmp/part4-six.sh
+            rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            echo "### free space on the sensor"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3snort /tmp/p3suri /var/cache/apt/archives/*.deb; rm -f /var/log/suricata/eve.json; apt-get clean; df -m /tmp | tail -1'"
+            echo "### engines live"
+            rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh start" 2>&1 | tail -10
+            echo "### capture started on the sensor"
+            rsh sens "echo cne417 | sudo -S bash /tmp/sensor-cap.sh start /tmp/part4-sensor.pcap" 2>&1 | tail -4
+            echo "### the attack"
+            RSH_TIMEOUT=2400 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part4-six.sh' > out/17-part4.txt 2>&1
+            tail -60 out/17-part4.txt
+            echo "### stop the capture"
+            rsh sens "echo cne417 | sudo -S bash /tmp/sensor-cap.sh stop /tmp/part4-sensor.pcap" 2>&1 | tail -4
+            rsh sens "capinfos /tmp/part4-sensor.pcap 2>/dev/null | head -12" > out/17-capinfos.txt 2>&1
+            cat out/17-capinfos.txt
+            echo "### stop engines"
+            rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh stop" > out/17-alerts.txt 2>&1
+            cat out/17-alerts.txt
+            echo "### preserve the Part 4 outputs"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/ids4; mkdir -p /tmp/ids4; cp -f /tmp/ids/alert /tmp/ids4/snort-alert.txt; cp -f /var/log/suricata/fast.log /tmp/ids4/suricata-fast.log; cp -f /tmp/ids/*.log /tmp/ids4/; chmod -R a+r /tmp/ids4; ls -l /tmp/ids4'" 2>&1 | tail -10
+            rget sens /tmp/ids4/snort-alert.txt artifacts/ids/Part4_Custom/snort-custom-alerts.txt
+            rget sens /tmp/ids4/suricata-fast.log artifacts/ids/Part4_Custom/suricata-custom-alerts.txt
+            rsh sens "bash /tmp/zeek-txt.sh /tmp/ids4 /tmp/ids4/logs-zeek.txt; chmod a+r /tmp/ids4/logs-zeek.txt" 2>&1 | tail -2
+            rget sens /tmp/ids4/logs-zeek.txt artifacts/ids/Part4_Custom/logs-zeek.txt
+            rget sens /tmp/part4-sensor.pcap artifacts/pcaps/part4-custom-attack.pcap
+            rget kali /tmp/p4-nikto.txt artifacts/pcaps/part4-nikto.txt
+            rget kali /tmp/p4-nmap.txt artifacts/pcaps/part4-nmap-scan.txt
+            ls -l artifacts/ids/Part4_Custom artifacts/pcaps
+          } 2>&1 | tee out/17-part4-run.txt
+          awk '/=== 4.1 reconnaissance/{f=1} f' out/17-part4.txt | head -45 > out/slot-4.1.txt
+          awk '/=== 4.1b web probes/{f=1} f' out/17-part4.txt | head -20 > out/slot-4.2.txt
+          awk '/=== 4.2 vulnerability scan/{f=1} f' out/17-part4.txt | head -45 > out/slot-4.3.txt
+          awk '/=== 4.2 auxiliary scanner smb_version/{f=1} f' out/17-part4.txt | head -40 > out/slot-4.4.txt
+          awk '/=== 4.3 initial foothold/{f=1} f' out/17-part4.txt | head -40 > out/slot-4.5.txt
+          awk '/=== 4.4 local enumeration/{f=1} f' out/17-part4.txt | head -45 > out/slot-4.6.txt
+          awk '/=== 4.4 privilege escalation/{f=1} f' out/17-part4.txt | head -30 > out/slot-4.7.txt
+          awk '/=== 4.5 C2: upgrade/{f=1} f' out/17-part4.txt | head -35 > out/slot-4.8.txt
+          awk '/=== 4.5 persistence/{f=1} f' out/17-part4.txt | head -35 > out/slot-4.9.txt
+          awk '/=== 4.6 exfiltration: dummy/{f=1} f' out/17-part4.txt | head -25 > out/slot-4.10.txt
+          for s in 4.1 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 4.10; do [ -s out/slot-$s.txt ] && bash scripts/shot.sh $s out/slot-$s.txt 200x45 || true; done
+          bash scripts/shot.sh 4.11 out/17-alerts.txt 200x45 || true
+
+      - name: 18 part 4 wireshark on the sensor
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rsh sens "echo cne417 | sudo -S chmod a+r /tmp/part4-sensor.pcap"
+            rsh sens 'bash /tmp/ws-shot.sh /tmp/part4-sensor.pcap "tcp.port==4444 || tcp.port==4445 || tcp.port==9001" "part4-custom-attack.pcap" /tmp/shot-ws-p4.png' > out/18-ws-p4.txt 2>&1
+            cat out/18-ws-p4.txt
+            rget sens /tmp/shot-ws-p4.png screenshots/shot-4.12.png
+            rsh sens 'bash /tmp/ws-shot.sh /tmp/part4-sensor.pcap "http.user_agent contains \"Nikto\"" "part4 nikto" /tmp/shot-ws-p4b.png' > out/18-ws-p4b.txt 2>&1
+            rget sens /tmp/shot-ws-p4b.png screenshots/shot-4.13.png
+          } 2>&1 | tee out/18-part4-ws.txt
+
+      - name: 19 collect and upload
+        if: always()
+        run: |
+          set +e
+          . scripts/sshx.sh
+          {
+            rsh kali 'ls -l /home/kali/cne417/pcaps; cat /tmp/part1-netcat.txt 2>/dev/null | head -20'
+            rsh sens 'ls -l /tmp/*.pcap /tmp/ids2 /tmp/ids4 2>/dev/null | head -40'
+            ls -l artifacts/pcaps artifacts/ids/* screenshots | head -80
+            du -sh artifacts screenshots
+            sha256sum artifacts/pcaps/*.pcap 2>/dev/null | tee out/19-sha.txt
+            { echo "=== versions"; cat out/07-install.txt | grep -E 'Version|version' | head -10; echo "=== addressing"; grep -E '192\.168\.175' out/06-network.txt | head -10; } > out/19-facts.txt
+          } 2>&1 | tee out/19-collect.txt
+      - name: 90 upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-results
+          path: |
+            artifacts
+            screenshots
+            out
+          retention-days: 14
+      - name: 91 commit
+        if: always()
+        run: |
+          set +e
+          git config user.email "lab@example.invalid"; git config user.name "lab"
+          git add -A artifacts screenshots out 2>/dev/null
+          git commit -m "lab run $(date -u +%FT%TZ)" 2>&1 | tail -3
+          git push 2>&1 | tail -3

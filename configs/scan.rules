@@ -1,0 +1,6 @@
+# CNE417 - scan.rules (Snort 2.9 and Suricata; the threshold keyword is not in Snort 3)
+# Transcribed from Appendix A of the project report.
+
+alert tcp any any -> $HOME_NET any (msg:"CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source)"; flags:S; threshold: type both, track by_src, count 20, seconds 5; sid:1000020; rev:1;)
+alert icmp any any -> $HOME_NET any (msg:"CNE417 ICMP sweep detected (>=10 echo requests / 5s from one source)"; itype:8; threshold: type both, track by_src, count 10, seconds 5; sid:1000021; rev:1;)
+alert tcp $HOME_NET any -> any any (msg:"CNE417 Port scan pattern (>=20 RSTs in 5s to one destination)"; flags:R; threshold: type both, track by_dst, count 20, seconds 5; sid:1000022; rev:1;)

@@ -1,0 +1,24 @@
+# CNE417 local.rules - one rule set for Snort 2.9 and Suricata, HOME_NET 192.168.175.0/24
+alert icmp any any -> $HOME_NET any (msg:"CNE417 ICMP echo request to lab host"; itype:8; icode:0; sid:1000001; rev:1;)
+
+alert tcp any any -> any 4444 (msg:"CNE417 Connection to TCP/4444 (possible reverse shell / C2)"; flags:S; sid:1000003; rev:1;)
+alert tcp any 4444 -> any any (msg:"CNE417 Traffic from TCP/4444 listener (possible reverse shell data)"; flags:S; sid:1000004; rev:1;)
+alert tcp any any -> any 4445 (msg:"CNE417 Connection to TCP/4445 (persistent C2 beacon)"; flags:S; sid:1000031; rev:1;)
+alert tcp any any -> any 9001 (msg:"CNE417 Connection to TCP/9001 (possible exfiltration channel)"; flags:S; sid:1000030; rev:1;)
+
+alert tcp any any -> $HOME_NET 22 (msg:"CNE417 SSH connection attempt to lab target"; flags:S; sid:1000005; rev:1;)
+alert tcp any any -> $HOME_NET 445 (msg:"CNE417 SMB session to lab target"; flags:S; sid:1000006; rev:1;)
+alert tcp any any -> $HOME_NET 445 (msg:"CNE417 SMB username with shell metacharacters (possible usermap_script)"; content:"|2f 3d|"; sid:1000007; rev:1;)
+alert tcp any any -> $HOME_NET 445 (msg:"CNE417 nohup command inside SMB session setup (possible usermap_script)"; content:"nohup"; nocase; sid:1000008; rev:1;)
+
+alert tcp any any -> $HOME_NET 6667 (msg:"CNE417 IRC connection to lab target (UnrealIRCd)"; flags:S; sid:1000009; rev:1;)
+alert tcp any any -> $HOME_NET 6667 (msg:"CNE417 UnrealIRCd backdoor command prefix AB"; content:"AB"; depth:2; sid:1000010; rev:1;)
+
+alert tcp any any -> $HOME_NET 21 (msg:"CNE417 FTP control connection to lab target"; flags:S; sid:1000016; rev:1;)
+alert tcp any any -> $HOME_NET 3632 (msg:"CNE417 distcc service connection (port 3632)"; flags:S; sid:1000032; rev:1;)
+alert tcp any any -> $HOME_NET 1099 (msg:"CNE417 Java RMI registry connection (port 1099)"; flags:S; sid:1000033; rev:1;)
+
+alert tcp any any -> $HOME_NET 80 (msg:"CNE417 HTTP connection to lab web server"; flags:S; sid:1000013; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"CNE417 Nikto web scanner User-Agent"; content:"Nikto"; nocase; sid:1000018; rev:1;)
+
+alert tcp $HOME_NET any -> any any (msg:"CNE417 EXFILTRATION MARKER leaving the lab segment"; content:"CNE417_EXFIL"; sid:1000015; rev:1;)
