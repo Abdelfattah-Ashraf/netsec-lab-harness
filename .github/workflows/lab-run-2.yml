@@ -164,26 +164,27 @@ jobs:
             VBoxManage startvm Metasploitable2 --type headless
             VBoxManage startvm "$KALINAME" --type headless
             VBoxManage startvm 'Ubuntu-Sensor' --type headless
-            sleep 100
+            sleep 90
             echo "### enable ssh inside kali"
-            for i in 1 2 3 4 5 6; do
-              VBoxManage guestcontrol "$KALINAME" run --exe /bin/bash --username kali --password kali --wait-stdout -- -c "echo kali | sudo -S systemctl enable --now ssh; echo kali | sudo -S sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config; echo kali | sudo -S systemctl restart ssh" 2>&1 | tail -3
-              sleep 10
-              if timeout 10 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
-              sleep 10
+            for i in 1 2 3 4; do
+              VBoxManage guestcontrol "$KALINAME" run --exe /bin/bash --username kali --password kali --wait-stdout -- -c "echo kali | sudo -S systemctl enable --now ssh; echo kali | sudo -S sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config; echo kali | sudo -S systemctl restart ssh" 2>&1 | tail -2
+              sleep 8
+              if timeout 8 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
             done
             VBoxManage list runningvms
+            VBoxManage showvminfo Metasploitable2 --machinereadable | grep -E 'VMState=|^Forwarding' | head -5
             LEGACY="-oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
-            SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8"
-            for i in $(seq 1 30); do
-              M=$(timeout 15 sshpass -p msfadmin ssh $SSHO $LEGACY -p 2220 msfadmin@127.0.0.1 'echo ok' 2>/dev/null)
-              K=$(timeout 15 sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'echo ok' 2>/dev/null)
-              U=$(timeout 15 sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'echo ok' 2>/dev/null)
+            SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6"
+            for i in $(seq 1 15); do
+              M=$(timeout 12 sshpass -p msfadmin ssh $SSHO $LEGACY -p 2220 msfadmin@127.0.0.1 'echo ok' 2>/dev/null)
+              K=$(timeout 12 sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'echo ok' 2>/dev/null)
+              U=$(timeout 12 sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'echo ok' 2>/dev/null)
               echo "try $i ms2=$M kali=$K sensor=$U"
               [ "$M" = "ok" ] && [ "$K" = "ok" ] && [ "$U" = "ok" ] && break
-              sleep 15
+              sleep 10
             done
-            VBoxManage controlvm Metasploitable2 screenshotpng /tmp/m2-console.png 2>/dev/null; ls -l /tmp/m2-console.png
+            VBoxManage controlvm Metasploitable2 screenshotpng artifacts/m2-console.png 2>/dev/null; ls -l artifacts/m2-console.png 2>/dev/null
+            VBoxManage controlvm Ubuntu-Sensor screenshotpng artifacts/sensor-console.png 2>/dev/null; ls -l artifacts/sensor-console.png 2>/dev/null
           } 2>&1 | tee out/05-boot.txt
 
       - name: 06 static addressing and ping matrix

@@ -21,10 +21,10 @@ guest_ssh_start(){
 
 sshd_wait(){
   local h=$1 line; line=$(_hn "$h"); set -- $line
-  local port=$1 user=$2 pass=$3 leg=$4 i
-  for i in $(seq 1 30); do
+  local port=$1 user=$2 pass=$3 vm=$4 leg=$5 i
+  for i in $(seq 1 12); do
     timeout 15 sshpass -p "$pass" ssh $SSHO $leg -p "$port" "$user"@127.0.0.1 'true' >/dev/null 2>&1 && return 0
-    [ $((i % 5)) -eq 1 ] && guest_ssh_start "$h"
+    [ $((i % 6)) -eq 1 ] && guest_ssh_start "$h"
     sleep 5
   done
   echo "[sshd_wait $h gave up]" >&2; return 1
