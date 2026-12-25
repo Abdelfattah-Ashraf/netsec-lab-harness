@@ -100,20 +100,33 @@ setup() {
 }
 
 selftest() {
-  PCAP=${1:-/tmp/st.pcap}
+  PCAP=${1:-}
   D=/tmp/selftest; rm -rf "$D"; mkdir -p "$D"
-  [ -s "$PCAP" ] || { echo "SELFTEST no pcap at $PCAP"; return 1; }
-  cp "$PCAP" "$D/st.pcap"
-  # The stored capture used here is not on the lab subnet, so HOME_NET is widened to any for this
-  # functional check only: the question is whether each engine loads its rules and writes output.
-  sed 's|^var HOME_NET.*|var HOME_NET any|' /etc/snort/snort.conf > "$D/snort-test.conf"
-  sed 's|HOME_NET: "[^"]*"|HOME_NET: "any"|' /etc/suricata/suricata.yaml > "$D/suricata-test.yaml"
-  snort -A fast -q -k none -c "$D/snort-test.conf" -r "$D/st.pcap" -l "$D" > "$D/snort.out" 2>&1
-  echo "snort rc=$? $(tail -1 "$D/snort.out")"
-  suricata -r "$D/st.pcap" -c "$D/suricata-test.yaml" -S /etc/suricata/rules/cne417.rules -l "$D" -k none > "$D/suricata.out" 2>&1
-  echo "suricata rc=$? $(tail -1 "$D/suricata.out")"
+  IF=$(iface)
+  # Generate the test capture on the lab segment itself, so the real HOME_NET and the real rules apply.
+  ip link set dev "$IF" promisc on 2>/dev/null
+  timeout 12 tcpdump -i "$IF" -w "$D/st.pcap" icmp > "$D/tcpdump.out" 2>&1 &
+  sleep 2
+  ping -c 3 -W 1 192.168.175.135 > "$D/ping.out" 2>&1
+  sleep 3; wait 2>/dev/null
+  WIDE=0
+  if [ ! -s "$D/st.pcap" ] || ! grep -q ' 0% packet loss' "$D/ping.out"; then
+    echo "live capture unusable, falling back to the stored pcap with HOME_NET any"
+    [ -n "$PCAP" ] && [ -s "$PCAP" ] && cp "$PCAP" "$D/st.pcap" && WIDE=1
+  fi
+  CONF=/etc/snort/snort.conf; SURCONF=/etc/suricata/suricata.yaml
+  if [ "$WIDE" = 1 ]; then
+    sed 's|^var HOME_NET.*|var HOME_NET any|' /etc/snort/snort.conf > "$D/snort-test.conf"; CONF="$D/snort-test.conf"
+    sed 's|HOME_NET: "[^"]*"|HOME_NET: "any"|; s|EXTERNAL_NET: "!\$HOME_NET"|EXTERNAL_NET: "any"|' \
+        /etc/suricata/suricata.yaml > "$D/suricata-test.yaml"; SURCONF="$D/suricata-test.yaml"
+  fi
+  echo "--- capture: $(ls -l "$D/st.pcap" 2>/dev/null | awk '{print $5}') bytes, ping: $(tail -1 "$D/ping.out")"
+  snort -A fast -q -k none -c "$CONF" -r "$D/st.pcap" -l "$D" > "$D/snort.out" 2>&1
+  echo "snort rc=$?"; head -6 "$D/snort.out"
+  suricata -r "$D/st.pcap" -c "$SURCONF" -S /etc/suricata/rules/cne417.rules -l "$D" -k none > "$D/suricata.out" 2>&1
+  echo "suricata rc=$?"; head -4 "$D/suricata.out"
   ( cd "$D" && /opt/zeek/bin/zeek -C -r st.pcap local > zeek.out 2>&1 )
-  echo "zeek rc=$? $(tail -1 "$D/zeek.out" 2>/dev/null)"
+  echo "zeek rc=$?"; head -3 "$D/zeek.out" 2>/dev/null
   SN=$(wc -l < "$D/alert" 2>/dev/null | tr -d ' '); SN=${SN:-0}
   SU=$(wc -l < "$D/fast.log" 2>/dev/null | tr -d ' '); SU=${SU:-0}
   ZK=$(wc -l < "$D/conn.log" 2>/dev/null | tr -d ' '); ZK=${ZK:-0}
