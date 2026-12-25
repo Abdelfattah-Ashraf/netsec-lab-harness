@@ -16,12 +16,15 @@ Warning: detect: rule 1000033: SYN-only to port(s) 1099:1099 w/o direction speci
 Notice: suricata: Configuration provided was successfully loaded. Exiting.
 ### config excerpts for the report
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-grep: /etc/snort/snort.conf: Permission denied
+2:var HOME_NET 192.168.175.0/24
 6:    HOME_NET: "[192.168.175.0/24]"
 7:    EXTERNAL_NET: "!$HOME_NET"
-tail: cannot open '/etc/snort/snort.conf' for reading: Permission denied
--rw-r--r-- 1 root root 2258 Dec 25 19:47 /etc/snort/rules/cne417-local.rules
--rw-r--r-- 1 root root  726 Dec 25 19:47 /etc/snort/rules/cne417-scan.rules
--rw-r--r-- 1 root root 2258 Dec 25 19:47 /etc/suricata/rules/cne417-local.rules
--rw-r--r-- 1 root root  726 Dec 25 19:47 /etc/suricata/rules/cne417-scan.rules
--rw-r--r-- 1 root root 2984 Dec 25 19:47 /etc/suricata/rules/cne417.rules
+config event_queue: max_queue 8 log 3
+
+include $RULE_PATH/cne417-local.rules
+include $RULE_PATH/cne417-scan.rules
+-rw-r--r-- 1 root root 2258 Dec 25 20:08 /etc/snort/rules/cne417-local.rules
+-rw-r--r-- 1 root root  726 Dec 25 20:08 /etc/snort/rules/cne417-scan.rules
+-rw-r--r-- 1 root root 2258 Dec 25 20:08 /etc/suricata/rules/cne417-local.rules
+-rw-r--r-- 1 root root  726 Dec 25 20:08 /etc/suricata/rules/cne417-scan.rules
+-rw-r--r-- 1 root root 2984 Dec 25 20:08 /etc/suricata/rules/cne417.rules

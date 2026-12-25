@@ -7,8 +7,7 @@ install snort rc=0
 install suricata rc=0
 install tshark rc=0
 ### zeek
-zeek from xUbuntu_24.04 failed: needrestart is being skipped since dpkg has failed E: Sub-process /usr/bin/dpkg returned an error code (1) 
-zeek from xUbuntu_22.04 failed:  zeek-zkg : Depends: zeek-spicy-dev (= 9.0.2-0) but it is not going to be installed E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution). 
+zeek-core installed from xUbuntu_24.04
 -rwxr-xr-x 1 root root 49489528 Jan 28  2015 /opt/zeek/bin/zeek
 ### versions
   o"  )~   Version 2.9.20 GRE (Build 82) 
