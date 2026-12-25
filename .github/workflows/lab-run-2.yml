@@ -80,24 +80,36 @@ jobs:
             sudo qemu-nbd -c /dev/nbd0 "$M2VMDK"; sleep 4
             sudo partprobe /dev/nbd0 2>/dev/null; sleep 2
             ls -l /dev/nbd0* | head
-            MNT=/mnt/m2; sudo mkdir -p $MNT
-            sudo mount /dev/nbd0p1 $MNT 2>/tmp/m2mount.err || { sudo vgchange -ay 2>/dev/null; sudo mount $(sudo find /dev/mapper -name '*root*' | head -1) $MNT 2>>/tmp/m2mount.err; }
-            cat /tmp/m2mount.err
-            if mountpoint -q $MNT; then
-              sudo cat $MNT/etc/network/interfaces 2>/dev/null | head -20
+            MNT=/mnt/m2; sudo mkdir -p $MNT; ROOTFS=""
+            for dev in /dev/nbd0p1 /dev/nbd0p2 /dev/nbd0p5 /dev/nbd0p3; do
+              sudo mount "$dev" $MNT 2>/dev/null || continue
+              if [ -f $MNT/etc/passwd ]; then ROOTFS="$dev"; echo "root fs found on $dev"; break; fi
+              echo "no /etc/passwd on $dev"; sudo umount $MNT
+            done
+            if [ -z "$ROOTFS" ]; then
+              sudo vgchange -ay 2>/dev/null; sleep 2
+              for lv in $(sudo lvs --noheadings -o lv_path 2>/dev/null); do
+                sudo mount "$lv" $MNT 2>/dev/null || continue
+                if [ -f $MNT/etc/passwd ]; then ROOTFS="$lv"; echo "root fs found on $lv"; break; fi
+                sudo umount $MNT
+              done
+            fi
+            if [ -n "$ROOTFS" ]; then
+              echo "--- current interfaces"; sudo cat $MNT/etc/network/interfaces | head -20
               sudo bash -c "printf 'auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n\nauto eth1\niface eth1 inet static\n    address 192.168.175.135\n    netmask 255.255.255.0\n' > $MNT/etc/network/interfaces"
-              sudo rm -f $MNT/etc/udev/rules.d/70-persistent-net.rules $MNT/etc/udev/rules.d/*persistent-net*
-              sudo grep -n 'root=' $MNT/boot/grub/menu.lst 2>/dev/null | head -5
-              sudo cat $MNT/etc/ssh/sshd_config 2>/dev/null | grep -E 'PermitRootLogin|PasswordAuthentication|UseDNS' | head -5
+              sudo rm -f $MNT/etc/udev/rules.d/70-persistent-net.rules
+              sudo rm -f $MNT/etc/udev/rules.d/*persistent-net*
+              echo "--- written"; sudo cat $MNT/etc/network/interfaces
+              sudo grep -n 'root=' $MNT/boot/grub/menu.lst 2>/dev/null | head -3
               sudo umount $MNT && echo "m2 disk configured"
             else
-              echo "### M2 DISK NOT MOUNTED - cannot pre-configure"; cat /tmp/m2mount.err
+              echo "### M2 ROOT FS NOT FOUND - networking will rely on the image default"
             fi
             sudo qemu-nbd -d /dev/nbd0
             echo "### create the VMs"
             VBoxManage createvm --name Metasploitable2 --ostype Ubuntu --register
             VBoxManage modifyvm Metasploitable2 --memory 1024 --cpus 1 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
-            VBoxManage storagectl Metasploitable2 --name SCSI --add scsi --controller LsiLogic --portcount 2
+            VBoxManage storagectl Metasploitable2 --name SCSI --add scsi --controller LsiLogic
             VBoxManage storageattach Metasploitable2 --storagectl SCSI --port 0 --device 0 --type hdd --medium "$M2VMDK"
             VBoxManage modifyvm Metasploitable2 --natpf1 'ssh,tcp,,2220,,22'
             KVBOX=$(find /tmp/kali -name '*.vbox' | head -1)
