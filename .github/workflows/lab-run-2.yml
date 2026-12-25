@@ -409,6 +409,8 @@ jobs:
             rput sens scripts/zeek-txt.sh /tmp/zeek-txt.sh
             rsh sens "bash /tmp/zeek-txt.sh /tmp/ids2 /tmp/ids2/logs-zeek.txt; chmod a+r /tmp/ids2/logs-zeek.txt" 2>&1 | tail -2
             rget sens /tmp/ids2/logs-zeek.txt artifacts/ids/Part2_Online/logs-zeek.txt
+            rsh sens "cd /tmp/ids2 && tar czf /tmp/ids2-zeek.tgz *.log 2>/dev/null; ls -l /tmp/ids2-zeek.tgz"
+            rget sens /tmp/ids2-zeek.tgz artifacts/ids/Part2_Online/zeek-logs.tgz
             rget sens /tmp/part2-sensor.pcap artifacts/pcaps/part2-attacks.pcap
             ls -l artifacts/ids/Part2_Online artifacts/pcaps
           } 2>&1 | tee out/14-part2.txt
@@ -496,6 +498,8 @@ jobs:
             rget sens /tmp/ids4/suricata-fast.log artifacts/ids/Part4_Custom/suricata-custom-alerts.txt
             rsh sens "bash /tmp/zeek-txt.sh /tmp/ids4 /tmp/ids4/logs-zeek.txt; chmod a+r /tmp/ids4/logs-zeek.txt" 2>&1 | tail -2
             rget sens /tmp/ids4/logs-zeek.txt artifacts/ids/Part4_Custom/logs-zeek.txt
+            rsh sens "cd /tmp/ids4 && tar czf /tmp/ids4-zeek.tgz *.log 2>/dev/null; ls -l /tmp/ids4-zeek.tgz"
+            rget sens /tmp/ids4-zeek.tgz artifacts/ids/Part4_Custom/zeek-custom-logs.tgz
             rget sens /tmp/part4-sensor.pcap artifacts/pcaps/part4-custom-attack.pcap
             rget kali /tmp/p4-nikto.txt artifacts/pcaps/part4-nikto.txt
             rget kali /tmp/p4-nmap.txt artifacts/pcaps/part4-nmap-scan.txt
