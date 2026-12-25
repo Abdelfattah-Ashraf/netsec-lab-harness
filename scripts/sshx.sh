@@ -2,10 +2,11 @@
 # ssh helpers for the three guests. M2 runs OpenSSH 4.7, so the legacy
 # algorithms have to be re-enabled on the client side.
 LEGACY="-oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
-SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes"
+# The Metasploitable 2 guest runs OpenSSH 4.7, so the legacy algorithms are enabled for every host.
+SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oCiphers=+aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
 
 _hn(){ case "$1" in
-  ms2)  echo "2220 msfadmin msfadmin Metasploitable2 $LEGACY";;
+  ms2)  echo "2220 msfadmin msfadmin Metasploitable2";;
   kali) echo "2222 kali kali $(VBoxManage list vms | grep -oE 'kali-linux-[^"]+' | head -1) ";;
   sens) echo "2230 lab cne417 Ubuntu-Sensor ";;
 esac; }
