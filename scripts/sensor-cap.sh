@@ -1,6 +1,6 @@
 #!/bin/bash
 # sensor capture control: sensor-cap.sh start <file> | stop
-IF=enp0s8
+IF=$(ip -o link show | grep -oE "(ens33|enp0s8)" | head -1); [ -z "$IF" ] && IF=enp0s8
 case "$1" in
   start)
     rm -f "$2"

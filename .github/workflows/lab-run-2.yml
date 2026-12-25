@@ -141,6 +141,9 @@ jobs:
               '        version: 2' \
               '        ethernets:' \
               '          enp0s8:' \
+              '            match:' \
+              '              name: enp0s8' \
+              '            set-name: ens33' \
               '            addresses: [192.168.175.133/24]' \
               '            dhcp4: no' \
               'runcmd:' \

@@ -1,6 +1,6 @@
 #!/bin/bash
 # start|stop the three engines on the sensor as root, interface enp0s8
-IF=enp0s8
+IF=$(ip -o link show | grep -oE "(ens33|enp0s8)" | head -1); [ -z "$IF" ] && IF=enp0s8
 case "$1" in
 start)
   ip link set dev $IF promisc on
