@@ -461,10 +461,11 @@ jobs:
             echo "### capinfos"
             rsh sens 'capinfos /tmp/part3.pcap' > out/16-capinfos.txt 2>&1
             cat out/16-capinfos.txt
+            rsh sens "echo cne417 | sudo -S bash /tmp/sensor-ids.sh p3conf" 2>&1 | tail -3
             echo "### snort offline"
-            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3snort; mkdir -p /tmp/p3snort; snort -c /etc/snort/snort.conf -r /tmp/part3.pcap -A fast -k none -q -l /tmp/p3snort > /dev/null 2>&1; echo snort_rc=\$?; wc -l /tmp/p3snort/alert; head -40 /tmp/p3snort/alert'" > out/16-snort.txt 2>&1
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3snort; mkdir -p /tmp/p3snort; snort -c /etc/snort/snort-p3.conf -r /tmp/part3.pcap -A fast -k none -q -l /tmp/p3snort > /dev/null 2>&1; echo snort_rc=\$?; wc -l /tmp/p3snort/alert; head -40 /tmp/p3snort/alert'" > out/16-snort.txt 2>&1
             echo "### suricata offline"
-            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3suri; mkdir -p /tmp/p3suri; suricata -r /tmp/part3.pcap -S /etc/suricata/rules/cne417.rules -c /etc/suricata/suricata.yaml -l /tmp/p3suri -k none > /dev/null 2>&1; echo suri_rc=\$?; wc -l /tmp/p3suri/fast.log; head -40 /tmp/p3suri/fast.log'" > out/16-suricata.txt 2>&1
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3suri; mkdir -p /tmp/p3suri; suricata -r /tmp/part3.pcap -S /etc/suricata/rules/cne417.rules -c /etc/suricata/suricata-p3.yaml -l /tmp/p3suri -k none > /dev/null 2>&1; echo suri_rc=\$?; wc -l /tmp/p3suri/fast.log; head -40 /tmp/p3suri/fast.log'" > out/16-suricata.txt 2>&1
             echo "### zeek offline"
             rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3zeek; mkdir -p /tmp/p3zeek; chmod 777 /tmp/p3zeek'; cd /tmp/p3zeek && /opt/zeek/bin/zeek -C -r /tmp/part3.pcap local 2>&1 | tail -3; ls /tmp/p3zeek; echo '--- conn.log head'; head -6 /tmp/p3zeek/conn.log 2>/dev/null; echo '--- notice.log'; head -8 /tmp/p3zeek/notice.log 2>/dev/null" > out/16-zeek.txt 2>&1
             head -20 out/16-snort.txt; head -20 out/16-suricata.txt; head -20 out/16-zeek.txt
