@@ -20,10 +20,8 @@ write_confs() {
 # Minimal Snort 2.9 configuration for the CNE417 lab segment.
 var HOME_NET 192.168.175.0/24
 var EXTERNAL_NET any
-var RULE_PATH /etc/snort/rules
+var RULE_PATH rules
 
-config daq: pcap
-config daq_mode: passive
 config checksum_mode: none
 config detection: search-method ac-split
 config event_queue: max_queue 8 log 3
