@@ -1,14 +1,16 @@
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 pcap=ok
-[rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 [rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-snort rc=1 Fatal Error, Quitting..
-suricata rc=1 Error: suricata: basic address vars test failed. Please check /tmp/selftest/suricata-test.yaml for errors
-zeek rc=0 
-/tmp/sensor-ids.sh: line 118: /tmp/selftest/fast.log: No such file or directory
-selftest lines: snort=0 suricata=0 zeek_conn=235
-SELFTEST snort=FAIL suricata=FAIL zeek=PASS
+--- capture: 708 bytes, ping: rtt min/avg/max/mdev = 0.505/2.800/7.155/3.080 ms
+snort rc=1
+ERROR: Can't start DAQ (-1) - No such device exists!
+Fatal Error, Quitting..
+suricata rc=0
+Notice: suricata: This is Suricata version 7.0.3 RELEASE running in USER mode
+Info: cpu: CPUs/cores online: 1
+Info: suricata: Setting engine mode to IDS mode by default
+Info: suricata: No 'host-mode': suricata is in IDS mode, using default setting 'sniffer-only'
+zeek rc=0
+selftest lines: snort=0 suricata=3 zeek_conn=10
+SELFTEST snort=FAIL suricata=PASS zeek=PASS

@@ -1,96 +1,105 @@
 ### before
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:26e5:2f7b:df5c:45c/64 fe80::3d2f:789a:eae0:e6b8/64 
-eth1             UP             fe80::b503:a614:c42:cac0/64 
+[rsh kali try 1 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 2 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 3 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 4 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 5 rc=255: kex_exchange_identification: read: Connection reset by peer]
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
 Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
-eth0      Link encap:Ethernet  HWaddr 08:00:27:04:a4:e7  
+eth0      Link encap:Ethernet  HWaddr 08:00:27:78:0b:20  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-          inet6 addr: fd17:625c:f037:2:a00:27ff:fe04:a4e7/64 Scope:Global
-          inet6 addr: fe80::a00:27ff:fe04:a4e7/64 Scope:Link
+          inet6 addr: fd17:625c:f037:2:a00:27ff:fe78:b20/64 Scope:Global
+          inet6 addr: fe80::a00:27ff:fe78:b20/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:125 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:122 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:480 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:411 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:19110 (18.6 KB)  TX bytes:16106 (15.7 KB)
+          RX bytes:82893 (80.9 KB)  TX bytes:71357 (69.6 KB)
           Base address:0xd010 Memory:f0200000-f0220000 
 
-eth1      Link encap:Ethernet  HWaddr 08:00:27:04:08:61  
+eth1      Link encap:Ethernet  HWaddr 08:00:27:ef:a9:5b  
           inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
-          inet6 addr: fe80::a00:27ff:fe04:861/64 Scope:Link
+          inet6 addr: fe80::a00:27ff:feef:a95b/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:28 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:40 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:53 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:3280 (3.2 KB)  TX bytes:3240 (3.1 KB)
+          RX bytes:13120 (12.8 KB)  TX bytes:7825 (7.6 KB)
           Base address:0xd040 Memory:f0820000-f0840000 
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:16436  Metric:1
-          RX packets:106 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:106 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:217 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:217 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:25709 (25.1 KB)  TX bytes:25709 (25.1 KB)
+          RX bytes:81173 (79.2 KB)  TX bytes:81173 (79.2 KB)
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe35:93bc/64 fe80::a00:27ff:fe35:93bc/64 
-ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe86:e0a3/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feb6:2d54/64 fe80::a00:27ff:feb6:2d54/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fedb:ffcd/64 
 ### copy helper scripts
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-kali-scp=ok
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
+lost connection
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
+lost connection
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
+lost connection
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
+lost connection
 Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
 ms2-scp=ok
 ### kali static
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-[sudo] password for kali: lab_iface=eth1
-renamed lab_iface=eth1
-Connection 'labnet' (6e313d28-2fc1-4015-ba4b-0470de643219) successfully added.
-Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:26e5:2f7b:df5c:45c/64 fe80::3d2f:789a:eae0:e6b8/64 
-eth1             UP             192.168.175.131/24 fe80::edec:ad8c:93d3:8065/64 
-default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
-10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
-192.168.175.0/24 dev eth1 proto kernel scope link src 192.168.175.131 metric 101 
+[rsh kali try 1 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 2 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 3 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 4 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 5 rc=255: kex_exchange_identification: read: Connection reset by peer]
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
 ### target static
 Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
 [sudo] password for msfadmin: 
-eth0      Link encap:Ethernet  HWaddr 08:00:27:04:a4:e7  
+eth0      Link encap:Ethernet  HWaddr 08:00:27:78:0b:20  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-          inet6 addr: fd17:625c:f037:2:a00:27ff:fe04:a4e7/64 Scope:Global
-          inet6 addr: fe80::a00:27ff:fe04:a4e7/64 Scope:Link
+          inet6 addr: fd17:625c:f037:2:a00:27ff:fe78:b20/64 Scope:Global
+          inet6 addr: fe80::a00:27ff:fe78:b20/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:182 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:163 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:538 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:459 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:28564 (27.8 KB)  TX bytes:25134 (24.5 KB)
+          RX bytes:93477 (91.2 KB)  TX bytes:81609 (79.6 KB)
           Base address:0xd010 Memory:f0200000-f0220000 
 
-eth1      Link encap:Ethernet  HWaddr 08:00:27:04:08:61  
+eth1      Link encap:Ethernet  HWaddr 08:00:27:ef:a9:5b  
           inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
-          inet6 addr: fe80::a00:27ff:fe04:861/64 Scope:Link
+          inet6 addr: fe80::a00:27ff:feef:a95b/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:11 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:28 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:80 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:57 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:3608 (3.5 KB)  TX bytes:3240 (3.1 KB)
+          RX bytes:26240 (25.6 KB)  TX bytes:8911 (8.7 KB)
           Base address:0xd040 Memory:f0820000-f0840000 
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:16436  Metric:1
-          RX packets:106 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:106 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:340 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:340 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:25709 (25.1 KB)  TX bytes:25709 (25.1 KB)
+          RX bytes:142769 (139.4 KB)  TX bytes:142769 (139.4 KB)
 ### sensor addressing
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe35:93bc/64 fe80::a00:27ff:fe35:93bc/64 
-ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe86:e0a3/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feb6:2d54/64 fe80::a00:27ff:feb6:2d54/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fedb:ffcd/64 
 network:
   version: 2
   ethernets:
@@ -102,50 +111,42 @@ network:
       dhcp4: no
 ### ping matrix
 --- kali to target and sensor
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-PING 192.168.175.135 (192.168.175.135) 56(84) bytes of data.
-64 bytes from 192.168.175.135: icmp_seq=1 ttl=64 time=1.62 ms
-64 bytes from 192.168.175.135: icmp_seq=2 ttl=64 time=1.09 ms
-
---- 192.168.175.135 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 1.092/1.355/1.618/0.263 ms
-PING 192.168.175.133 (192.168.175.133) 56(84) bytes of data.
-64 bytes from 192.168.175.133: icmp_seq=1 ttl=64 time=2.59 ms
-64 bytes from 192.168.175.133: icmp_seq=2 ttl=64 time=1.57 ms
-
---- 192.168.175.133 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 1.568/2.080/2.592/0.512 ms
+[rsh kali try 1 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 2 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 3 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 4 rc=255: kex_exchange_identification: read: Connection reset by peer]
+[rsh kali try 5 rc=255: kex_exchange_identification: read: Connection reset by peer]
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 127.0.0.1 port 2222
 --- sensor to kali and target
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 PING 192.168.175.131 (192.168.175.131) 56(84) bytes of data.
-64 bytes from 192.168.175.131: icmp_seq=1 ttl=64 time=0.576 ms
-64 bytes from 192.168.175.131: icmp_seq=2 ttl=64 time=0.548 ms
+From 192.168.175.133 icmp_seq=1 Destination Host Unreachable
+From 192.168.175.133 icmp_seq=2 Destination Host Unreachable
 
 --- 192.168.175.131 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1038ms
-rtt min/avg/max/mdev = 0.548/0.562/0.576/0.014 ms
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1042ms
+pipe 2
 PING 192.168.175.135 (192.168.175.135) 56(84) bytes of data.
-64 bytes from 192.168.175.135: icmp_seq=1 ttl=64 time=1.31 ms
-64 bytes from 192.168.175.135: icmp_seq=2 ttl=64 time=0.883 ms
+64 bytes from 192.168.175.135: icmp_seq=1 ttl=64 time=1.60 ms
+64 bytes from 192.168.175.135: icmp_seq=2 ttl=64 time=0.476 ms
 
 --- 192.168.175.135 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.883/1.095/1.308/0.212 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.476/1.039/1.602/0.563 ms
 --- target to kali and sensor
 Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
 PING 192.168.175.131 (192.168.175.131) 56(84) bytes of data.
-64 bytes from 192.168.175.131: icmp_seq=1 ttl=64 time=0.837 ms
-64 bytes from 192.168.175.131: icmp_seq=2 ttl=64 time=0.513 ms
+From 192.168.175.135 icmp_seq=1 Destination Host Unreachable
+From 192.168.175.135 icmp_seq=2 Destination Host Unreachable
 
 --- 192.168.175.131 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 999ms
-rtt min/avg/max/mdev = 0.513/0.675/0.837/0.162 ms
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1008ms
+, pipe 2
 PING 192.168.175.133 (192.168.175.133) 56(84) bytes of data.
-64 bytes from 192.168.175.133: icmp_seq=1 ttl=64 time=1.24 ms
-64 bytes from 192.168.175.133: icmp_seq=2 ttl=64 time=0.598 ms
+64 bytes from 192.168.175.133: icmp_seq=1 ttl=64 time=0.400 ms
+64 bytes from 192.168.175.133: icmp_seq=2 ttl=64 time=0.366 ms
 
 --- 192.168.175.133 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 999ms
-rtt min/avg/max/mdev = 0.598/0.921/1.245/0.324 ms
+rtt min/avg/max/mdev = 0.366/0.383/0.400/0.017 ms

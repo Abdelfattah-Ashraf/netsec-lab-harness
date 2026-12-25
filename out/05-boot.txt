@@ -5,14 +5,33 @@ VM "kali-linux-2026.4-virtualbox-amd64" has been successfully started.
 Waiting for VM "Ubuntu-Sensor" to power on...
 VM "Ubuntu-Sensor" has been successfully started.
 ### enable ssh inside kali
-[sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
-kali ssh up
-"Metasploitable2" {3c7a2e40-53b1-44cc-bb77-f5c68e4a4b46}
+Job for ssh.service failed because the control process exited with error code.
+See "systemctl status ssh.service" and "journalctl -xeu ssh.service" for details.
+Job for ssh.service failed because the control process exited with error code.
+See "systemctl status ssh.service" and "journalctl -xeu ssh.service" for details.
+Job for ssh.service failed because the control process exited with error code.
+See "systemctl status ssh.service" and "journalctl -xeu ssh.service" for details.
+Job for ssh.service failed because the control process exited with error code.
+See "systemctl status ssh.service" and "journalctl -xeu ssh.service" for details.
+"Metasploitable2" {75ac87f1-e207-4f48-b952-5393564e02d7}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {f692c50c-3687-416a-bb1f-67fab3ed9177}
+"Ubuntu-Sensor" {8d924d7f-cfd6-450f-8943-1d22a1ab9f3b}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
-try 1 ms2=ok kali=ok sensor=ok
--rw-r--r-- 1 runner runner 7558 Dec 25 20:04 artifacts/m2-console.png
--rw-r--r-- 1 runner runner 18600 Dec 25 20:04 artifacts/sensor-console.png
+try 1 ms2=ok kali= sensor=ok
+try 2 ms2=ok kali= sensor=ok
+try 3 ms2=ok kali= sensor=ok
+try 4 ms2=ok kali= sensor=ok
+try 5 ms2=ok kali= sensor=ok
+try 6 ms2=ok kali= sensor=ok
+try 7 ms2=ok kali= sensor=ok
+try 8 ms2=ok kali= sensor=ok
+try 9 ms2=ok kali= sensor=ok
+try 10 ms2=ok kali= sensor=ok
+try 11 ms2=ok kali= sensor=ok
+try 12 ms2=ok kali= sensor=ok
+try 13 ms2=ok kali= sensor=ok
+try 14 ms2=ok kali= sensor=ok
+try 15 ms2=ok kali= sensor=ok
+-rw-r--r-- 1 runner runner 7567 Dec 25 20:23 artifacts/m2-console.png
+-rw-r--r-- 1 runner runner 18671 Dec 25 20:23 artifacts/sensor-console.png
