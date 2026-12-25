@@ -1,0 +1,18 @@
+Waiting for VM "Metasploitable2" to power on...
+VM "Metasploitable2" has been successfully started.
+Waiting for VM "kali-linux-2026.4-virtualbox-amd64" to power on...
+VM "kali-linux-2026.4-virtualbox-amd64" has been successfully started.
+Waiting for VM "Ubuntu-Sensor" to power on...
+VM "Ubuntu-Sensor" has been successfully started.
+### enable ssh inside kali
+[sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+kali ssh up
+"Metasploitable2" {d9bac427-1770-4150-822c-0f27fdd7633f}
+"kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
+"Ubuntu-Sensor" {c24b397d-6b2b-443a-8d62-456cfcb29352}
+VMState="running"
+Forwarding(0)="ssh,tcp,,2220,,22"
+try 1 ms2=ok kali=ok sensor=ok
+-rw------- 1 runner runner 7558 Dec 25 19:44 artifacts/m2-console.png
+-rw------- 1 runner runner 18700 Dec 25 19:44 artifacts/sensor-console.png

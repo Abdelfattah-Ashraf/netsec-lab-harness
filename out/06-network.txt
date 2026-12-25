@@ -1,0 +1,151 @@
+### before
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:f3a:3076:f481:9752/64 fe80::5c77:309:79f7:ca58/64 
+eth1             UP             fe80::8404:54bb:647f:d97e/64 
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+eth0      Link encap:Ethernet  HWaddr 08:00:27:8b:9a:f6  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+          inet6 addr: fd17:625c:f037:2:a00:27ff:fe8b:9af6/64 Scope:Global
+          inet6 addr: fe80::a00:27ff:fe8b:9af6/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:120 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:115 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:18620 (18.1 KB)  TX bytes:15520 (15.1 KB)
+          Base address:0xd010 Memory:f0200000-f0220000 
+
+eth1      Link encap:Ethernet  HWaddr 08:00:27:70:96:b5  
+          inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe70:96b5/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:28 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:3280 (3.2 KB)  TX bytes:3240 (3.1 KB)
+          Base address:0xd040 Memory:f0820000-f0840000 
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:16436  Metric:1
+          RX packets:101 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:101 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:23573 (23.0 KB)  TX bytes:23573 (23.0 KB)
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe94:8a19/64 fe80::a00:27ff:fe94:8a19/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe98:f09c/64 
+### copy helper scripts
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+kali-scp=ok
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+ms2-scp=ok
+### kali static
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[sudo] password for kali: lab_iface=eth1
+renamed lab_iface=eth1
+Connection 'labnet' (52c99f06-1e08-48ba-ac57-2b1e8bf9a983) successfully added.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:f3a:3076:f481:9752/64 fe80::5c77:309:79f7:ca58/64 
+eth1             UP             192.168.175.131/24 fe80::61b2:1e96:40a3:f1c1/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+192.168.175.0/24 dev eth1 proto kernel scope link src 192.168.175.131 metric 101 
+### target static
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+[sudo] password for msfadmin: 
+eth0      Link encap:Ethernet  HWaddr 08:00:27:8b:9a:f6  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+          inet6 addr: fd17:625c:f037:2:a00:27ff:fe8b:9af6/64 Scope:Global
+          inet6 addr: fe80::a00:27ff:fe8b:9af6/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:182 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:162 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:28512 (27.8 KB)  TX bytes:25080 (24.4 KB)
+          Base address:0xd010 Memory:f0200000-f0220000 
+
+eth1      Link encap:Ethernet  HWaddr 08:00:27:70:96:b5  
+          inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe70:96b5/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:28 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:3280 (3.2 KB)  TX bytes:3240 (3.1 KB)
+          Base address:0xd040 Memory:f0820000-f0840000 
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:16436  Metric:1
+          RX packets:101 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:101 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:23573 (23.0 KB)  TX bytes:23573 (23.0 KB)
+### sensor addressing
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe94:8a19/64 fe80::a00:27ff:fe94:8a19/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe98:f09c/64 
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      match:
+        name: enp0s8
+      set-name: ens33
+      addresses: [192.168.175.133/24]
+      dhcp4: no
+### ping matrix
+--- kali to target and sensor
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+PING 192.168.175.135 (192.168.175.135) 56(84) bytes of data.
+64 bytes from 192.168.175.135: icmp_seq=1 ttl=64 time=1.53 ms
+64 bytes from 192.168.175.135: icmp_seq=2 ttl=64 time=0.772 ms
+
+--- 192.168.175.135 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.772/1.153/1.534/0.381 ms
+PING 192.168.175.133 (192.168.175.133) 56(84) bytes of data.
+64 bytes from 192.168.175.133: icmp_seq=1 ttl=64 time=1.19 ms
+64 bytes from 192.168.175.133: icmp_seq=2 ttl=64 time=2.08 ms
+
+--- 192.168.175.133 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1034ms
+rtt min/avg/max/mdev = 1.189/1.635/2.081/0.446 ms
+--- sensor to kali and target
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+PING 192.168.175.131 (192.168.175.131) 56(84) bytes of data.
+64 bytes from 192.168.175.131: icmp_seq=1 ttl=64 time=0.838 ms
+64 bytes from 192.168.175.131: icmp_seq=2 ttl=64 time=0.942 ms
+
+--- 192.168.175.131 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.838/0.890/0.942/0.052 ms
+PING 192.168.175.135 (192.168.175.135) 56(84) bytes of data.
+64 bytes from 192.168.175.135: icmp_seq=1 ttl=64 time=1.46 ms
+64 bytes from 192.168.175.135: icmp_seq=2 ttl=64 time=1.40 ms
+
+--- 192.168.175.135 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 1.399/1.431/1.464/0.032 ms
+--- target to kali and sensor
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+PING 192.168.175.131 (192.168.175.131) 56(84) bytes of data.
+64 bytes from 192.168.175.131: icmp_seq=1 ttl=64 time=0.679 ms
+64 bytes from 192.168.175.131: icmp_seq=2 ttl=64 time=1.03 ms
+
+--- 192.168.175.131 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.679/0.856/1.033/0.177 ms
+PING 192.168.175.133 (192.168.175.133) 56(84) bytes of data.
+64 bytes from 192.168.175.133: icmp_seq=1 ttl=64 time=1.03 ms
+64 bytes from 192.168.175.133: icmp_seq=2 ttl=64 time=1.90 ms
+
+--- 192.168.175.133 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 1.037/1.472/1.908/0.437 ms

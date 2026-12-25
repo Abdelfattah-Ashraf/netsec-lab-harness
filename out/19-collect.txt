@@ -1,0 +1,20 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+ls: cannot access '/home/kali/cne417/pcaps': No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+-rw-r--r-- 1 lab lab 2069786 Dec 25 19:48 /tmp/st.pcap
+artifacts/ids/Part2_Online:
+total 0
+
+artifacts/ids/Part3_Offline:
+total 0
+
+artifacts/ids/Part4_Custom:
+total 0
+
+artifacts/pcaps:
+total 0
+
+screenshots:
+total 0
+52K	artifacts
+4.0K	screenshots
