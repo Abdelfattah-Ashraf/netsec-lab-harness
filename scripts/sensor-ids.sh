@@ -31,6 +31,7 @@ config event_queue: max_queue 8 log 3
 include $RULE_PATH/cne417-local.rules
 include $RULE_PATH/cne417-scan.rules
 CONF
+  chmod 644 /etc/snort/snort.conf
 
   cat > /etc/suricata/suricata.yaml <<'YAML'
 %YAML 1.1
@@ -65,6 +66,7 @@ outputs:
         - ssh
         - flow
 YAML
+  chmod 644 /etc/suricata/suricata.yaml
 }
 
 setup() {
@@ -80,7 +82,8 @@ setup() {
     echo "deb [signed-by=/usr/share/keyrings/zeek.gpg] http://download.opensuse.org/repositories/security:/zeek/$rel/ /" \
       > /etc/apt/sources.list.d/zeek.list
     apt-get update -qq 2>/dev/null
-    if apt-get install -y zeek > /tmp/zeek.log 2>&1; then echo "zeek installed from $rel"; break; fi
+    if apt-get install -y zeek-core zeekctl > /tmp/zeek.log 2>&1; then echo "zeek-core installed from $rel"; break; fi
+    apt-get -f install -y > /tmp/zeek-fix.log 2>&1; apt-get install -y zeek-core zeekctl > /tmp/zeek2.log 2>&1 && { echo "zeek-core installed from $rel after fix-broken"; break; }
     echo "zeek from $rel failed: $(tail -2 /tmp/zeek.log | tr '\n' ' ')"
   done
   ls -l /opt/zeek/bin/zeek 2>/dev/null || echo "ZEEK MISSING"
@@ -101,15 +104,22 @@ selftest() {
   D=/tmp/selftest; rm -rf "$D"; mkdir -p "$D"
   [ -s "$PCAP" ] || { echo "SELFTEST no pcap at $PCAP"; return 1; }
   cp "$PCAP" "$D/st.pcap"
-  snort -A fast -q -c /etc/snort/snort.conf -r "$D/st.pcap" -l "$D" > "$D/snort.out" 2>&1
-  suricata -r "$D/st.pcap" -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l "$D" > "$D/suricata.out" 2>&1
-  ( cd "$D" && /opt/zeek/bin/zeek -r st.pcap local > zeek.out 2>&1 )
-  SN=$(grep -c . "$D/alert" 2>/dev/null || echo 0)
-  SU=$(grep -c . "$D/fast.log" 2>/dev/null || echo 0)
-  ZK=$(grep -c . "$D/conn.log" 2>/dev/null || echo 0)
+  # The stored capture used here is not on the lab subnet, so HOME_NET is widened to any for this
+  # functional check only: the question is whether each engine loads its rules and writes output.
+  sed 's|^var HOME_NET.*|var HOME_NET any|' /etc/snort/snort.conf > "$D/snort-test.conf"
+  sed 's|HOME_NET: "[^"]*"|HOME_NET: "any"|' /etc/suricata/suricata.yaml > "$D/suricata-test.yaml"
+  snort -A fast -q -k none -c "$D/snort-test.conf" -r "$D/st.pcap" -l "$D" > "$D/snort.out" 2>&1
+  echo "snort rc=$? $(tail -1 "$D/snort.out")"
+  suricata -r "$D/st.pcap" -c "$D/suricata-test.yaml" -S /etc/suricata/rules/cne417.rules -l "$D" -k none > "$D/suricata.out" 2>&1
+  echo "suricata rc=$? $(tail -1 "$D/suricata.out")"
+  ( cd "$D" && /opt/zeek/bin/zeek -C -r st.pcap local > zeek.out 2>&1 )
+  echo "zeek rc=$? $(tail -1 "$D/zeek.out" 2>/dev/null)"
+  SN=$(wc -l < "$D/alert" 2>/dev/null | tr -d ' '); SN=${SN:-0}
+  SU=$(wc -l < "$D/fast.log" 2>/dev/null | tr -d ' '); SU=${SU:-0}
+  ZK=$(wc -l < "$D/conn.log" 2>/dev/null | tr -d ' '); ZK=${ZK:-0}
   echo "selftest lines: snort=$SN suricata=$SU zeek_conn=$ZK"
-  echo "SELFTEST snort=$([ "$SN" -gt 0 ] && echo PASS || echo FAIL) suricata=$([ "$SU" -gt 0 ] && echo PASS || echo FAIL) zeek=$([ "$ZK" -gt 0 ] && echo PASS || echo FAIL)"
-  [ "$SN" -gt 0 ] && [ "$SU" -gt 0 ] && [ "$ZK" -gt 0 ]
+  echo "SELFTEST snort=$([ "${SN:-0}" -gt 0 ] && echo PASS || echo FAIL) suricata=$([ "${SU:-0}" -gt 0 ] && echo PASS || echo FAIL) zeek=$([ "${ZK:-0}" -gt 0 ] && echo PASS || echo FAIL)"
+  [ "${SN:-0}" -gt 0 ] && [ "${SU:-0}" -gt 0 ] && [ "${ZK:-0}" -gt 0 ]
 }
 
 start() {
@@ -117,11 +127,11 @@ start() {
   IF=$(iface)
   ip link set dev "$IF" promisc on
   rm -rf "$D"; mkdir -p "$D"; chmod 777 "$D"
-  nohup snort -A fast -q -c /etc/snort/snort.conf -i "$IF" -l "$D" > "$D/snort-console.log" 2>&1 &
+  nohup snort -A fast -q -k none -c /etc/snort/snort.conf -i "$IF" -l "$D" > "$D/snort-console.log" 2>&1 &
   echo $! > "$D/snort.pid"
-  nohup suricata -i "$IF" -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l "$D" > "$D/suricata-console.log" 2>&1 &
+  nohup suricata -i "$IF" -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l "$D" > "$D/suricata-console.log" 2>&1 &
   echo $! > "$D/suricata.pid"
-  ( cd "$D" && nohup /opt/zeek/bin/zeek -i "$IF" local > "$D/zeek-console.log" 2>&1 & echo $! > "$D/zeek.pid" )
+  ( cd "$D" && nohup /opt/zeek/bin/zeek -C -i "$IF" local > "$D/zeek-console.log" 2>&1 & echo $! > "$D/zeek.pid" )
   sleep 20
   echo "--- interface $IF"; ip -o link show dev "$IF" | grep -o PROMISC || echo NO_PROMISC
   echo "--- snort"; tail -2 "$D/snort-console.log"
@@ -142,6 +152,15 @@ stop() {
   echo "--- zeek logs"; ls "$D"/*.log 2>/dev/null | head -20
 }
 
+p3conf() {
+  # Part 3 is a capture from an unfamiliar network, so the offline pass runs with HOME_NET any.
+  sed 's|^var HOME_NET.*|var HOME_NET any|' /etc/snort/snort.conf > /etc/snort/snort-p3.conf
+  sed 's|HOME_NET: "[^"]*"|HOME_NET: "any"|; s|EXTERNAL_NET: "!\$HOME_NET"|EXTERNAL_NET: "any"|' \
+      /etc/suricata/suricata.yaml > /etc/suricata/suricata-p3.yaml
+  chmod 644 /etc/snort/snort-p3.conf /etc/suricata/suricata-p3.yaml
+  echo "P3CONF ready"; grep -n 'HOME_NET' /etc/snort/snort-p3.conf /etc/suricata/suricata-p3.yaml | head -4
+}
+
 promisc() {
   IF=$(iface)
   ip link set dev "$IF" promisc on
@@ -157,6 +176,7 @@ case "${1:-}" in
   start) shift; start "${1:-/tmp/ids}" ;;
   stop) shift; stop "${1:-/tmp/ids}" ;;
   promisc) promisc ;;
+  p3conf) p3conf ;;
   status) IF=$(iface); echo "iface=$IF"; ps -eo pid,cmd | grep -E 'snort|suricata|zeek' | grep -v grep ;;
   *) echo "usage: $0 setup|selftest PCAP|start DIR|stop DIR|status" ;;
 esac
