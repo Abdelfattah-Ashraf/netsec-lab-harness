@@ -1,8 +1,8 @@
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-/dev/sda1          10837  2302      8519  22% /
--rw-r--r-- 1 root root     361 Dec 26 14:34 /tmp/ids/capture_loss.log
--rw-r--r-- 1 root root 1950538 Dec 26 14:34 /tmp/ids/conn.log
--rw-r--r-- 1 root root    1517 Dec 26 14:34 /tmp/ids/fast.log
--rw-r--r-- 1 root root     241 Dec 26 14:34 /tmp/ids/known_hosts.log
--rw-r--r-- 1 root root     873 Dec 26 14:34 /tmp/ids/known_services.log
--rw-r--r-- 1 root root   35783 Dec 26 14:34 /tmp/ids/loaded_scripts.log
+/dev/sda1          10837  2342      8479  22% /
+-rw-r--r-- 1 root root     250 Dec 26 16:21 /tmp/ids/capture_loss.log
+-rw-r--r-- 1 root root 2291596 Dec 26 16:28 /tmp/ids/conn.log
+-rw-r--r-- 1 root root     647 Dec 26 16:27 /tmp/ids/dce_rpc.log
+-rw-r--r-- 1 root root   19460 Dec 26 17:04 /tmp/ids/fast.log
+-rw-r--r-- 1 root root  165375 Dec 26 16:26 /tmp/ids/files.log
+-rw-r--r-- 1 root root     721 Dec 26 16:28 /tmp/ids/ftp.log

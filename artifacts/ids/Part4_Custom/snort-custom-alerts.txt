@@ -1,37 +1,151 @@
-12/26-13:54:11.016828  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:80
-12/26-13:54:11.016828  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:53
-12/26-13:54:11.018114  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:22
-12/26-13:54:11.018114  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:21
-12/26-13:54:11.018114  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:445
-12/26-13:54:14.781686  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:9001
-12/26-13:54:15.342430  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:4445
-12/26-13:54:16.960112  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:38963
-12/26-13:56:33.032435  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49802 -> 192.168.175.135:80
-12/26-13:56:36.033859  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47518 -> 192.168.175.135:80
-12/26-13:56:36.257858  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47526 -> 192.168.175.135:80
-12/26-13:56:39.554842  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47614 -> 192.168.175.135:80
-12/26-13:56:39.696443  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47622 -> 192.168.175.135:80
-12/26-13:56:39.769115  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:47622 -> 192.168.175.135:80
-12/26-13:56:39.770354  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:47622 -> 192.168.175.135:80
-12/26-13:56:39.808900  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47628 -> 192.168.175.135:80
-12/26-13:56:39.813226  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47644 -> 192.168.175.135:80
-12/26-13:56:39.820010  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47658 -> 192.168.175.135:80
-12/26-13:56:39.825373  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:47658 -> 192.168.175.135:80
-12/26-13:56:47.065928  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:58438 -> 192.168.175.135:80
-12/26-13:56:47.084725  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:58438 -> 192.168.175.135:80
-12/26-13:56:47.086133  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:58438 -> 192.168.175.135:80
-12/26-13:56:54.218940  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:58608 -> 192.168.175.135:80
-12/26-13:56:54.792493  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49674 -> 192.168.175.135:80
-12/26-13:56:55.546425  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49710 -> 192.168.175.135:80
-12/26-13:56:56.141086  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49720 -> 192.168.175.135:80
-12/26-13:56:59.144630  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49842 -> 192.168.175.135:80
-12/26-13:58:03.261174  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39481 -> 192.168.175.135:445
-12/26-13:58:05.038312  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39655 -> 192.168.175.135:21
-12/26-13:58:05.038959  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36073 -> 192.168.175.135:22
-12/26-13:58:05.048129  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:39155 -> 192.168.175.135:80
-12/26-13:58:05.051703  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:41289 -> 192.168.175.135:445
-12/26-13:58:05.054996  [**] [1:1000032:1] CNE417 distcc service connection (port 3632) [**] [Priority: 0] {TCP} 192.168.175.131:37567 -> 192.168.175.135:3632
-12/26-13:58:05.084531  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:35767 -> 192.168.175.135:6667
-12/26-13:58:05.086033  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:45687 -> 192.168.175.135:9001
-12/26-14:32:04.137150  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.135:55745 -> 192.168.175.131:9001
-12/26-14:32:04.137762  [**] [1:1000015:1] CNE417 EXFILTRATION MARKER leaving the lab segment [**] [Priority: 0] {TCP} 192.168.175.135:55745 -> 192.168.175.131:9001
+12/26-16:23:25.610521  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:80
+12/26-16:23:25.610521  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:445
+12/26-16:23:25.614902  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:22
+12/26-16:23:25.614902  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:199
+12/26-16:23:25.615387  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:21
+12/26-16:23:26.066430  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:9001
+12/26-16:25:42.791334  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54440 -> 192.168.175.135:80
+12/26-16:25:42.792006  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54448 -> 192.168.175.135:80
+12/26-16:25:42.794078  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54450 -> 192.168.175.135:80
+12/26-16:25:42.857678  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54452 -> 192.168.175.135:80
+12/26-16:25:42.861734  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54466 -> 192.168.175.135:80
+12/26-16:25:42.900706  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54478 -> 192.168.175.135:80
+12/26-16:25:42.917021  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:737 -> 192.168.175.135:111
+12/26-16:25:42.943656  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54480 -> 192.168.175.135:80
+12/26-16:25:43.081554  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54482 -> 192.168.175.135:80
+12/26-16:25:43.130108  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54494 -> 192.168.175.135:80
+12/26-16:25:43.160925  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54506 -> 192.168.175.135:80
+12/26-16:25:43.270302  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54516 -> 192.168.175.135:80
+12/26-16:25:44.116395  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54528 -> 192.168.175.135:80
+12/26-16:25:44.709911  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54534 -> 192.168.175.135:80
+12/26-16:25:44.710538  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54534 -> 192.168.175.135:80
+12/26-16:25:44.715450  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54546 -> 192.168.175.135:80
+12/26-16:25:44.738984  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54548 -> 192.168.175.135:80
+12/26-16:25:44.739818  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54548 -> 192.168.175.135:80
+12/26-16:25:44.755797  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54548 -> 192.168.175.135:80
+12/26-16:25:45.042183  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54564 -> 192.168.175.135:80
+12/26-16:25:45.260172  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54576 -> 192.168.175.135:80
+12/26-16:25:45.496663  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54584 -> 192.168.175.135:80
+12/26-16:25:45.698103  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54598 -> 192.168.175.135:80
+12/26-16:25:45.910564  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54600 -> 192.168.175.135:80
+12/26-16:25:46.114703  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54612 -> 192.168.175.135:80
+12/26-16:25:46.118728  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54626 -> 192.168.175.135:80
+12/26-16:25:46.119693  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54626 -> 192.168.175.135:80
+12/26-16:25:46.138814  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54640 -> 192.168.175.135:80
+12/26-16:25:46.158844  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54648 -> 192.168.175.135:80
+12/26-16:25:46.191525  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54648 -> 192.168.175.135:80
+12/26-16:25:46.489370  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54660 -> 192.168.175.135:80
+12/26-16:25:46.626597  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54666 -> 192.168.175.135:80
+12/26-16:25:46.942938  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54672 -> 192.168.175.135:80
+12/26-16:25:47.187701  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54676 -> 192.168.175.135:80
+12/26-16:25:47.344978  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54688 -> 192.168.175.135:80
+12/26-16:25:47.424602  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54688 -> 192.168.175.135:80
+12/26-16:25:47.425854  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54688 -> 192.168.175.135:80
+12/26-16:25:47.463085  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54692 -> 192.168.175.135:80
+12/26-16:25:47.467419  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54700 -> 192.168.175.135:80
+12/26-16:25:47.475255  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54714 -> 192.168.175.135:80
+12/26-16:25:47.483464  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54714 -> 192.168.175.135:80
+12/26-16:25:47.726370  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54720 -> 192.168.175.135:80
+12/26-16:25:47.738664  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54732 -> 192.168.175.135:80
+12/26-16:25:47.741828  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54742 -> 192.168.175.135:80
+12/26-16:25:47.744968  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54746 -> 192.168.175.135:80
+12/26-16:25:47.778477  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54746 -> 192.168.175.135:80
+12/26-16:25:47.780466  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54746 -> 192.168.175.135:80
+12/26-16:25:47.967422  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54746 -> 192.168.175.135:80
+12/26-16:25:47.973221  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54746 -> 192.168.175.135:80
+12/26-16:25:48.116032  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54756 -> 192.168.175.135:80
+12/26-16:25:48.206539  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:54756 -> 192.168.175.135:80
+12/26-16:25:48.517822  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54772 -> 192.168.175.135:80
+12/26-16:25:48.786369  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34406 -> 192.168.175.135:80
+12/26-16:25:49.232429  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34406 -> 192.168.175.135:80
+12/26-16:25:49.450574  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34420 -> 192.168.175.135:80
+12/26-16:25:49.501440  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34422 -> 192.168.175.135:80
+12/26-16:25:49.742583  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34422 -> 192.168.175.135:80
+12/26-16:25:49.744496  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34428 -> 192.168.175.135:80
+12/26-16:25:49.745164  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34428 -> 192.168.175.135:80
+12/26-16:25:50.204038  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34440 -> 192.168.175.135:80
+12/26-16:25:51.125741  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34452 -> 192.168.175.135:80
+12/26-16:25:51.182485  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34462 -> 192.168.175.135:80
+12/26-16:25:51.571588  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34470 -> 192.168.175.135:80
+12/26-16:25:51.870288  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:34472 -> 192.168.175.135:80
+12/26-16:25:51.870288  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34472 -> 192.168.175.135:80
+12/26-16:25:52.242231  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34480 -> 192.168.175.135:80
+12/26-16:25:52.483393  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34486 -> 192.168.175.135:80
+12/26-16:25:52.712089  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34502 -> 192.168.175.135:80
+12/26-16:25:52.961884  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34508 -> 192.168.175.135:80
+12/26-16:25:53.211243  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34522 -> 192.168.175.135:80
+12/26-16:25:53.377679  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34522 -> 192.168.175.135:80
+12/26-16:25:53.379668  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34522 -> 192.168.175.135:80
+12/26-16:25:53.471440  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34532 -> 192.168.175.135:80
+12/26-16:25:53.700042  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34534 -> 192.168.175.135:80
+12/26-16:25:53.751520  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34548 -> 192.168.175.135:80
+12/26-16:25:53.969847  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34558 -> 192.168.175.135:80
+12/26-16:25:54.230771  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34572 -> 192.168.175.135:80
+12/26-16:25:54.544304  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34582 -> 192.168.175.135:80
+12/26-16:25:55.062929  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34594 -> 192.168.175.135:80
+12/26-16:25:55.350309  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34604 -> 192.168.175.135:80
+12/26-16:25:55.371685  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34604 -> 192.168.175.135:80
+12/26-16:25:55.373651  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:34604 -> 192.168.175.135:80
+12/26-16:25:55.725675  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34606 -> 192.168.175.135:80
+12/26-16:25:56.541697  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34620 -> 192.168.175.135:80
+12/26-16:25:58.715503  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:34696 -> 192.168.175.135:80
+12/26-16:26:01.936485  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37220 -> 192.168.175.135:80
+12/26-16:26:04.176374  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37224 -> 192.168.175.135:80
+12/26-16:26:04.477282  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37234 -> 192.168.175.135:80
+12/26-16:26:04.916317  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37250 -> 192.168.175.135:80
+12/26-16:26:05.153954  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37252 -> 192.168.175.135:80
+12/26-16:26:05.359144  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37262 -> 192.168.175.135:80
+12/26-16:26:05.643444  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37270 -> 192.168.175.135:80
+12/26-16:26:06.440225  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37280 -> 192.168.175.135:80
+12/26-16:26:08.767524  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42592 -> 192.168.175.135:80
+12/26-16:26:09.012937  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42596 -> 192.168.175.135:80
+12/26-16:26:09.374824  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42600 -> 192.168.175.135:80
+12/26-16:26:09.611767  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42612 -> 192.168.175.135:80
+12/26-16:26:09.847822  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42618 -> 192.168.175.135:80
+12/26-16:26:10.066903  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42630 -> 192.168.175.135:80
+12/26-16:26:10.246222  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42644 -> 192.168.175.135:80
+12/26-16:26:10.264106  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42654 -> 192.168.175.135:80
+12/26-16:26:10.648378  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42668 -> 192.168.175.135:80
+12/26-16:26:11.495454  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42670 -> 192.168.175.135:80
+12/26-16:26:13.722362  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42680 -> 192.168.175.135:80
+12/26-16:26:13.966809  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42696 -> 192.168.175.135:80
+12/26-16:26:14.224071  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42702 -> 192.168.175.135:80
+12/26-16:26:14.622633  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42704 -> 192.168.175.135:80
+12/26-16:26:14.868826  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42720 -> 192.168.175.135:80
+12/26-16:26:15.100602  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42736 -> 192.168.175.135:80
+12/26-16:26:15.315707  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42740 -> 192.168.175.135:80
+12/26-16:26:15.556944  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42756 -> 192.168.175.135:80
+12/26-16:26:15.834111  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42772 -> 192.168.175.135:80
+12/26-16:26:16.123184  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42780 -> 192.168.175.135:80
+12/26-16:26:16.360536  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42796 -> 192.168.175.135:80
+12/26-16:26:16.622146  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42798 -> 192.168.175.135:80
+12/26-16:26:16.919669  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42812 -> 192.168.175.135:80
+12/26-16:26:16.954720  [**] [1:1000018:1] CNE417 Nikto web scanner User-Agent [**] [Priority: 0] {TCP} 192.168.175.131:42812 -> 192.168.175.135:80
+12/26-16:26:16.960144  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42828 -> 192.168.175.135:80
+12/26-16:26:16.963843  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42836 -> 192.168.175.135:80
+12/26-16:26:17.788546  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42844 -> 192.168.175.135:80
+12/26-16:26:18.020341  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42858 -> 192.168.175.135:80
+12/26-16:27:14.491073  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:42121 -> 192.168.175.135:445
+12/26-16:27:16.210519  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36301 -> 192.168.175.135:21
+12/26-16:27:16.219434  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:44751 -> 192.168.175.135:22
+12/26-16:27:16.221602  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:40459 -> 192.168.175.135:80
+12/26-16:27:16.221911  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43643 -> 192.168.175.135:445
+12/26-16:27:16.222510  [**] [1:1000032:1] CNE417 distcc service connection (port 3632) [**] [Priority: 0] {TCP} 192.168.175.131:42611 -> 192.168.175.135:3632
+12/26-16:27:16.348133  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:43667 -> 192.168.175.135:6667
+12/26-16:27:16.348743  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:36337 -> 192.168.175.135:9001
+12/26-16:27:56.899884  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34973 -> 192.168.175.135:445
+12/26-16:27:58.111604  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:45739 -> 192.168.175.135:445
+12/26-16:27:58.200948  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:45993 -> 192.168.175.135:21
+12/26-16:27:58.280245  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36800 -> 192.168.175.135:22
+12/26-16:27:58.297646  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36816 -> 192.168.175.135:22
+12/26-16:28:08.530079  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:34873 -> 192.168.175.135:6667
+12/26-16:28:20.909881  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:43719 -> 192.168.175.135:6667
+12/26-16:28:20.913261  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Priority: 0] {TCP} 192.168.175.131:43719 -> 192.168.175.135:6667
+12/26-16:28:21.922451  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51913 -> 192.168.175.131:4444
+12/26-16:28:21.925540  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51914 -> 192.168.175.131:4444
+12/26-16:53:24.469026  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34815 -> 192.168.175.135:22
+12/26-17:02:57.857524  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.135:33203 -> 192.168.175.131:4445
+12/26-17:03:42.237245  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.135:33206 -> 192.168.175.131:4445
+12/26-17:03:57.854431  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.135:33207 -> 192.168.175.131:4445
+12/26-17:04:22.227317  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.135:33209 -> 192.168.175.131:4445
+12/26-17:04:42.222371  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.135:33210 -> 192.168.175.131:4445

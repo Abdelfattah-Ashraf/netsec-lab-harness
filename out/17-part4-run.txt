@@ -13,27 +13,27 @@ The filesystem is already 2883323 (4k) blocks long.  Nothing to do!
 
 /dev/sda1        11G  2.2G  8.5G  21% /
 ### engines live
-  13246 /opt/zeek/bin/zeek -C -i ens33 local
-  13413 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-  13414 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-  13417 /opt/zeek/bin/zeek -C -i ens33 local
-  13590 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-  13591 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-  13594 /opt/zeek/bin/zeek -C -i ens33 local
-  13763 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-  13764 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-  13767 /opt/zeek/bin/zeek -C -i ens33 local
+  13174 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+  13340 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+  13341 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+  13344 /opt/zeek/bin/zeek -C -i ens33 local
+  13520 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+  13521 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+  13524 /opt/zeek/bin/zeek -C -i ens33 local
+  13689 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+  13690 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+  13693 /opt/zeek/bin/zeek -C -i ens33 local
 ### capture started on the sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 262144 bytes
--rw-r--r-- 1 tcpdump tcpdump 24 Dec 26 13:54 /tmp/part4-sensor.pcap
+-rw-r--r-- 1 tcpdump tcpdump 24 Dec 26 16:23 /tmp/part4-sensor.pcap
 ### the attack
 === 4.6 exfiltration: dummy file on the target ===
 resource (/tmp/p4.rc)> sessions -i 2 -c "echo CNE417_EXFIL_$(date -u +%Y%m%dT%H%M%SZ) > /tmp/cne417-exfil.txt; cat /tmp/cne417-exfil.txt; sha256sum /tmp/cne417-exfil.txt; ls -l /tmp/cne417-exfil.txt"
 [*] Running 'echo CNE417_EXFIL_$(date -u +%Y%m%dT%H%M%SZ) > /tmp/cne417-exfil.txt; cat /tmp/cne417-exfil.txt; sha256sum /tmp/cne417-exfil.txt; ls -l /tmp/cne417-exfil.txt' on shell session 2 (192.168.175.135)
-CNE417_EXFIL_20261226T143158Z
-a4db104830e22416c89472d91658d9500af1e3c1e270168a53db12e22af9a8ac  /tmp/cne417-exfil.txt
--rw-r--r-- 1 msfadmin msfadmin 30 2026-12-26 09:31 /tmp/cne417-exfil.txt
+CNE417_EXFIL_20261226T170227Z
+7ae010151878a4dcc77e8982158002e514620492addba591b24533705038d745  /tmp/cne417-exfil.txt
+-rw-r--r-- 1 msfadmin msfadmin 30 2026-12-26 12:02 /tmp/cne417-exfil.txt
 
 resource (/tmp/p4.rc)> echo === 4.6 the same file over netcat to 9001 ===
 [*] exec: echo === 4.6 the same file over netcat to 9001 ===
@@ -61,9 +61,9 @@ Active sessions
 
   Id  Name  Type                   Information                            Connection
   --  ----  ----                   -----------                            ----------
-  1         shell cmd/unix                                                192.168.175.131:4444 -> 192.168.175.135:41733 (192.168.175.135)
-  2         shell linux            SSH msfadmin @ 192.168.175.135:22      192.168.175.131:41851 -> 192.168.175.135:22 (192.168.175.135)
-  3         meterpreter x86/linux  msfadmin @ metasploitable.localdomain  192.168.175.131:4444 -> 192.168.175.135:43703 (192.168.175.135)
+  1         shell cmd/unix                                                192.168.175.131:4444 -> 192.168.175.135:51913 (192.168.175.135)
+  2         shell linux            SSH msfadmin @ 192.168.175.135:22      192.168.175.131:34815 -> 192.168.175.135:22 (192.168.175.135)
+  3         meterpreter x86/linux  msfadmin @ metasploitable.localdomain  192.168.175.131:4444 -> 192.168.175.135:59476 (192.168.175.135)
 
 resource (/tmp/p4.rc)> echo === END PART 4 ===
 [*] exec: echo === END PART 4 ===
@@ -80,103 +80,123 @@ stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
-[4mmsf[0m exploit([1m[31mmulti/handler[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
+[4mmsf[0m auxiliary([1m[31mscanner/ssh/ssh_login[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
 [*] You have active sessions open, to exit anyway type "exit -y"
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
 stty: 'standard input': Inappropriate ioctl for device
-[4mmsf[0m exploit([1m[31mmulti/handler[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
+[4mmsf[0m auxiliary([1m[31mscanner/ssh/ssh_login[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
 ### stop the capture
-572608 packets captured
-2267375 packets received by filter
-1694767 packets dropped by kernel
--rw-r--r-- 1 tcpdump tcpdump 54122708 Dec 26 14:32 /tmp/part4-sensor.pcap
+740082 packets captured
+2363361 packets received by filter
+1623279 packets dropped by kernel
+-rw-r--r-- 1 tcpdump tcpdump 72486408 Dec 26 17:04 /tmp/part4-sensor.pcap
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part4-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   572 k
-File size:           54 MB
-Data size:           44 MB
-Capture duration:    2317.006350 seconds
-First packet time:   2026-12-26 13:54:10.387807
-Last packet time:    2026-12-26 14:32:47.394157
-Data byte rate:      19 kBps
+Number of packets:   740 k
+File size:           72 MB
+Data size:           60 MB
+Capture duration:    2457.383865 seconds
+First packet time:   2026-12-26 16:23:24.844916
+Last packet time:    2026-12-26 17:04:22.228781
+Data byte rate:      24 kBps
 ### stop engines
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 --- files in /tmp/ids
-total 4360
--rw-r--r-- 1 root root    5746 Dec 26 14:34 alert
--rw-r--r-- 1 root root     361 Dec 26 14:34 capture_loss.log
--rw-r--r-- 1 root root 1950538 Dec 26 14:34 conn.log
--rw-r--r-- 1 root root 2399962 Dec 26 14:34 eve.json
--rw-r--r-- 1 root root    1517 Dec 26 14:34 fast.log
--rw-r--r-- 1 root root     241 Dec 26 14:34 known_hosts.log
--rw-r--r-- 1 root root     873 Dec 26 14:34 known_services.log
--rw-r--r-- 1 root root   35783 Dec 26 14:34 loaded_scripts.log
--rw-r--r-- 1 root root    1350 Dec 26 14:34 notice.log
--rw-r--r-- 1 root root     278 Dec 26 14:34 packet_filter.log
--rw-r--r-- 1 root root     405 Dec 26 14:34 reporter.log
--rw-r--r-- 1 root root       0 Dec 26 13:50 snort-console.log
--rw------- 1 root root    6223 Dec 26 14:34 snort.log.1798293059
--rw-r--r-- 1 root root       6 Dec 26 13:50 snort.pid
--rw-r--r-- 1 root root     943 Dec 26 14:34 stats.log
--rw-r--r-- 1 root root    2418 Dec 26 14:34 suricata-console.log
--rw-r--r-- 1 root root       6 Dec 26 13:50 suricata.pid
--rw-r--r-- 1 root root     177 Dec 26 14:34 zeek-console.log
--rw-r--r-- 1 root root       6 Dec 26 13:50 zeek.pid
---- snort alerts: 37 lines
-12/26-13:54:11.016828  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:80
-12/26-13:54:11.016828  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:53
-12/26-13:54:11.018114  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:22
-12/26-13:54:11.018114  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:21
-12/26-13:54:11.018114  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:445
-12/26-13:54:14.781686  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:9001
-12/26-13:54:15.342430  [**] [1:1000031:1] CNE417 Connection to TCP/4445 (persistent C2 beacon) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:4445
-12/26-13:54:16.960112  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:43743 -> 192.168.175.135:38963
-12/26-13:56:33.032435  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:49802 -> 192.168.175.135:80
-12/26-13:56:36.033859  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47518 -> 192.168.175.135:80
-12/26-13:56:36.257858  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47526 -> 192.168.175.135:80
-12/26-13:56:39.554842  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:47614 -> 192.168.175.135:80
---- suricata fast.log: 8 lines
-12/26/2026-13:54:11.016828  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:80
-12/26/2026-13:54:11.016828  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:53
-12/26/2026-13:54:11.018114  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:22
-12/26/2026-13:54:11.018114  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:21
-12/26/2026-13:54:11.018114  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:445
-12/26/2026-13:54:17.036455  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:25213
-12/26/2026-13:54:17.744058  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43743 -> 192.168.175.135:52685
-12/26/2026-13:58:03.261174  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:39481 -> 192.168.175.135:445
+total 6796
+-rw-r--r-- 1 root root   23099 Dec 26 17:04 alert
+-rw-r--r-- 1 root root     250 Dec 26 16:21 capture_loss.log
+-rw-r--r-- 1 root root 2291596 Dec 26 16:28 conn.log
+-rw-r--r-- 1 root root     647 Dec 26 16:27 dce_rpc.log
+-rw-r--r-- 1 root root 4114265 Dec 26 17:04 eve.json
+-rw-r--r-- 1 root root   19460 Dec 26 17:04 fast.log
+-rw-r--r-- 1 root root  165375 Dec 26 16:26 files.log
+-rw-r--r-- 1 root root     721 Dec 26 16:28 ftp.log
+-rw-r--r-- 1 root root  167768 Dec 26 16:26 http.log
+-rw-r--r-- 1 root root     561 Dec 26 16:28 irc.log
+-rw-r--r-- 1 root root     214 Dec 26 16:23 known_hosts.log
+-rw-r--r-- 1 root root     675 Dec 26 16:28 known_services.log
+-rw-r--r-- 1 root root   35756 Dec 26 16:20 loaded_scripts.log
+-rw-r--r-- 1 root root     951 Dec 26 16:25 notice.log
+-rw-r--r-- 1 root root     251 Dec 26 16:20 packet_filter.log
+-rw-r--r-- 1 root root     838 Dec 26 16:27 smb_files.log
+-rw-r--r-- 1 root root     742 Dec 26 16:27 smb_mapping.log
+-rw-r--r-- 1 root root      22 Dec 26 17:04 snort-console.log
+-rw------- 1 root root   25282 Dec 26 17:04 snort.log.1798302014
+-rw-r--r-- 1 root root       6 Dec 26 16:20 snort.pid
+-rw-r--r-- 1 root root    1368 Dec 26 16:27 software.log
+-rw-r--r-- 1 root root    1283 Dec 26 16:28 ssh.log
+-rw-r--r-- 1 root root     826 Dec 26 16:25 stats.log
+-rw-r--r-- 1 root root    2418 Dec 26 17:04 suricata-console.log
+-rw-r--r-- 1 root root       6 Dec 26 16:20 suricata.pid
+-rw-r--r-- 1 root root    1347 Dec 26 16:27 weird.log
+-rw-r--r-- 1 root root      20 Dec 26 16:20 zeek-console.log
+-rw-r--r-- 1 root root       6 Dec 26 16:20 zeek.pid
+--- snort alerts: 151 lines
+12/26-16:23:25.610521  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:80
+12/26-16:23:25.610521  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:445
+12/26-16:23:25.614902  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:22
+12/26-16:23:25.614902  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:199
+12/26-16:23:25.615387  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:21
+12/26-16:23:26.066430  [**] [1:1000030:1] CNE417 Connection to TCP/9001 (possible exfiltration channel) [**] [Priority: 0] {TCP} 192.168.175.131:37977 -> 192.168.175.135:9001
+12/26-16:25:42.791334  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54440 -> 192.168.175.135:80
+12/26-16:25:42.792006  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54448 -> 192.168.175.135:80
+12/26-16:25:42.794078  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54450 -> 192.168.175.135:80
+12/26-16:25:42.857678  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54452 -> 192.168.175.135:80
+12/26-16:25:42.861734  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54466 -> 192.168.175.135:80
+12/26-16:25:42.900706  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:54478 -> 192.168.175.135:80
+--- suricata fast.log: 105 lines
+12/26/2026-16:23:25.610521  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:80
+12/26/2026-16:23:25.610521  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:445
+12/26/2026-16:23:25.614902  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:22
+12/26/2026-16:23:25.614902  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:199
+12/26/2026-16:23:25.615387  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:21
+12/26/2026-16:23:28.608734  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:15082
+12/26/2026-16:23:28.613211  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37977 -> 192.168.175.135:60380
+12/26/2026-16:25:42.791334  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:54440 -> 192.168.175.135:80
+12/26/2026-16:25:42.792006  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:54448 -> 192.168.175.135:80
+12/26/2026-16:25:42.794078  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:54450 -> 192.168.175.135:80
+12/26/2026-16:25:42.857678  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:54452 -> 192.168.175.135:80
+12/26/2026-16:25:42.861734  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:54466 -> 192.168.175.135:80
 --- zeek logs
 /tmp/ids/capture_loss.log
 /tmp/ids/conn.log
+/tmp/ids/dce_rpc.log
 /tmp/ids/fast.log
+/tmp/ids/files.log
+/tmp/ids/ftp.log
+/tmp/ids/http.log
+/tmp/ids/irc.log
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
 /tmp/ids/notice.log
 /tmp/ids/packet_filter.log
-/tmp/ids/reporter.log
+/tmp/ids/smb_files.log
+/tmp/ids/smb_mapping.log
 /tmp/ids/snort-console.log
+/tmp/ids/software.log
+/tmp/ids/ssh.log
 /tmp/ids/stats.log
 /tmp/ids/suricata-console.log
-/tmp/ids/zeek-console.log
 ### did zeek survive the part 4 run
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-/dev/sda1          10837  2302      8519  22% /
--rw-r--r-- 1 root root     361 Dec 26 14:34 /tmp/ids/capture_loss.log
--rw-r--r-- 1 root root 1950538 Dec 26 14:34 /tmp/ids/conn.log
--rw-r--r-- 1 root root    1517 Dec 26 14:34 /tmp/ids/fast.log
--rw-r--r-- 1 root root     241 Dec 26 14:34 /tmp/ids/known_hosts.log
--rw-r--r-- 1 root root     873 Dec 26 14:34 /tmp/ids/known_services.log
--rw-r--r-- 1 root root   35783 Dec 26 14:34 /tmp/ids/loaded_scripts.log
+/dev/sda1          10837  2342      8479  22% /
+-rw-r--r-- 1 root root     250 Dec 26 16:21 /tmp/ids/capture_loss.log
+-rw-r--r-- 1 root root 2291596 Dec 26 16:28 /tmp/ids/conn.log
+-rw-r--r-- 1 root root     647 Dec 26 16:27 /tmp/ids/dce_rpc.log
+-rw-r--r-- 1 root root   19460 Dec 26 17:04 /tmp/ids/fast.log
+-rw-r--r-- 1 root root  165375 Dec 26 16:26 /tmp/ids/files.log
+-rw-r--r-- 1 root root     721 Dec 26 16:28 /tmp/ids/ftp.log
 ### zeek over the whole part 4 capture, complete logs
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-/dev/sda1          10837  2302      8519  22% /
+/dev/sda1          10837  2342      8479  22% /
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 zeek_rc=0
 capture_loss.log
@@ -194,44 +214,42 @@ smb_files.log
 smb_mapping.log
 software.log
 ssh.log
-ssl.log
 stats.log
 weird.log
-  18328 /tmp/p4zeek/conn.log
-   4915 /tmp/p4zeek/http.log
+  15359 /tmp/p4zeek/conn.log
+   8265 /tmp/p4zeek/http.log
      13 /tmp/p4zeek/ssh.log
-  23256 total
+  23637 total
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-total 5464
--rw-r--r-- 1 root root     432 Dec 26 14:34 capture_loss.log
--rw-r--r-- 1 root root 2312309 Dec 26 14:34 conn.log
--rw-r--r-- 1 root root     671 Dec 26 14:34 dce_rpc.log
--rw-r--r-- 1 root root 1497822 Dec 26 14:34 files.log
--rw-r--r-- 1 root root     725 Dec 26 14:34 ftp.log
--rw-r--r-- 1 root root 1686635 Dec 26 14:34 http.log
--rw-r--r-- 1 root root     594 Dec 26 14:34 irc.log
--rw-r--r-- 1 root root     241 Dec 26 14:34 known_hosts.log
--rw-r--r-- 1 root root    1907 Dec 26 14:34 known_services.log
--rw-r--r-- 1 root root   35783 Dec 26 14:34 loaded_scripts.log
--rw-r--r-- 1 root root     278 Dec 26 14:34 packet_filter.log
--rw-r--r-- 1 root root     862 Dec 26 14:34 smb_files.log
--rw-r--r-- 1 root root     767 Dec 26 14:34 smb_mapping.log
--rw-r--r-- 1 root root    1494 Dec 26 14:34 software.log
--rw-r--r-- 1 root root    1595 Dec 26 14:34 ssh.log
--rw-r--r-- 1 root root     701 Dec 26 14:34 ssl.log
--rw-r--r-- 1 root root    1487 Dec 26 14:34 stats.log
--rw-r--r-- 1 root root    2786 Dec 26 14:34 weird.log
+total 7260
+-rw-r--r-- 1 root root     429 Dec 26 17:04 capture_loss.log
+-rw-r--r-- 1 root root 1942457 Dec 26 17:04 conn.log
+-rw-r--r-- 1 root root     674 Dec 26 17:04 dce_rpc.log
+-rw-r--r-- 1 root root 2538808 Dec 26 17:04 files.log
+-rw-r--r-- 1 root root     748 Dec 26 17:04 ftp.log
+-rw-r--r-- 1 root root 2856603 Dec 26 17:04 http.log
+-rw-r--r-- 1 root root     590 Dec 26 17:04 irc.log
+-rw-r--r-- 1 root root     241 Dec 26 17:04 known_hosts.log
+-rw-r--r-- 1 root root    1704 Dec 26 17:04 known_services.log
+-rw-r--r-- 1 root root   35783 Dec 26 17:04 loaded_scripts.log
+-rw-r--r-- 1 root root     278 Dec 26 17:04 packet_filter.log
+-rw-r--r-- 1 root root     865 Dec 26 17:04 smb_files.log
+-rw-r--r-- 1 root root     769 Dec 26 17:04 smb_mapping.log
+-rw-r--r-- 1 root root    1494 Dec 26 17:04 software.log
+-rw-r--r-- 1 root root    1595 Dec 26 17:04 ssh.log
+-rw-r--r-- 1 root root    1566 Dec 26 17:04 stats.log
+-rw-r--r-- 1 root root    2533 Dec 26 17:04 weird.log
 ### preserve the Part 4 outputs
--rw-r--r-- 1 root root   35783 Dec 26 14:34 loaded_scripts.log
--rw-r--r-- 1 root root    1350 Dec 26 14:34 notice.log
--rw-r--r-- 1 root root     278 Dec 26 14:34 packet_filter.log
--rw-r--r-- 1 root root     405 Dec 26 14:34 reporter.log
--rw-r--r-- 1 root root    5746 Dec 26 14:34 snort-alert.txt
--rw-r--r-- 1 root root       0 Dec 26 14:34 snort-console.log
--rw-r--r-- 1 root root     943 Dec 26 14:34 stats.log
--rw-r--r-- 1 root root    2418 Dec 26 14:34 suricata-console.log
--rw-r--r-- 1 root root       0 Dec 26 14:34 suricata-fast.log
--rw-r--r-- 1 root root     177 Dec 26 14:34 zeek-console.log
+-rw-r--r-- 1 root root     742 Dec 26 17:04 smb_mapping.log
+-rw-r--r-- 1 root root   23099 Dec 26 17:04 snort-alert.txt
+-rw-r--r-- 1 root root      22 Dec 26 17:04 snort-console.log
+-rw-r--r-- 1 root root    1368 Dec 26 17:04 software.log
+-rw-r--r-- 1 root root    1283 Dec 26 17:04 ssh.log
+-rw-r--r-- 1 root root     826 Dec 26 17:04 stats.log
+-rw-r--r-- 1 root root    2418 Dec 26 17:04 suricata-console.log
+-rw-r--r-- 1 root root       0 Dec 26 17:04 suricata-fast.log
+-rw-r--r-- 1 root root    1347 Dec 26 17:04 weird.log
+-rw-r--r-- 1 root root      20 Dec 26 17:04 zeek-console.log
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 bash: /tmp/zeek-txt.sh: No such file or directory
@@ -250,24 +268,24 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 scp: /tmp/ids4z/logs-zeek.txt: No such file or directory
 [rget sens /tmp/ids4z/logs-zeek.txt failed]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-rw-r-- 1 lab lab 1125579 Dec 26 14:35 /tmp/ids4z-zeek.tgz
+-rw-rw-r-- 1 lab lab 1532033 Dec 26 17:06 /tmp/ids4z-zeek.tgz
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 artifacts/ids/Part4_Custom:
-total 1108
--rw-r--r-- 1 runner runner    5746 Dec 26 14:34 snort-custom-alerts.txt
--rw-r--r-- 1 runner runner       0 Dec 26 14:34 suricata-custom-alerts.txt
--rw-r--r-- 1 runner runner 1125579 Dec 26 14:35 zeek-custom-logs.tgz
+total 1524
+-rw-r--r-- 1 runner runner   23099 Dec 26 17:04 snort-custom-alerts.txt
+-rw-r--r-- 1 runner runner       0 Dec 26 17:04 suricata-custom-alerts.txt
+-rw-r--r-- 1 runner runner 1532033 Dec 26 17:06 zeek-custom-logs.tgz
 
 artifacts/pcaps:
-total 84744
--rw-r--r-- 1 runner runner      399 Dec 26 12:42 part1-netcat-shell.txt
--rw-r--r-- 1 runner runner     2150 Dec 26 12:42 part1-netcat.pcap
--rw-r--r-- 1 runner runner     3399 Dec 26 12:42 part1-nmap-scan.txt
--rw-r--r-- 1 runner runner  9990823 Dec 26 12:42 part1-nmap.pcap
--rw-r--r-- 1 runner runner 22634467 Dec 26 12:42 part2-attacks.pcap
--rw-r--r-- 1 runner runner 54122708 Dec 26 14:36 part4-custom-attack.pcap
--rw-r--r-- 1 runner runner     5272 Dec 26 14:36 part4-nikto.txt
--rw-r--r-- 1 runner runner     2119 Dec 26 14:36 part4-nmap-scan.txt
+total 102676
+-rw-r--r-- 1 runner runner      399 Dec 26 15:11 part1-netcat-shell.txt
+-rw-r--r-- 1 runner runner     2150 Dec 26 15:11 part1-netcat.pcap
+-rw-r--r-- 1 runner runner     3399 Dec 26 15:11 part1-nmap-scan.txt
+-rw-r--r-- 1 runner runner  9990823 Dec 26 15:11 part1-nmap.pcap
+-rw-r--r-- 1 runner runner 22634467 Dec 26 15:11 part2-attacks.pcap
+-rw-r--r-- 1 runner runner 72486408 Dec 26 17:06 part4-custom-attack.pcap
+-rw-r--r-- 1 runner runner     5272 Dec 26 17:06 part4-nikto.txt
+-rw-r--r-- 1 runner runner     2119 Dec 26 17:06 part4-nmap-scan.txt
