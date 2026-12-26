@@ -1,50 +1,26 @@
-m2vmdk=/tmp/m2/Metasploitable2-Linux/Metasploitable.vmdk
-### pre-configure the Metasploitable 2 disk offline (interfaces, udev net rules)
-brw-rw---- 1 root disk 43, 0 Dec 26 15:19 /dev/nbd0
-brw-rw---- 1 root disk 43, 1 Dec 26 15:19 /dev/nbd0p1
-brw-rw---- 1 root disk 43, 2 Dec 26 15:19 /dev/nbd0p2
-brw-rw---- 1 root disk 43, 5 Dec 26 15:19 /dev/nbd0p5
-no /etc/passwd on /dev/nbd0p1
-  2 logical volume(s) in volume group "metasploitable" now active
-root fs found on /dev/metasploitable/root
---- current interfaces
-# This file describes the network interfaces available on your system
-# and how to activate them. For more information, see interfaces(5).
-
-# The loopback network interface
-auto lo
-iface lo inet loopback
-
-# The primary network interface
-auto eth0
-iface eth0 inet dhcp
---- written
-auto lo
-iface lo inet loopback
-
-auto eth0
-iface eth0 inet dhcp
-
-auto eth1
-iface eth1 inet static
-    address 192.168.175.135
-    netmask 255.255.255.0
-m2 disk configured
+m3vmdk=/tmp/m3/metasploitable3-ub1404-disk001.vmdk
+### pre-configure the Metasploitable 3 disk offline (interfaces, udev net rules)
+brw-rw---- 1 root disk 43, 0 Dec 26 20:28 /dev/nbd0
+brw-rw---- 1 root disk 43, 1 Dec 26 20:28 /dev/nbd0p1
+brw-rw---- 1 root disk 43, 2 Dec 26 20:28 /dev/nbd0p2
+brw-rw---- 1 root disk 43, 5 Dec 26 20:28 /dev/nbd0p5
+  2 logical volume(s) in volume group "ubuntu-vg" now active
+### M2 ROOT FS NOT FOUND - networking will rely on the image default
 /dev/nbd0 disconnected
 ### create the VMs
-Virtual machine 'Metasploitable2' is created and registered.
-UUID: 1fc55c50-45c6-41ae-be75-44531940851d
-Settings file: '/home/runner/VirtualBox VMs/Metasploitable2/Metasploitable2.vbox'
+Virtual machine 'Metasploitable3' is created and registered.
+UUID: d345bdd0-c572-41e8-9df6-de1171240e8e
+Settings file: '/home/runner/VirtualBox VMs/Metasploitable3/Metasploitable3.vbox'
 Warning: --audio is deprecated and will be removed soon. Use --audio-driver instead!
 kaliname=kali-linux-2026.4-virtualbox-amd64
 convert=0
 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
 resized to 12G
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: e125c1be-b7e6-4b75-a25c-61913942ba37
+UUID: 7175da61-9056-40cb-8eb9-91bc08ef9331
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable2" {1fc55c50-45c6-41ae-be75-44531940851d}
+"Metasploitable3" {d345bdd0-c572-41e8-9df6-de1171240e8e}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {e125c1be-b7e6-4b75-a25c-61913942ba37}
+"Ubuntu-Sensor" {7175da61-9056-40cb-8eb9-91bc08ef9331}
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/root       146G   60G   86G  42% /
+/dev/root       146G   62G   84G  43% /

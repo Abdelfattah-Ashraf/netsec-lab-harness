@@ -1,5 +1,5 @@
-Waiting for VM "Metasploitable2" to power on...
-VM "Metasploitable2" has been successfully started.
+Waiting for VM "Metasploitable3" to power on...
+VM "Metasploitable3" has been successfully started.
 Waiting for VM "kali-linux-2026.4-virtualbox-amd64" to power on...
 VM "kali-linux-2026.4-virtualbox-amd64" has been successfully started.
 Waiting for VM "Ubuntu-Sensor" to power on...
@@ -8,11 +8,11 @@ VM "Ubuntu-Sensor" has been successfully started.
 [sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
 kali ssh up
-"Metasploitable2" {1fc55c50-45c6-41ae-be75-44531940851d}
+"Metasploitable3" {d345bdd0-c572-41e8-9df6-de1171240e8e}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {e125c1be-b7e6-4b75-a25c-61913942ba37}
+"Ubuntu-Sensor" {7175da61-9056-40cb-8eb9-91bc08ef9331}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
 try 1 ms2=ok kali=ok sensor=ok
--rw-r--r-- 1 runner runner 7567 Dec 26 15:21 artifacts/m2-console.png
--rw-r--r-- 1 runner runner 18716 Dec 26 15:21 artifacts/sensor-console.png
+-rw------- 1 runner runner 2055 Dec 26 20:30 artifacts/m3-console.png
+-rw-r--r-- 1 runner runner 18695 Dec 26 20:30 artifacts/sensor-console.png
