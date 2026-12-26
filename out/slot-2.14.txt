@@ -1,14 +1,14 @@
---- suricata fast.log: 20 lines
-12/26/2026-07:18:11.266584  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:34009 -> 192.168.175.135:22
-12/26/2026-07:18:25.546932  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:33115 -> 192.168.175.135:21
-12/26/2026-07:18:25.733988  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46659 -> 192.168.175.135:21
-12/26/2026-07:18:25.890516  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58844 -> 192.168.175.131:4444
-12/26/2026-07:18:37.182695  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:18:37.218907  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58845 -> 192.168.175.131:4444
-12/26/2026-07:18:37.220953  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58846 -> 192.168.175.131:4444
-12/26/2026-07:18:44.501128  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:18:44.501128  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:20:55.200009  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:40587 -> 192.168.175.135:6667
-12/26/2026-07:21:07.248980  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
-12/26/2026-07:21:07.252166  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
+--- suricata fast.log: 16 lines
+12/26/2026-10:22:48.970737  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43017 -> 192.168.175.135:22
+12/26/2026-10:23:06.476818  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:33265 -> 192.168.175.135:21
+12/26/2026-10:23:06.689997  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38673 -> 192.168.175.135:21
+12/26/2026-10:23:06.882200  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47659 -> 192.168.175.131:4444
+12/26/2026-10:23:21.200378  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:23:21.246875  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47660 -> 192.168.175.131:4444
+12/26/2026-10:23:21.248829  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47661 -> 192.168.175.131:4444
+12/26/2026-10:23:28.531375  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:23:28.531375  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:25:40.555686  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:42777 -> 192.168.175.135:6667
+12/26/2026-10:25:53.449821  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
+12/26/2026-10:25:53.453316  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
 --- zeek logs

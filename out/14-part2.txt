@@ -2,22 +2,17 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 script=ok
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 ### engines live
-   7991 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   8221 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   8222 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   8448 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   8449 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   8453 /opt/zeek/bin/zeek -C -i ens33 local
-   8615 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   8616 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   8619 /opt/zeek/bin/zeek -C -i ens33 local
-   8786 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   8787 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   8791 /opt/zeek/bin/zeek -C -i ens33 local
+[rsh sens try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+--- interface ens33
 ### capture started on the sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 262144 bytes
--rw-r--r-- 1 tcpdump tcpdump 24 Dec 26 07:17 /tmp/part2-sensor.pcap
+-rw-r--r-- 1 tcpdump tcpdump 24 Dec 26 10:21 /tmp/part2-sensor.pcap
 ### msfconsole
 [rsh kali try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
@@ -25,137 +20,136 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 rc=0
 === 2.ssh_login ===
 msf_rc=0 (ssh_login)
-[*] SSH session 1 opened (192.168.175.131:34009 -> 192.168.175.135:22) at 2026-12-26 02:18:11 -0500
+[*] SSH session 1 opened (192.168.175.131:43017 -> 192.168.175.135:22) at 2026-12-26 05:22:49 -0500
 [*] Auxiliary module execution completed
 
 === 2.vsftpd ===
 msf_rc=0 (vsftpd)
-[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:58844) at 2026-12-26 02:18:26 -0500
+[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47659) at 2026-12-26 05:23:07 -0500
 
 === 2.samba ===
-/tmp/part2-modules.sh: line 96:  2297 Done                       echo kali
-      2298 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
+/tmp/part2-modules.sh: line 96:  2269 Done                       echo kali
+      2270 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
 msf_rc=137 (samba)
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:58845) at 2026-12-26 02:18:44 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47660) at 2026-12-26 05:23:28 -0500
 
 === 2.unreal ===
-/tmp/part2-modules.sh: line 96:  2350 Done                       echo kali
-      2351 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
+/tmp/part2-modules.sh: line 96:  2324 Done                       echo kali
+      2325 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
 msf_rc=137 (unreal)
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:54693) at 2026-12-26 02:21:15 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47662) at 2026-12-26 05:26:01 -0500
 
 === 2.distcc ===
-/tmp/part2-modules.sh: line 96:  2400 Done                       echo kali
-      2401 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
+/tmp/part2-modules.sh: line 96:  2376 Done                       echo kali
+      2377 Killed                     | sudo -S timeout -k 15 120 msfconsole -q -n -r "$D/$m.rc" < /dev/null > "$D/$m.log" 2>&1
 msf_rc=137 (distcc)
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:54695) at 2026-12-26 02:23:14 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:49940) at 2026-12-26 05:27:58 -0500
 
 === 2.java_rmi ===
 msf_rc=0 (java_rmi)
-[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:43608) at 2026-12-26 02:25:23 -0500
+[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:50924) at 2026-12-26 05:30:07 -0500
 
 === all sessions across the six consoles ===
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:54695) at 2026-12-26 02:23:14 -0500
-[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:43608) at 2026-12-26 02:25:23 -0500
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:58845) at 2026-12-26 02:18:44 -0500
-[*] SSH session 1 opened (192.168.175.131:34009 -> 192.168.175.135:22) at 2026-12-26 02:18:11 -0500
-[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:54693) at 2026-12-26 02:21:15 -0500
-[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:58844) at 2026-12-26 02:18:26 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:49940) at 2026-12-26 05:27:58 -0500
+[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:50924) at 2026-12-26 05:30:07 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47660) at 2026-12-26 05:23:28 -0500
+[*] SSH session 1 opened (192.168.175.131:43017 -> 192.168.175.135:22) at 2026-12-26 05:22:49 -0500
+[*] Command shell session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47662) at 2026-12-26 05:26:01 -0500
+[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:47659) at 2026-12-26 05:23:07 -0500
 === END PART 2 ===
 ### stop the capture
+[rsh sens try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-575191 packets captured
-575191 packets received by filter
-0 packets dropped by kernel
--rw-r--r-- 1 tcpdump tcpdump 48972866 Dec 26 07:25 /tmp/part2-sensor.pcap
-[rsh sens try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+257756 packets captured
+438632 packets received by filter
+180876 packets dropped by kernel
+-rw-r--r-- 1 tcpdump tcpdump 22634467 Dec 26 10:30 /tmp/part2-sensor.pcap
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part2-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   575 k
-File size:           48 MB
-Data size:           39 MB
-Capture duration:    441.353371 seconds
-First packet time:   2026-12-26 07:18:11.266584
-Last packet time:    2026-12-26 07:25:32.619955
-Data byte rate:      90 kBps
+Number of packets:   257 k
+File size:           22 MB
+Data size:           18 MB
+Capture duration:    439.963849 seconds
+First packet time:   2026-12-26 10:22:48.970737
+Last packet time:    2026-12-26 10:30:08.934586
+Data byte rate:      42 kBps
 ================================================================================
 TCP Conversations
 Filter:<No Filter>
                                                            |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
                                                            | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
-192.168.175.135:58845      <-> 192.168.175.131:4444        101008 6820 kB    101008 6666 kB    202016 13 MB        25.952323000       129.7987
-192.168.175.135:54695      <-> 192.168.175.131:4444        100267 6784 kB    100262 6617 kB    200529 13 MB       295.618573000       130.1996
-192.168.175.135:54693      <-> 192.168.175.131:4444         85497 5772 kB     85495 5642 kB    170992 11 MB       177.001058000       113.7901
-192.168.175.135:39331      <-> 192.168.175.131:8080           840 1262 kB       324 21 kB        1164 1284 kB      14.489126000         0.1325
-192.168.175.135:43608      <-> 192.168.175.131:4444           105 127 kB         65 7328 bytes     170 134 kB      431.419227000         2.1169
-192.168.175.131:34009      <-> 192.168.175.135:22              45 8780 bytes      44 6865 bytes      89 15 kB         0.000000000         5.6316
-192.168.175.135:58844      <-> 192.168.175.131:4444            20 3011 bytes      17 5195 bytes      37 8206 bytes    14.623932000         0.7765
-192.168.175.135:56411      <-> 192.168.175.131:8080             9 7594 bytes      10 914 bytes      19 8508 bytes   431.300771000        10.0526
-192.168.175.135:58846      <-> 192.168.175.131:4444             9 625 bytes       9 754 bytes      18 1379 bytes    25.954369000       129.7962
-192.168.175.135:54694      <-> 192.168.175.131:4444             9 625 bytes       9 760 bytes      18 1385 bytes   177.005024000       113.7833
-192.168.175.135:54696      <-> 192.168.175.131:4444             9 625 bytes       9 754 bytes      18 1379 bytes   295.622320000       130.1959
-192.168.175.131:33115      <-> 192.168.175.135:21               7 588 bytes       8 527 bytes      15 1115 bytes    14.280348000         0.0080
-192.168.175.131:40587      <-> 192.168.175.135:6667             6 2007 bytes       8 574 bytes      14 2581 bytes   163.933425000        20.3472
-192.168.175.131:46659      <-> 192.168.175.135:21               6 458 bytes       7 494 bytes      13 952 bytes    14.467404000         0.4818
-192.168.175.131:40325      <-> 192.168.175.135:6200             6 428 bytes       7 582 bytes      13 1010 bytes    14.476134000         0.8226
+192.168.175.135:47660      <-> 192.168.175.131:4444         82342 5529 kB     82342 5434 kB    164684 10 MB        32.276138000       127.0221
+192.168.175.135:47662      <-> 192.168.175.131:4444         23362 1570 kB     23362 1541 kB     46724 3112 kB     185.493190000        92.0466
+192.168.175.135:49940      <-> 192.168.175.131:4444         22407 1506 kB     22403 1478 kB     44810 2984 kB     302.381420000       111.6700
+192.168.175.135:59876      <-> 192.168.175.131:8080           837 1260 kB       261 17 kB        1098 1278 kB      17.749611000         0.1619
+192.168.175.135:50924      <-> 192.168.175.131:4444           105 125 kB         50 6326 bytes     155 131 kB      437.721196000         2.2427
+192.168.175.131:43017      <-> 192.168.175.135:22              45 8780 bytes      44 6865 bytes      89 15 kB         0.000000000         5.7118
+192.168.175.135:47659      <-> 192.168.175.131:4444            22 3143 bytes      17 5195 bytes      39 8338 bytes    17.911463000         1.0007
+192.168.175.135:47661      <-> 192.168.175.131:4444             9 625 bytes       9 756 bytes      18 1381 bytes    32.278092000       127.0190
+192.168.175.131:33265      <-> 192.168.175.135:21               7 588 bytes       8 531 bytes      15 1119 bytes    17.506081000         0.0089
+192.168.175.135:49941      <-> 192.168.175.131:4444             7 493 bytes       8 696 bytes      15 1189 bytes   302.386677000         2.2858
+192.168.175.131:38673      <-> 192.168.175.135:21               6 458 bytes       7 490 bytes      13 948 bytes    17.719260000         0.5870
+192.168.175.131:41127      <-> 192.168.175.135:6200             6 428 bytes       7 579 bytes      13 1007 bytes    17.732079000         1.0390
+192.168.175.131:42777      <-> 192.168.175.135:6667             6 1975 bytes       7 502 bytes      13 2477 bytes   171.584949000        12.7775
+192.168.175.135:47663      <-> 192.168.175.131:4444             6 427 bytes       7 608 bytes      13 1035 bytes   185.498353000         0.2639
+192.168.175.131:44973      <-> 192.168.175.135:445              5 478 bytes       7 897 bytes      12 1375 bytes    32.229641000         7.3310
 ### stop engines
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 --- files in /tmp/ids
-total 156
--rw-r--r-- 1 root root  3163 Dec 26 07:25 alert
--rw-r--r-- 1 root root   250 Dec 26 07:15 capture_loss.log
--rw-r--r-- 1 root root  3665 Dec 26 07:25 conn.log
--rw-r--r-- 1 root root 31650 Dec 26 07:28 eve.json
--rw-r--r-- 1 root root  3921 Dec 26 07:25 fast.log
--rw-r--r-- 1 root root  1193 Dec 26 07:25 files.log
--rw-r--r-- 1 root root   712 Dec 26 07:18 ftp.log
--rw-r--r-- 1 root root  1258 Dec 26 07:25 http.log
--rw-r--r-- 1 root root   565 Dec 26 07:21 irc.log
--rw-r--r-- 1 root root   214 Dec 26 07:18 known_hosts.log
--rw-r--r-- 1 root root   634 Dec 26 07:28 known_services.log
--rw-r--r-- 1 root root 35756 Dec 26 07:14 loaded_scripts.log
--rw-r--r-- 1 root root   753 Dec 26 07:15 notice.log
--rw-r--r-- 1 root root   251 Dec 26 07:14 packet_filter.log
--rw-r--r-- 1 root root     0 Dec 26 07:14 snort-console.log
--rw------- 1 root root  2554 Dec 26 07:25 snort.log.1798269265
--rw-r--r-- 1 root root     5 Dec 26 07:14 snort.pid
--rw-r--r-- 1 root root   893 Dec 26 07:25 software.log
--rw-r--r-- 1 root root   857 Dec 26 07:18 ssh.log
--rw-r--r-- 1 root root   920 Dec 26 07:24 stats.log
--rw-r--r-- 1 root root  2409 Dec 26 07:29 suricata-console.log
--rw-r--r-- 1 root root     5 Dec 26 07:14 suricata.pid
--rw-r--r-- 1 root root    20 Dec 26 07:14 zeek-console.log
--rw-r--r-- 1 root root     5 Dec 26 07:14 zeek.pid
---- snort alerts: 19 lines
-12/26-07:18:11.266584  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34009 -> 192.168.175.135:22
-12/26-07:18:25.546932  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:33115 -> 192.168.175.135:21
-12/26-07:18:25.733988  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:46659 -> 192.168.175.135:21
-12/26-07:18:25.890516  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:58844 -> 192.168.175.131:4444
-12/26-07:18:37.182695  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26-07:18:37.209116  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26-07:18:37.209116  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26-07:18:37.218907  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:58845 -> 192.168.175.131:4444
-12/26-07:18:37.220953  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:58846 -> 192.168.175.131:4444
-12/26-07:20:55.200009  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:40587 -> 192.168.175.135:6667
-12/26-07:21:07.248980  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
-12/26-07:21:07.252166  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Priority: 0] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
---- suricata fast.log: 20 lines
-12/26/2026-07:18:11.266584  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:34009 -> 192.168.175.135:22
-12/26/2026-07:18:25.546932  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:33115 -> 192.168.175.135:21
-12/26/2026-07:18:25.733988  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46659 -> 192.168.175.135:21
-12/26/2026-07:18:25.890516  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58844 -> 192.168.175.131:4444
-12/26/2026-07:18:37.182695  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:18:37.218907  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58845 -> 192.168.175.131:4444
-12/26/2026-07:18:37.220953  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58846 -> 192.168.175.131:4444
-12/26/2026-07:18:44.501128  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:18:44.501128  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46691 -> 192.168.175.135:445
-12/26/2026-07:20:55.200009  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:40587 -> 192.168.175.135:6667
-12/26/2026-07:21:07.248980  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
-12/26/2026-07:21:07.252166  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:37291 -> 192.168.175.135:6667
+total 152
+-rw-r--r-- 1 root root  2140 Dec 26 10:30 alert
+-rw-r--r-- 1 root root   250 Dec 26 10:22 capture_loss.log
+-rw-r--r-- 1 root root  1816 Dec 26 10:23 conn.log
+-rw-r--r-- 1 root root 30245 Dec 26 10:31 eve.json
+-rw-r--r-- 1 root root  3121 Dec 26 10:31 fast.log
+-rw-r--r-- 1 root root   877 Dec 26 10:23 files.log
+-rw-r--r-- 1 root root   720 Dec 26 10:23 ftp.log
+-rw-r--r-- 1 root root   985 Dec 26 10:23 http.log
+-rw-r--r-- 1 root root   214 Dec 26 10:22 known_hosts.log
+-rw-r--r-- 1 root root   383 Dec 26 10:23 known_services.log
+-rw-r--r-- 1 root root 35756 Dec 26 10:21 loaded_scripts.log
+-rw-r--r-- 1 root root   753 Dec 26 10:22 notice.log
+-rw-r--r-- 1 root root   251 Dec 26 10:21 packet_filter.log
+-rw-r--r-- 1 root root     0 Dec 26 10:18 snort-console.log
+-rw------- 1 root root  1982 Dec 26 10:30 snort.log.1798280284
+-rw-r--r-- 1 root root     5 Dec 26 10:18 snort.pid
+-rw-r--r-- 1 root root   753 Dec 26 10:23 software.log
+-rw-r--r-- 1 root root   857 Dec 26 10:22 ssh.log
+-rw-r--r-- 1 root root   708 Dec 26 10:21 stats.log
+-rw-r--r-- 1 root root  2415 Dec 26 10:31 suricata-console.log
+-rw-r--r-- 1 root root     5 Dec 26 10:18 suricata.pid
+-rw-r--r-- 1 root root    20 Dec 26 10:21 zeek-console.log
+-rw-r--r-- 1 root root     5 Dec 26 10:18 zeek.pid
+--- snort alerts: 13 lines
+12/26-10:22:48.970737  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43017 -> 192.168.175.135:22
+12/26-10:23:06.476818  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:33265 -> 192.168.175.135:21
+12/26-10:23:06.689997  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38673 -> 192.168.175.135:21
+12/26-10:23:06.882200  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:47659 -> 192.168.175.131:4444
+12/26-10:23:21.200378  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26-10:23:21.232909  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26-10:23:21.232909  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26-10:23:21.246875  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:47660 -> 192.168.175.131:4444
+12/26-10:23:21.248829  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:47661 -> 192.168.175.131:4444
+12/26-10:25:40.555686  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:42777 -> 192.168.175.135:6667
+12/26-10:25:53.449821  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Priority: 0] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
+12/26-10:25:53.453316  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Priority: 0] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
+--- suricata fast.log: 16 lines
+12/26/2026-10:22:48.970737  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43017 -> 192.168.175.135:22
+12/26/2026-10:23:06.476818  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:33265 -> 192.168.175.135:21
+12/26/2026-10:23:06.689997  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38673 -> 192.168.175.135:21
+12/26/2026-10:23:06.882200  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47659 -> 192.168.175.131:4444
+12/26/2026-10:23:21.200378  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:23:21.246875  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47660 -> 192.168.175.131:4444
+12/26/2026-10:23:21.248829  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:47661 -> 192.168.175.131:4444
+12/26/2026-10:23:28.531375  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:23:28.531375  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44973 -> 192.168.175.135:445
+12/26/2026-10:25:40.555686  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:42777 -> 192.168.175.135:6667
+12/26/2026-10:25:53.449821  [**] [1:1000009:1] CNE417 IRC connection to lab target (UnrealIRCd) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
+12/26/2026-10:25:53.453316  [**] [1:1000010:1] CNE417 UnrealIRCd backdoor command prefix AB [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38485 -> 192.168.175.135:6667
 --- zeek logs
 /tmp/ids/capture_loss.log
 /tmp/ids/conn.log
@@ -163,7 +157,6 @@ total 156
 /tmp/ids/files.log
 /tmp/ids/ftp.log
 /tmp/ids/http.log
-/tmp/ids/irc.log
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
@@ -176,18 +169,18 @@ total 156
 /tmp/ids/suricata-console.log
 /tmp/ids/zeek-console.log
 ### preserve the Part 2 outputs
--rw-r--r-- 1 root root   634 Dec 26 07:29 known_services.log
--rw-r--r-- 1 root root 35756 Dec 26 07:29 loaded_scripts.log
--rw-r--r-- 1 root root   753 Dec 26 07:29 notice.log
--rw-r--r-- 1 root root   251 Dec 26 07:29 packet_filter.log
--rw-r--r-- 1 root root  3163 Dec 26 07:29 snort-alert.txt
--rw-r--r-- 1 root root     0 Dec 26 07:29 snort-console.log
--rw-r--r-- 1 root root   893 Dec 26 07:29 software.log
--rw-r--r-- 1 root root   857 Dec 26 07:29 ssh.log
--rw-r--r-- 1 root root   920 Dec 26 07:29 stats.log
--rw-r--r-- 1 root root  2409 Dec 26 07:29 suricata-console.log
--rw-r--r-- 1 root root     0 Dec 26 07:29 suricata-fast.log
--rw-r--r-- 1 root root    20 Dec 26 07:29 zeek-console.log
+-rw-r--r-- 1 root root   383 Dec 26 10:31 known_services.log
+-rw-r--r-- 1 root root 35756 Dec 26 10:31 loaded_scripts.log
+-rw-r--r-- 1 root root   753 Dec 26 10:31 notice.log
+-rw-r--r-- 1 root root   251 Dec 26 10:31 packet_filter.log
+-rw-r--r-- 1 root root  2140 Dec 26 10:31 snort-alert.txt
+-rw-r--r-- 1 root root     0 Dec 26 10:31 snort-console.log
+-rw-r--r-- 1 root root   753 Dec 26 10:31 software.log
+-rw-r--r-- 1 root root   857 Dec 26 10:31 ssh.log
+-rw-r--r-- 1 root root   708 Dec 26 10:31 stats.log
+-rw-r--r-- 1 root root  2415 Dec 26 10:31 suricata-console.log
+-rw-r--r-- 1 root root     0 Dec 26 10:31 suricata-fast.log
+-rw-r--r-- 1 root root    20 Dec 26 10:31 zeek-console.log
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
@@ -207,19 +200,19 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 scp: /tmp/ids2/logs-zeek.txt: No such file or directory
 [rget sens /tmp/ids2/logs-zeek.txt failed]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-rw-r-- 1 lab lab 9906 Dec 26 07:30 /tmp/ids2-zeek.tgz
+-rw-rw-r-- 1 lab lab 8576 Dec 26 10:32 /tmp/ids2-zeek.tgz
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 artifacts/ids/Part2_Online:
 total 16
--rw-r--r-- 1 runner runner 3163 Dec 26 07:29 alerts-snort.txt
--rw-r--r-- 1 runner runner    0 Dec 26 07:29 alerts-suricata.txt
--rw-r--r-- 1 runner runner 9906 Dec 26 07:30 zeek-logs.tgz
+-rw-r--r-- 1 runner runner 2140 Dec 26 10:31 alerts-snort.txt
+-rw-r--r-- 1 runner runner    0 Dec 26 10:31 alerts-suricata.txt
+-rw-r--r-- 1 runner runner 8576 Dec 26 10:32 zeek-logs.tgz
 
 artifacts/pcaps:
-total 57604
--rw-r--r-- 1 runner runner      399 Dec 26 06:58 part1-netcat-shell.txt
--rw-r--r-- 1 runner runner     2725 Dec 26 06:58 part1-netcat.pcap
--rw-r--r-- 1 runner runner     3400 Dec 26 06:54 part1-nmap-scan.txt
--rw-r--r-- 1 runner runner  9997017 Dec 26 06:54 part1-nmap.pcap
--rw-r--r-- 1 runner runner 48972866 Dec 26 07:30 part2-attacks.pcap
+total 31876
+-rw-r--r-- 1 runner runner      399 Dec 26 10:05 part1-netcat-shell.txt
+-rw-r--r-- 1 runner runner     2150 Dec 26 10:05 part1-netcat.pcap
+-rw-r--r-- 1 runner runner     3399 Dec 26 10:03 part1-nmap-scan.txt
+-rw-r--r-- 1 runner runner  9990823 Dec 26 10:03 part1-nmap.pcap
+-rw-r--r-- 1 runner runner 22634467 Dec 26 10:32 part2-attacks.pcap

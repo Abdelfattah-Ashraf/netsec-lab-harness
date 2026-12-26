@@ -84,15 +84,15 @@ stats.log
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 /tmp/p3snort:
 total 8
--rw-r--r-- 1 root root 1503 Dec 26 07:54 alert
--rw-r--r-- 1 root root  900 Dec 26 07:54 snort.log.1798271660
+-rw-r--r-- 1 root root 1503 Dec 26 10:57 alert
+-rw-r--r-- 1 root root  900 Dec 26 10:57 snort.log.1798282620
 
 /tmp/p3suri:
 total 152
--rw-r--r-- 1 root root 150171 Dec 26 07:54 eve.json
--rw-r--r-- 1 root root   1803 Dec 26 07:54 fast.log
+-rw-r--r-- 1 root root 150171 Dec 26 10:57 eve.json
+-rw-r--r-- 1 root root   1803 Dec 26 10:57 fast.log
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-r--r-- 1 root root 15582 Dec 26 07:54 /tmp/p3zeek.tgz
+-rw-r--r-- 1 root root 15571 Dec 26 10:57 /tmp/p3zeek.tgz
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.

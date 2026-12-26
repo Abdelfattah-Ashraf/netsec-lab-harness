@@ -5,7 +5,6 @@
 /tmp/ids/files.log
 /tmp/ids/ftp.log
 /tmp/ids/http.log
-/tmp/ids/irc.log
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
