@@ -491,7 +491,7 @@ jobs:
             rput kali scripts/part4-six.sh /tmp/part4-six.sh
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             echo "### free space on the sensor"
-            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p3snort /tmp/p3suri /var/cache/apt/archives/*.deb; rm -f /var/log/suricata/eve.json; apt-get clean; df -m /tmp | tail -1'"
+            rsh sens "echo cne417 | sudo -S bash -c 'pkill -f \"zeek -C -i\" ; rm -rf /tmp/p3snort /tmp/p3suri /tmp/st.pcap /tmp/part3.pcap /tmp/ids2 /tmp/ids2-zeek.tgz; rm -f /tmp/*.tgz; rm -f /var/cache/apt/archives/*.deb; rm -f /var/log/suricata/eve.json; apt-get clean; journalctl --vacuum-size=20M > /dev/null 2>&1; truncate -s 0 /var/log/syslog /var/log/auth.log 2>/dev/null; df -m /tmp | tail -1; df -h / | tail -1'"
             echo "### engines live"
             rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh start" 2>&1 | tail -10
             echo "### capture started on the sensor"
@@ -506,14 +506,22 @@ jobs:
             echo "### stop engines"
             rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh stop" > out/17-alerts.txt 2>&1
             cat out/17-alerts.txt
+            echo "### did zeek survive the part 4 run"
+            rsh sens "ps aux | grep '[z]eek -C -i' | head -3; df -m /tmp | tail -1; ls -l /tmp/ids/*.log 2>/dev/null | head -6" > out/17-zeek-live.txt 2>&1
+            cat out/17-zeek-live.txt
+            echo "### zeek over the whole part 4 capture, complete logs"
+            rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/p4zeek; mkdir -p /tmp/p4zeek; chmod 777 /tmp/p4zeek; df -m /tmp | tail -1'"
+            rsh sens "cd /tmp/p4zeek && /opt/zeek/bin/zeek -C -r /tmp/part4-sensor.pcap local 2>&1 | tail -5; echo zeek_rc=\$?; ls /tmp/p4zeek | head -20; wc -l /tmp/p4zeek/conn.log /tmp/p4zeek/http.log /tmp/p4zeek/ssh.log 2>/dev/null" > out/17-zeek-p4.txt 2>&1
+            cat out/17-zeek-p4.txt
+            rsh sens "echo cne417 | sudo -S bash -c 'chmod -R a+r /tmp/p4zeek; rm -rf /tmp/ids4z; mkdir -p /tmp/ids4z; cp -f /tmp/p4zeek/*.log /tmp/ids4z/; ls -l /tmp/ids4z | head -20'"
             echo "### preserve the Part 4 outputs"
             rsh sens "echo cne417 | sudo -S bash -c 'rm -rf /tmp/ids4; mkdir -p /tmp/ids4; cp -f /tmp/ids/alert /tmp/ids4/snort-alert.txt; cp -f /var/log/suricata/fast.log /tmp/ids4/suricata-fast.log; cp -f /tmp/ids/*.log /tmp/ids4/; chmod -R a+r /tmp/ids4; ls -l /tmp/ids4'" 2>&1 | tail -10
             rget sens /tmp/ids4/snort-alert.txt artifacts/ids/Part4_Custom/snort-custom-alerts.txt
             rget sens /tmp/ids4/suricata-fast.log artifacts/ids/Part4_Custom/suricata-custom-alerts.txt
-            rsh sens "bash /tmp/zeek-txt.sh /tmp/ids4 /tmp/ids4/logs-zeek.txt; chmod a+r /tmp/ids4/logs-zeek.txt" 2>&1 | tail -2
-            rget sens /tmp/ids4/logs-zeek.txt artifacts/ids/Part4_Custom/logs-zeek.txt
-            rsh sens "cd /tmp/ids4 && tar czf /tmp/ids4-zeek.tgz *.log 2>/dev/null; ls -l /tmp/ids4-zeek.tgz"
-            rget sens /tmp/ids4-zeek.tgz artifacts/ids/Part4_Custom/zeek-custom-logs.tgz
+            rsh sens "bash /tmp/zeek-txt.sh /tmp/ids4z /tmp/ids4z/logs-zeek.txt; chmod a+r /tmp/ids4z/logs-zeek.txt" 2>&1 | tail -2
+            rget sens /tmp/ids4z/logs-zeek.txt artifacts/ids/Part4_Custom/logs-zeek.txt
+            rsh sens "cd /tmp/ids4z && tar czf /tmp/ids4z-zeek.tgz *.log 2>/dev/null; ls -l /tmp/ids4z-zeek.tgz"
+            rget sens /tmp/ids4z-zeek.tgz artifacts/ids/Part4_Custom/zeek-custom-logs.tgz
             rget sens /tmp/part4-sensor.pcap artifacts/pcaps/part4-custom-attack.pcap
             rget kali /tmp/p4-nikto.txt artifacts/pcaps/part4-nikto.txt
             rget kali /tmp/p4-nmap.txt artifacts/pcaps/part4-nmap-scan.txt
