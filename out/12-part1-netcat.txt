@@ -1,0 +1,34 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+/bin/nc
+[v1.10-36]
+connect to somewhere:	nc [-options] hostname port[s] [ports] ... 
+listen for inbound:	nc -l -p port [-options] [hostname] [port]
+listener check 1: 1270012222255191
+target shell returned rc=0
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[sudo] password for kali: lab_interface=eth1
+listener up after 2s
+LISTEN 0      1            0.0.0.0:4444      0.0.0.0:*
+--- what the listener received
+listening on [any] 4444 ...
+connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 41713
+uid=1000(msfadmin) gid=1000(msfadmin) groups=4(adm),20(dialout),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),107(fuse),111(lpadmin),112(admin),119(sambashare),1000(msfadmin)
+metasploitable
+Linux metasploitable 2.6.24-16-server #1 SMP Thu Apr 10 13:58:00 UTC 2008 i686 GNU/Linux
+msfadmin
+File name:           /home/kali/cne417/pcaps/part1-netcat.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   22
+File size:           2,150 bytes
+Data size:           1,774 bytes
+Capture duration:    26.610812 seconds
+Earliest packet time: 2026-12-25 20:48:16.822306
+Latest packet time:   2026-12-25 20:48:43.433118
+Data byte rate:      66 bytes/s
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.

@@ -1,0 +1,10 @@
+10/14-21:45:59.030182  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.5.55:42587 -> 192.168.6.1:80
+10/14-21:46:59.160953  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.5.55:42588 -> 192.168.6.1:80
+10/14-21:47:12.167741  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.5.55:42595 -> 192.168.6.1:80
+10/14-21:47:12.169730  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.5.55:38301 -> 192.168.6.1:445
+10/14-21:47:12.169866  [**] [1:1000020:1] CNE417 TCP SYN scan detected (>=20 SYNs / 5s from one source) [**] [Priority: 0] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
+10/14-21:47:12.169866  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
+10/14-21:47:12.189479  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.5.55:38012 -> 192.168.6.1:4444
+10/14-21:47:12.201998  [**] [1:1000033:1] CNE417 Java RMI registry connection (port 1099) [**] [Priority: 0] {TCP} 192.168.5.55:60812 -> 192.168.6.1:1099
+10/14-21:52:52.228426  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
+10/14-21:53:56.268525  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.6.40:1102 -> 192.168.5.55:21

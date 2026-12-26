@@ -14,7 +14,7 @@ zeek-core installed from xUbuntu_24.04
 This is Suricata version 7.0.3 RELEASE
 /opt/zeek/bin/zeek version 9.0.2
 ### snort validate
-ERROR: /etc/snort//etc/snort/rules/cne417-local.rules(0) Unable to open rules file "/etc/snort//etc/snort/rules/cne417-local.rules": No such file or directory.
+ERROR: /etc/snort/rules/cne417-local.rules(0) Unable to open rules file "/etc/snort/rules/cne417-local.rules": No such file or directory.
 Fatal Error, Quitting..
 ### suricata validate
 Warning: counters: stats are enabled but no loggers are active

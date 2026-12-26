@@ -1,0 +1,9 @@
+12/26-02:10:22.568794  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34281 -> 192.168.175.135:22
+12/26-02:10:46.584247  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39229 -> 192.168.175.135:21
+12/26-02:10:46.727819  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:41853 -> 192.168.175.135:21
+12/26-02:10:46.861582  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46249 -> 192.168.175.131:4444
+12/26-02:11:16.796123  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
+12/26-02:11:16.822582  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
+12/26-02:11:16.822582  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
+12/26-02:11:16.833704  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46250 -> 192.168.175.131:4444
+12/26-02:11:16.835983  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46251 -> 192.168.175.131:4444

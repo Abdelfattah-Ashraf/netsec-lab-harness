@@ -1,0 +1,18 @@
+[rsh sens try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+File name:           /tmp/part2-sensor.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   529 k
+File size:           45 MB
+Data size:           36 MB
+Capture duration:    1380.530319 seconds
+First packet time:   2026-12-26 02:10:22.568794
+Last packet time:    2026-12-26 02:33:23.099113
+Data byte rate:      26 kBps

@@ -1,0 +1,38 @@
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+[rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+window=
+root_shot_rc=127
+/tmp/ws-shot.sh: line 23: import: command not found
+/tmp/ws-shot.sh: line 10: wireshark: command not found
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2.png: No such file or directory
+[rget sens /tmp/shot-ws-p2.png failed]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-ws-p2b.png: No such file or directory
+[rget sens /tmp/shot-ws-p2b.png failed]

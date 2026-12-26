@@ -1,0 +1,49 @@
+### promiscuous mode in the guest
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+interface ens33
+3: ens33    inet 192.168.175.133/24 brd 192.168.175.255 scope global ens33\       valid_lft forever preferred_lft forever
+PROMISC
+### virtualbox adapter settings for the sensor
+nic1="nat"
+intnet2="labnet"
+nic2="intnet"
+### engines started
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+--- zeek
+listening on ens33
+
+   2796 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i enp0s3
+   2811 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i ens33
+   6299 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6300 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6303 /opt/zeek/bin/zeek -C -i ens33 local
+   6467 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6468 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6472 /opt/zeek/bin/zeek -C -i ens33 local
+   6636 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6637 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6641 /opt/zeek/bin/zeek -C -i ens33 local
+   6804 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6805 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6808 /opt/zeek/bin/zeek -C -i ens33 local
+   6979 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6980 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6983 /opt/zeek/bin/zeek -C -i ens33 local
+### addressing of all three
+--- kali
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:6a37:1210:26cd:7de1/64 fe80::b8ef:9534:3191:e370/64 
+eth1             UP             192.168.175.131/24 fe80::65b6:5b14:b3a6:58fa/64 
+--- target
+Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
+eth0      Link encap:Ethernet  HWaddr 08:00:27:b2:37:17  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+eth1      Link encap:Ethernet  HWaddr 08:00:27:8a:5d:d0  
+          inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
+          inet addr:127.0.0.1  Mask:255.0.0.0
+--- sensor
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe9f:2ae3/64 fe80::a00:27ff:fe9f:2ae3/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe9c:3c3f/64 

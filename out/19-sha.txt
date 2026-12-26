@@ -1,0 +1,3 @@
+a5187a3a7d46e2a88c728a9e5b5ef384de8666f4e17fd26b023d4b0510c39d60  artifacts/pcaps/part1-netcat.pcap
+a09511224146750f5a3295ad59eaf5b8c056b27fe356475da88ec2fcf21707c9  artifacts/pcaps/part1-nmap.pcap
+529171adc2ac7b265d0f13c1b22c3fd57920a7d4991b984e270886d2a890d4b5  artifacts/pcaps/part2-attacks.pcap
