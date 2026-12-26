@@ -118,6 +118,7 @@ jobs:
             VBoxManage modifyvm "$KALINAME" --memory 3072 --cpus 2 --nic1 nat --nic2 intnet --intnet2 labnet --nicpromisc2 allow-all
             VBoxManage modifyvm "$KALINAME" --natpf1 'ssh,tcp,,2222,,22'
             qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
+            VBoxManage modifymedium disk /tmp/ubuntu.vdi --resize 12288 && echo "resized to 12G"
             VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
             VBoxManage modifyvm 'Ubuntu-Sensor' --memory 2048 --cpus 1 --vram 16 --nic1 nat --nic2 intnet --intnet2 labnet --nicpromisc2 allow-all --graphicscontroller vmsvga
             VBoxManage storagectl 'Ubuntu-Sensor' --name SATA --add sata --controller IntelAhci --portcount 2
@@ -310,6 +311,7 @@ jobs:
           pkill -f VirtualBox
 
       - name: 10 part 1 nmap scan and capture
+        if: github.event.inputs.mode != 'part4'
         run: |
           set +e
           . scripts/sshx.sh
@@ -329,6 +331,7 @@ jobs:
           bash scripts/shot.sh 1.11 out/10-ls.txt 120x15 || true
 
       - name: 11 part 1 wireshark on kali for the nmap capture
+        if: github.event.inputs.mode != 'part4'
         run: |
           set +e
           . scripts/sshx.sh
@@ -343,6 +346,7 @@ jobs:
           } 2>&1 | tee out/11-part1-ws.txt
 
       - name: 12 part 1 netcat reverse shell and capture
+        if: github.event.inputs.mode != 'part4'
         run: |
           set +e
           . scripts/sshx.sh
@@ -368,6 +372,7 @@ jobs:
           bash scripts/shot.sh 1.9 out/12-part1-netcat.txt 200x45 || true
 
       - name: 13 part 1 wireshark on kali for the netcat capture
+        if: github.event.inputs.mode != 'part4'
         run: |
           set +e
           . scripts/sshx.sh
@@ -385,7 +390,8 @@ jobs:
           sshd_wait_all
           {
             rput sens scripts/sensor-ids.sh /tmp/sensor-ids.sh
-            rput sens artifacts/pcaps/part1-nmap.pcap /tmp/st.pcap && echo pcap=ok
+            P=artifacts/pcaps/part1-nmap.pcap; [ -f "$P" ] || P=pcap/part3.pcap
+            rput sens "$P" /tmp/st.pcap && echo pcap=ok
             rsh sens "echo cne417 | sudo -S bash /tmp/sensor-ids.sh selftest /tmp/st.pcap" 2>&1 | tail -12
           } 2>&1 | tee out/13b-gate.txt
           grep -q 'SELFTEST snort=PASS suricata=PASS zeek=PASS' out/13b-gate.txt || { echo "### ENGINE SELF-TEST FAILED - stopping before part 2"; exit 1; }
@@ -452,6 +458,7 @@ jobs:
           } 2>&1 | tee out/15-part2-ws.txt
 
       - name: 16 part 3 offline analysis of part3.pcap
+        if: github.event.inputs.mode != 'part4'
         run: |
           set +e
           . scripts/sshx.sh
@@ -491,7 +498,7 @@ jobs:
             rput kali scripts/part4-six.sh /tmp/part4-six.sh
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             echo "### free space on the sensor"
-            rsh sens "echo cne417 | sudo -S bash -c 'pkill -f \"zeek -C -i\" ; rm -rf /tmp/p3snort /tmp/p3suri /tmp/st.pcap /tmp/part3.pcap /tmp/ids2 /tmp/ids2-zeek.tgz; rm -f /tmp/*.tgz; rm -f /var/cache/apt/archives/*.deb; rm -f /var/log/suricata/eve.json; apt-get clean; journalctl --vacuum-size=20M > /dev/null 2>&1; truncate -s 0 /var/log/syslog /var/log/auth.log 2>/dev/null; df -m /tmp | tail -1; df -h / | tail -1'"
+            rsh sens "echo cne417 | sudo -S bash -c 'growpart /dev/sda 1 || true; resize2fs /dev/sda1 || true; df -h / | tail -1; pkill -f \"zeek -C -i\" ; rm -rf /tmp/p3snort /tmp/p3suri /tmp/st.pcap /tmp/part3.pcap /tmp/ids2 /tmp/ids2-zeek.tgz; rm -f /tmp/*.tgz; rm -f /var/cache/apt/archives/*.deb; rm -f /var/log/suricata/eve.json; apt-get clean; journalctl --vacuum-size=20M > /dev/null 2>&1; truncate -s 0 /var/log/syslog /var/log/auth.log 2>/dev/null; df -m /tmp | tail -1; df -h / | tail -1'"
             echo "### engines live"
             rsh sens "echo cne417 | sudo -S bash /tmp/engines.sh start" 2>&1 | tail -10
             echo "### capture started on the sensor"
