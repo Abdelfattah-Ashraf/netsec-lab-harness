@@ -1,10 +1,24 @@
-[rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-bash: line 1: cd: /tmp/p4zeek: No such file or directory
-zeek_rc=1
-ls: cannot access '/tmp/p4zeek': No such file or directory
-0 total
+zeek_rc=0
+capture_loss.log
+conn.log
+dce_rpc.log
+files.log
+ftp.log
+http.log
+irc.log
+known_hosts.log
+known_services.log
+loaded_scripts.log
+packet_filter.log
+smb_files.log
+smb_mapping.log
+software.log
+ssh.log
+ssl.log
+stats.log
+weird.log
+  18328 /tmp/p4zeek/conn.log
+   4915 /tmp/p4zeek/http.log
+     13 /tmp/p4zeek/ssh.log
+  23256 total

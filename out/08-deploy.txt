@@ -23,8 +23,8 @@ config event_queue: max_queue 8 log 3
 
 include $RULE_PATH/cne417-local.rules
 include $RULE_PATH/cne417-scan.rules
--rw-r--r-- 1 root root 2258 Dec 26 09:43 /etc/snort/rules/cne417-local.rules
--rw-r--r-- 1 root root  726 Dec 26 09:43 /etc/snort/rules/cne417-scan.rules
--rw-r--r-- 1 root root 2258 Dec 26 09:43 /etc/suricata/rules/cne417-local.rules
--rw-r--r-- 1 root root  726 Dec 26 09:43 /etc/suricata/rules/cne417-scan.rules
--rw-r--r-- 1 root root 2984 Dec 26 09:43 /etc/suricata/rules/cne417.rules
+-rw-r--r-- 1 root root 2258 Dec 26 12:55 /etc/snort/rules/cne417-local.rules
+-rw-r--r-- 1 root root  726 Dec 26 12:55 /etc/snort/rules/cne417-scan.rules
+-rw-r--r-- 1 root root 2258 Dec 26 12:55 /etc/suricata/rules/cne417-local.rules
+-rw-r--r-- 1 root root  726 Dec 26 12:55 /etc/suricata/rules/cne417-scan.rules
+-rw-r--r-- 1 root root 2984 Dec 26 12:55 /etc/suricata/rules/cne417.rules

@@ -3,7 +3,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       146G   60G   86G  42% /
 ### swap
                total        used        free      shared  buff/cache   available
-Mem:           15988         909        6446          44        8632       14687
+Mem:           15988         937        6368          46        8682       14657
 Swap:           6143           0        6143
 Reading package lists...
 Building dependency tree...
@@ -109,7 +109,7 @@ Get:58 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 cloud-image-utils
 Get:59 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxdo3 amd64 1:3.20160805.1-4 [21.0 kB]
 Get:60 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 xdotool amd64 1:3.20160805.1-4 [41.5 kB]
 Preconfiguring packages ...
-Fetched 37.0 MB in 1s (37.3 MB/s)
+Fetched 37.0 MB in 1s (33.2 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../00-curl_7.81.0-1ubuntu1.32_amd64.deb ...
 Unpacking curl (7.81.0-1ubuntu1.32) over (7.81.0-1ubuntu1.30) ...
@@ -452,7 +452,7 @@ Get:48 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 qt5-g
 Get:49 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 qttranslations5-l10n all 5.15.3-1 [1983 kB]
 Get:50 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 wireshark-qt amd64 3.6.2-2 [4269 kB]
 Get:51 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 wireshark amd64 3.6.2-2 [4992 B]
-Fetched 20.8 MB in 2s (12.2 MB/s)
+Fetched 20.8 MB in 0s (42.7 MB/s)
 Selecting previously unselected package libdouble-conversion3:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 265215 files and directories currently installed.)
 Preparing to unpack .../00-libdouble-conversion3_3.1.7-4_amd64.deb ...
@@ -708,13 +708,13 @@ Get:12 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgtk2.0
 Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpoppler118 amd64 22.02.0-2ubuntu0.15 [1079 kB]
 Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpoppler-glib8 amd64 22.02.0-2ubuntu0.15 [133 kB]
 Get:15 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libsdl1.2debian amd64 1.2.15+dfsg2-6 [177 kB]
+Get:20 https://download.virtualbox.org/virtualbox/debian jammy/contrib amd64 virtualbox-7.1 amd64 7.1.18-173720~Ubuntu~jammy [119 MB]
 Get:16 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libsdl-ttf2.0-0 amd64 2.0.11-6 [15.1 kB]
 Get:17 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsynctex2 amd64 2021.20210626.59705-1ubuntu0.3 [55.8 kB]
 Get:18 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 zathura-pdf-poppler amd64 0.3.0-1build1 [11.7 kB]
 Get:19 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 zathura amd64 0.4.9-1 [192 kB]
-Get:20 https://download.virtualbox.org/virtualbox/debian jammy/contrib amd64 virtualbox-7.1 amd64 7.1.18-173720~Ubuntu~jammy [119 MB]
 Preconfiguring packages ...
-Fetched 127 MB in 2s (59.8 MB/s)
+Fetched 127 MB in 1s (122 MB/s)
 Selecting previously unselected package poppler-data.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 266452 files and directories currently installed.)
 Preparing to unpack .../00-poppler-data_0.4.11-1_all.deb ...
@@ -817,4 +817,4 @@ vboxdrv.sh: Stopping VirtualBox services.
 vboxdrv.sh: Starting VirtualBox services.
 vboxdrv.sh: Building VirtualBox kernel modules.
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/root       146G   36G  111G  25% /
+/dev/root       146G   36G  110G  25% /

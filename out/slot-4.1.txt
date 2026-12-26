@@ -1,7 +1,7 @@
 [sudo] password for kali: === 4.1 reconnaissance: nmap -sS -sV -p- ===
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 06:13 -0500
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 08:54 -0500
 Nmap scan report for 192.168.175.135
-Host is up (0.00072s latency).
+Host is up (0.0016s latency).
 Not shown: 65505 closed tcp ports (reset)
 PORT      STATE SERVICE     VERSION
 21/tcp    open  ftp         vsftpd 2.3.4
@@ -14,7 +14,7 @@ PORT      STATE SERVICE     VERSION
 139/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
 445/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
 512/tcp   open  exec        netkit-rsh rexecd
-513/tcp   open  login
+513/tcp   open  login       OpenBSD or Solaris rlogind
 514/tcp   open  tcpwrapped
 1099/tcp  open  java-rmi    GNU Classpath grmiregistry
 1524/tcp  open  bindshell   Metasploitable root shell
@@ -30,15 +30,15 @@ PORT      STATE SERVICE     VERSION
 8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
 8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
 8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
-35124/tcp open  status      1 (RPC #100024)
-41251/tcp open  mountd      1-3 (RPC #100005)
-45242/tcp open  nlockmgr    1-4 (RPC #100021)
-58166/tcp open  java-rmi    GNU Classpath grmiregistry
-MAC Address: 08:00:27:98:BF:A2 (Oracle VirtualBox virtual NIC)
+34720/tcp open  mountd      1-3 (RPC #100005)
+35833/tcp open  status      1 (RPC #100024)
+37118/tcp open  java-rmi    GNU Classpath grmiregistry
+46932/tcp open  nlockmgr    1-4 (RPC #100021)
+MAC Address: 08:00:27:E0:E3:F1 (Oracle VirtualBox virtual NIC)
 Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 135.93 seconds
+Nmap done: 1 IP address (1 host up) scanned in 141.57 seconds
 === 4.1b web probes ===
 http_root=200
 <html><head><title>Metasploitable2 - Linux</title></head><body>

@@ -1,4 +1,4 @@
 1c557ebdc739dc70e9a4268237cb353050c1562840ee5bce10d14afcea64d60a  artifacts/pcaps/part1-netcat.pcap
 ce68f46c90774b839a30f1648a654b9e9dd20a0aa30ae2ac60ecaf0909f5be5a  artifacts/pcaps/part1-nmap.pcap
 e7946f8a4add4f2ef5242940655e377c8526eb68f404dc9dc3ce7916898c772a  artifacts/pcaps/part2-attacks.pcap
-f26275707559c2f6465a3e16d643296ab892724e994ff11dbd7260cd7eca641f  artifacts/pcaps/part4-custom-attack.pcap
+40907b0f8416517bf0dd7b791389a7310bc8dfb9d98eed0a456e06aaa6e48bbd  artifacts/pcaps/part4-custom-attack.pcap
