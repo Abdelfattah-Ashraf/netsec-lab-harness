@@ -10,6 +10,7 @@
 /tmp/ids/loaded_scripts.log
 /tmp/ids/notice.log
 /tmp/ids/packet_filter.log
+/tmp/ids/reporter.log
 /tmp/ids/snort-console.log
 /tmp/ids/software.log
 /tmp/ids/ssh.log

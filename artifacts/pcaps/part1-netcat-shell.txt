@@ -1,5 +1,5 @@
 listening on [any] 4444 ...
-connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 41713
+connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 34445
 uid=1000(msfadmin) gid=1000(msfadmin) groups=4(adm),20(dialout),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),107(fuse),111(lpadmin),112(admin),119(sambashare),1000(msfadmin)
 metasploitable
 Linux metasploitable 2.6.24-16-server #1 SMP Thu Apr 10 13:58:00 UTC 2008 i686 GNU/Linux

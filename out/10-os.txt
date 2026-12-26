@@ -1,4 +1,4 @@
 40:No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
 41-TCP/IP fingerprint:
-42-OS:SCAN(V=7.991%E=4%D=12/25%OT=21%CT=1%CU=38908%PV=Y%DS=1%DC=D%G=Y%M=080027
-43-OS:%TM=6B2F1CA6%P=x86_64-pc-linux-gnu)SEQ(SP=C1%GCD=1%ISR=CA%TI=Z%CI=Z%TS=7
+42-OS:SCAN(V=7.991%E=4%D=12/25%OT=21%CT=1%CU=41098%PV=Y%DS=1%DC=D%G=Y%M=080027
+43-OS:%TM=6B2F420F%P=x86_64-pc-linux-gnu)SEQ(SP=C2%GCD=1%ISR=D1%TI=Z%CI=Z%TS=7

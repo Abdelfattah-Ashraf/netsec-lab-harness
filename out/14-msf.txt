@@ -2,13 +2,11 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 rc=124
 === 2.ssh_login ===
 msf_rc=0 (ssh_login)
-[*] SSH session 1 opened (192.168.175.131:34281 -> 192.168.175.135:22) at 2026-12-25 21:10:23 -0500
+[*] SSH session 1 opened (192.168.175.131:42589 -> 192.168.175.135:22) at 2026-12-25 23:52:01 -0500
 [*] Auxiliary module execution completed
-uid=1000(msfadmin) gid=1000(msfadmin) groups=4(adm),20(dialout),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),107(fuse),111(lpadmin),112(admin),119(sambashare),1000(msfadmin)
-metasploitable
 
 === 2.vsftpd ===
 msf_rc=0 (vsftpd)
-[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:46249) at 2026-12-25 21:10:47 -0500
+[*] Meterpreter session 1 opened (192.168.175.131:4444 -> 192.168.175.135:38713) at 2026-12-25 23:52:20 -0500
 
 === 2.samba ===

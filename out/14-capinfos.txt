@@ -1,18 +1,30 @@
-[rsh sens try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 2 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 3 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 4 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 5 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part2-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   529 k
-File size:           45 MB
-Data size:           36 MB
-Capture duration:    1380.530319 seconds
-First packet time:   2026-12-26 02:10:22.568794
-Last packet time:    2026-12-26 02:33:23.099113
-Data byte rate:      26 kBps
+Number of packets:   206 k
+File size:           18 MB
+Data size:           15 MB
+Capture duration:    1366.397278 seconds
+First packet time:   2026-12-26 04:52:00.825744
+Last packet time:    2026-12-26 05:14:47.223022
+Data byte rate:      11 kBps
+================================================================================
+TCP Conversations
+Filter:<No Filter>
+                                                           |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+                                                           | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
+192.168.175.135:38714      <-> 192.168.175.131:4444        102508 6961 kB    102508 6765 kB    205016 13 MB        46.549025000      1314.6751
+192.168.175.135:56619      <-> 192.168.175.131:8080           838 1262 kB       330 21 kB        1168 1284 kB      18.799408000         0.1388
+192.168.175.131:42589      <-> 192.168.175.135:22              45 8780 bytes      44 6865 bytes      89 15 kB         0.000000000         8.6923
+192.168.175.135:38713      <-> 192.168.175.131:4444            21 3077 bytes      17 5195 bytes      38 8272 bytes    18.939622000         0.8064
+192.168.175.135:38715      <-> 192.168.175.131:4444             9 625 bytes      10 818 bytes      19 1443 bytes    46.550492000      1314.6860
+192.168.175.131:33629      <-> 192.168.175.135:21               6 498 bytes       7 469 bytes      13 967 bytes    18.540413000         0.0071
+192.168.175.131:38445      <-> 192.168.175.135:21               6 458 bytes       7 495 bytes      13 953 bytes    18.773366000         0.5024
+192.168.175.131:34023      <-> 192.168.175.135:6200             6 428 bytes       7 588 bytes      13 1016 bytes    18.783740000         0.8576
+192.168.175.131:43421      <-> 192.168.175.135:445              4 412 bytes       7 913 bytes      11 1325 bytes    46.506532000         7.3281
+192.168.175.131:38797      <-> 192.168.175.135:6200             1 60 bytes        1 74 bytes        2 134 bytes    18.538135000         0.0000
+192.168.175.131:43541      <-> 192.168.175.135:6200             1 60 bytes        1 74 bytes        2 134 bytes    18.770816000         0.0000
+================================================================================

@@ -1,49 +1,50 @@
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 --- files in /tmp/ids
-total 144
--rw-r--r-- 1 root root  1497 Dec 26 02:11 alert
--rw-r--r-- 1 root root   304 Dec 26 02:26 capture_loss.log
--rw-r--r-- 1 root root  2633 Dec 26 02:33 conn.log
--rw-r--r-- 1 root root 22309 Dec 26 02:53 eve.json
--rw-r--r-- 1 root root  1767 Dec 26 02:13 fast.log
--rw-r--r-- 1 root root   876 Dec 26 02:11 files.log
--rw-r--r-- 1 root root   714 Dec 26 02:13 ftp.log
--rw-r--r-- 1 root root   984 Dec 26 02:13 http.log
--rw-r--r-- 1 root root   214 Dec 26 02:10 known_hosts.log
--rw-r--r-- 1 root root   485 Dec 26 02:16 known_services.log
--rw-r--r-- 1 root root 35756 Dec 26 02:09 loaded_scripts.log
--rw-r--r-- 1 root root   768 Dec 26 02:14 notice.log
--rw-r--r-- 1 root root   251 Dec 26 02:09 packet_filter.log
--rw-r--r-- 1 root root     0 Dec 26 02:06 snort-console.log
--rw------- 1 root root  1528 Dec 26 02:11 snort.log.1798250794
--rw-r--r-- 1 root root     5 Dec 26 02:06 snort.pid
--rw-r--r-- 1 root root   753 Dec 26 02:12 software.log
--rw-r--r-- 1 root root   857 Dec 26 02:10 ssh.log
--rw-r--r-- 1 root root  1106 Dec 26 02:29 stats.log
--rw-r--r-- 1 root root  2416 Dec 26 02:53 suricata-console.log
--rw-r--r-- 1 root root     5 Dec 26 02:06 suricata.pid
--rw-r--r-- 1 root root    20 Dec 26 02:09 zeek-console.log
--rw-r--r-- 1 root root     5 Dec 26 02:06 zeek.pid
+total 152
+-rw-r--r-- 1 root root  1497 Dec 26 04:52 alert
+-rw-r--r-- 1 root root   370 Dec 26 05:15 capture_loss.log
+-rw-r--r-- 1 root root  2636 Dec 26 05:15 conn.log
+-rw-r--r-- 1 root root 25700 Dec 26 05:14 eve.json
+-rw-r--r-- 1 root root  1767 Dec 26 04:52 fast.log
+-rw-r--r-- 1 root root   904 Dec 26 05:15 files.log
+-rw-r--r-- 1 root root   757 Dec 26 05:15 ftp.log
+-rw-r--r-- 1 root root  1012 Dec 26 05:15 http.log
+-rw-r--r-- 1 root root   241 Dec 26 05:15 known_hosts.log
+-rw-r--r-- 1 root root   616 Dec 26 05:15 known_services.log
+-rw-r--r-- 1 root root 35783 Dec 26 05:15 loaded_scripts.log
+-rw-r--r-- 1 root root  1163 Dec 26 05:15 notice.log
+-rw-r--r-- 1 root root   278 Dec 26 05:15 packet_filter.log
+-rw-r--r-- 1 root root   404 Dec 26 05:15 reporter.log
+-rw-r--r-- 1 root root     0 Dec 26 04:48 snort-console.log
+-rw------- 1 root root  1528 Dec 26 04:52 snort.log.1798260490
+-rw-r--r-- 1 root root     5 Dec 26 04:48 snort.pid
+-rw-r--r-- 1 root root   780 Dec 26 05:15 software.log
+-rw-r--r-- 1 root root   883 Dec 26 05:15 ssh.log
+-rw-r--r-- 1 root root  1212 Dec 26 05:15 stats.log
+-rw-r--r-- 1 root root  2416 Dec 26 05:14 suricata-console.log
+-rw-r--r-- 1 root root     5 Dec 26 04:48 suricata.pid
+-rw-r--r-- 1 root root   176 Dec 26 05:15 zeek-console.log
+-rw-r--r-- 1 root root     5 Dec 26 04:48 zeek.pid
 --- snort alerts: 9 lines
-12/26-02:10:22.568794  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34281 -> 192.168.175.135:22
-12/26-02:10:46.584247  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39229 -> 192.168.175.135:21
-12/26-02:10:46.727819  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:41853 -> 192.168.175.135:21
-12/26-02:10:46.861582  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46249 -> 192.168.175.131:4444
-12/26-02:11:16.796123  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26-02:11:16.822582  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26-02:11:16.822582  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26-02:11:16.833704  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46250 -> 192.168.175.131:4444
-12/26-02:11:16.835983  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:46251 -> 192.168.175.131:4444
+12/26-04:52:00.825744  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:42589 -> 192.168.175.135:22
+12/26-04:52:19.366157  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:33629 -> 192.168.175.135:21
+12/26-04:52:19.599110  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38445 -> 192.168.175.135:21
+12/26-04:52:19.765366  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:38713 -> 192.168.175.131:4444
+12/26-04:52:47.332276  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
+12/26-04:52:47.361555  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
+12/26-04:52:47.361555  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Priority: 0] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
+12/26-04:52:47.374769  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:38714 -> 192.168.175.131:4444
+12/26-04:52:47.376236  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:38715 -> 192.168.175.131:4444
 --- suricata fast.log: 9 lines
-12/26/2026-02:10:22.568794  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:34281 -> 192.168.175.135:22
-12/26/2026-02:10:46.584247  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:39229 -> 192.168.175.135:21
-12/26/2026-02:10:46.727819  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:41853 -> 192.168.175.135:21
-12/26/2026-02:10:46.861582  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:46249 -> 192.168.175.131:4444
-12/26/2026-02:11:16.796123  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26/2026-02:11:16.822582  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26/2026-02:11:16.822582  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:44071 -> 192.168.175.135:445
-12/26/2026-02:11:16.833704  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:46250 -> 192.168.175.131:4444
-12/26/2026-02:11:16.835983  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:46251 -> 192.168.175.131:4444
+12/26/2026-04:52:00.825744  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:42589 -> 192.168.175.135:22
+12/26/2026-04:52:19.366157  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:33629 -> 192.168.175.135:21
+12/26/2026-04:52:19.599110  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38445 -> 192.168.175.135:21
+12/26/2026-04:52:19.765366  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:38713 -> 192.168.175.131:4444
+12/26/2026-04:52:47.332276  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
+12/26/2026-04:52:47.374769  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:38714 -> 192.168.175.131:4444
+12/26/2026-04:52:47.376236  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:38715 -> 192.168.175.131:4444
+12/26/2026-04:52:54.660363  [**] [1:1000007:1] CNE417 SMB username with shell metacharacters (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
+12/26/2026-04:52:54.660363  [**] [1:1000008:1] CNE417 nohup command inside SMB session setup (possible usermap_script) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43421 -> 192.168.175.135:445
 --- zeek logs
 /tmp/ids/capture_loss.log
 /tmp/ids/conn.log
@@ -56,6 +57,7 @@ total 144
 /tmp/ids/loaded_scripts.log
 /tmp/ids/notice.log
 /tmp/ids/packet_filter.log
+/tmp/ids/reporter.log
 /tmp/ids/snort-console.log
 /tmp/ids/software.log
 /tmp/ids/ssh.log

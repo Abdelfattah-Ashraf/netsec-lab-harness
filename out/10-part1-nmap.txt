@@ -2,10 +2,10 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 scp=ok
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 [sudo] password for kali: lab_interface=eth1
-capture_start_utc=2026-12-26T01:44:48Z
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-25 20:44 -0500
+capture_start_utc=2026-12-26T04:24:25Z
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-25 23:24 -0500
 Nmap scan report for 192.168.175.135
-Host is up (0.00070s latency).
+Host is up (0.00093s latency).
 Not shown: 65505 closed tcp ports (reset)
 PORT      STATE SERVICE     VERSION
 21/tcp    open  ftp         vsftpd 2.3.4
@@ -34,18 +34,18 @@ PORT      STATE SERVICE     VERSION
 8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
 8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
 8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
-43378/tcp open  mountd      1-3 (RPC #100005)
-46662/tcp open  java-rmi    GNU Classpath grmiregistry
-49714/tcp open  nlockmgr    1-4 (RPC #100021)
-52525/tcp open  status      1 (RPC #100024)
-MAC Address: 08:00:27:8A:5D:D0 (Oracle VirtualBox virtual NIC)
+37768/tcp open  nlockmgr    1-4 (RPC #100021)
+40265/tcp open  status      1 (RPC #100024)
+40706/tcp open  java-rmi    GNU Classpath grmiregistry
+54673/tcp open  mountd      1-3 (RPC #100005)
+MAC Address: 08:00:27:FB:7F:24 (Oracle VirtualBox virtual NIC)
 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
 TCP/IP fingerprint:
-OS:SCAN(V=7.991%E=4%D=12/25%OT=21%CT=1%CU=38908%PV=Y%DS=1%DC=D%G=Y%M=080027
-OS:%TM=6B2F1CA6%P=x86_64-pc-linux-gnu)SEQ(SP=C1%GCD=1%ISR=CA%TI=Z%CI=Z%TS=7
-OS:)SEQ(SP=C8%GCD=1%ISR=CB%TI=Z%CI=Z%TS=7)SEQ(SP=C8%GCD=1%ISR=CB%TI=Z%CI=Z%
-OS:II=I%TS=7)SEQ(SP=CA%GCD=1%ISR=D2%TI=Z%CI=Z%TS=7)SEQ(SP=CE%GCD=1%ISR=C8%T
-OS:I=Z%CI=Z%TS=7)OPS(O1=M5B4ST11NW6%O2=M5B4ST11NW6%O3=M5B4NNT11NW6%O4=M5B4S
+OS:SCAN(V=7.991%E=4%D=12/25%OT=21%CT=1%CU=41098%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B2F420F%P=x86_64-pc-linux-gnu)SEQ(SP=C2%GCD=1%ISR=D1%TI=Z%CI=Z%TS=7
+OS:)SEQ(SP=CA%GCD=1%ISR=D1%TI=Z%CI=Z%TS=7)SEQ(SP=CC%GCD=1%ISR=D3%TI=Z%CI=Z%
+OS:TS=7)SEQ(SP=CD%GCD=1%ISR=CE%TI=Z%CI=Z%TS=7)SEQ(SP=CE%GCD=1%ISR=D3%TI=Z%C
+OS:I=Z%II=I%TS=7)OPS(O1=M5B4ST11NW6%O2=M5B4ST11NW6%O3=M5B4NNT11NW6%O4=M5B4S
 OS:T11NW6%O5=M5B4ST11NW6%O6=M5B4ST11)WIN(W1=16A0%W2=16A0%W3=16A0%W4=16A0%W5
 OS:=16A0%W6=16A0)ECN(R=Y%DF=Y%T=40%W=16D0%O=M5B4NNSNW6%CC=N%Q=)T1(R=Y%DF=Y%
 OS:T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=Y%DF=Y%T=40%W=16A0%S=O%A=S+%F=AS%
@@ -59,30 +59,30 @@ Network Distance: 1 hop
 Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 143.75 seconds
-scan_end_utc=2026-12-26T01:47:18Z
--rw-r--r-- 1 kali kali 9990409 Dec 25 20:47 /home/kali/cne417/pcaps/part1-nmap.pcap
+Nmap done: 1 IP address (1 host up) scanned in 144.23 seconds
+scan_end_utc=2026-12-26T04:26:55Z
+-rw-r--r-- 1 kali kali 10005878 Dec 25 23:26 /home/kali/cne417/pcaps/part1-nmap.pcap
 File name:           /home/kali/cne417/pcaps/part1-nmap.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
 Number of packets:   132 k
-File size:           9,990 kB
-Data size:           7,875 kB
-Capture duration:    143.491321 seconds
-Earliest packet time: 2026-12-25 20:44:54.576558
-Latest packet time:   2026-12-25 20:47:18.067879
+File size:           10 MB
+Data size:           7,887 kB
+Capture duration:    143.803845 seconds
+Earliest packet time: 2026-12-25 23:24:31.742429
+Latest packet time:   2026-12-25 23:26:55.546274
 Data byte rate:      54 kBps
 --- tcpdump
 tcpdump: listening on eth1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-132204 packets captured
-132204 packets received by filter
+132370 packets captured
+132370 packets received by filter
 0 packets dropped by kernel
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 9776
--rw-r--r-- 1 kali kali 9990409 Dec 25 20:47 part1-nmap.pcap
--rw-r--r-- 1 root root    3400 Dec 25 20:47 part1-nmap-scan.txt
--rw-r--r-- 1 root root   12227 Dec 25 20:47 part1-nmap-scan.xml
+total 9788
+-rw-r--r-- 1 kali kali 10005878 Dec 25 23:26 part1-nmap.pcap
+-rw-r--r-- 1 root root     3400 Dec 25 23:26 part1-nmap-scan.txt
+-rw-r--r-- 1 root root    12227 Dec 25 23:26 part1-nmap-scan.xml

@@ -2,7 +2,7 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 pcap=ok
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
---- capture: 708 bytes, ping: rtt min/avg/max/mdev = 0.576/4.358/11.913/5.342 ms
+--- capture: 708 bytes, ping: rtt min/avg/max/mdev = 0.781/2.033/4.431/1.696 ms
 snort rc=0
 suricata rc=0
 Notice: suricata: This is Suricata version 7.0.3 RELEASE running in USER mode
