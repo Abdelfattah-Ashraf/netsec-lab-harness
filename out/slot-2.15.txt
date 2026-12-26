@@ -5,12 +5,12 @@
 /tmp/ids/files.log
 /tmp/ids/ftp.log
 /tmp/ids/http.log
+/tmp/ids/irc.log
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
 /tmp/ids/notice.log
 /tmp/ids/packet_filter.log
-/tmp/ids/reporter.log
 /tmp/ids/snort-console.log
 /tmp/ids/software.log
 /tmp/ids/ssh.log

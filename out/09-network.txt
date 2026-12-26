@@ -12,38 +12,38 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 --- zeek
 listening on ens33
 
-   2789 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i enp0s3
-   2805 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i ens33
-   6296 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   6297 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   6301 /opt/zeek/bin/zeek -C -i ens33 local
-   6464 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   6465 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   6470 /opt/zeek/bin/zeek -C -i ens33 local
-   6634 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   6635 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   6639 /opt/zeek/bin/zeek -C -i ens33 local
-   6805 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   6806 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   6810 /opt/zeek/bin/zeek -C -i ens33 local
-   6978 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
-   6979 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
-   6984 /opt/zeek/bin/zeek -C -i ens33 local
+   2792 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i enp0s3
+   2808 /usr/sbin/snort -m 027 -D -d -l /var/log/snort -u snort -g snort --pid-path /run/snort/ -c /etc/snort/snort.conf -S "HOME_NET=[192.168.0.0/16]" -i ens33
+   6342 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6343 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6347 /opt/zeek/bin/zeek -C -i ens33 local
+   6509 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6510 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6515 /opt/zeek/bin/zeek -C -i ens33 local
+   6680 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6681 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6685 /opt/zeek/bin/zeek -C -i ens33 local
+   6848 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   6849 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   6854 /opt/zeek/bin/zeek -C -i ens33 local
+   7022 snort -A fast -q -k none -c /etc/snort/snort.conf -i ens33 -l /tmp/ids
+   7023 suricata -i ens33 -k none -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/cne417.rules -l /tmp/ids
+   7028 /opt/zeek/bin/zeek -C -i ens33 local
 ### addressing of all three
 --- kali
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:fe96:c63e:e715:bd23/64 fe80::5729:57b2:4471:c8aa/64 
-eth1             UP             192.168.175.131/24 fe80::fb17:56f0:a882:e600/64 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:f5fc:18d7:5f4a:f9be/64 fe80::41da:a1de:6ec9:dbc6/64 
+eth1             UP             192.168.175.131/24 fe80::10cf:1b30:88e6:e5ee/64 
 --- target
 Warning: Permanently added '[127.0.0.1]:2220' (RSA) to the list of known hosts.
-eth0      Link encap:Ethernet  HWaddr 08:00:27:50:a8:22  
+eth0      Link encap:Ethernet  HWaddr 08:00:27:24:ad:a9  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-eth1      Link encap:Ethernet  HWaddr 08:00:27:fb:7f:24  
+eth1      Link encap:Ethernet  HWaddr 08:00:27:9b:7d:ab  
           inet addr:192.168.175.135  Bcast:192.168.175.255  Mask:255.255.255.0
           inet addr:127.0.0.1  Mask:255.0.0.0
 --- sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feea:3902/64 fe80::a00:27ff:feea:3902/64 
-ens33            UP             192.168.175.133/24 fe80::a00:27ff:fec1:12ce/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe64:2e85/64 fe80::a00:27ff:fe64:2e85/64 
+ens33            UP             192.168.175.133/24 fe80::a00:27ff:fe92:e588/64 

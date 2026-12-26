@@ -1,83 +1,83 @@
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 9792
--rw-r--r-- 1 kali kali     2150 Dec 25 23:34 part1-netcat.pcap
--rw-r--r-- 1 kali kali 10005878 Dec 25 23:26 part1-nmap.pcap
--rw-r--r-- 1 root root     3400 Dec 25 23:26 part1-nmap-scan.txt
--rw-r--r-- 1 root root    12227 Dec 25 23:26 part1-nmap-scan.xml
+total 9784
+-rw-r--r-- 1 kali kali    2725 Dec 26 01:57 part1-netcat.pcap
+-rw-r--r-- 1 kali kali 9997017 Dec 26 01:54 part1-nmap.pcap
+-rw-r--r-- 1 root root    3400 Dec 26 01:54 part1-nmap-scan.txt
+-rw-r--r-- 1 root root   12227 Dec 26 01:54 part1-nmap-scan.xml
 listening on [any] 4444 ...
-connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 34445
+connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 45786
 uid=1000(msfadmin) gid=1000(msfadmin) groups=4(adm),20(dialout),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),107(fuse),111(lpadmin),112(admin),119(sambashare),1000(msfadmin)
 metasploitable
 Linux metasploitable 2.6.24-16-server #1 SMP Thu Apr 10 13:58:00 UTC 2008 i686 GNU/Linux
 msfadmin
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-r--r-- 1 tcpdump tcpdump 18344702 Dec 26 05:14 /tmp/part2-sensor.pcap
--rw-r--r-- 1 lab     lab      2069786 Dec 26 05:40 /tmp/part3.pcap
--rw-r--r-- 1 lab     lab     10005878 Dec 26 04:35 /tmp/st.pcap
+-rw-r--r-- 1 tcpdump tcpdump 48972866 Dec 26 07:25 /tmp/part2-sensor.pcap
+-rw-r--r-- 1 lab     lab      2069786 Dec 26 07:54 /tmp/part3.pcap
+-rw-r--r-- 1 lab     lab      9997017 Dec 26 06:59 /tmp/st.pcap
 
 /tmp/ids2:
 total 104
--rw-r--r-- 1 root root   370 Dec 26 05:15 capture_loss.log
--rw-r--r-- 1 root root  2636 Dec 26 05:15 conn.log
--rw-r--r-- 1 root root  1767 Dec 26 05:15 fast.log
--rw-r--r-- 1 root root   904 Dec 26 05:15 files.log
--rw-r--r-- 1 root root   757 Dec 26 05:15 ftp.log
--rw-r--r-- 1 root root  1012 Dec 26 05:15 http.log
--rw-r--r-- 1 root root   241 Dec 26 05:15 known_hosts.log
--rw-r--r-- 1 root root   616 Dec 26 05:15 known_services.log
--rw-r--r-- 1 root root 35783 Dec 26 05:15 loaded_scripts.log
--rw-r--r-- 1 root root  1163 Dec 26 05:15 notice.log
--rw-r--r-- 1 root root   278 Dec 26 05:15 packet_filter.log
--rw-r--r-- 1 root root   404 Dec 26 05:15 reporter.log
--rw-r--r-- 1 root root  1497 Dec 26 05:15 snort-alert.txt
--rw-r--r-- 1 root root     0 Dec 26 05:15 snort-console.log
--rw-r--r-- 1 root root   780 Dec 26 05:15 software.log
--rw-r--r-- 1 root root   883 Dec 26 05:15 ssh.log
--rw-r--r-- 1 root root  1212 Dec 26 05:15 stats.log
--rw-r--r-- 1 root root  2416 Dec 26 05:15 suricata-console.log
--rw-r--r-- 1 root root     0 Dec 26 05:15 suricata-fast.log
--rw-r--r-- 1 root root   176 Dec 26 05:15 zeek-console.log
+-rw-r--r-- 1 root root   250 Dec 26 07:29 capture_loss.log
+-rw-r--r-- 1 root root  3665 Dec 26 07:29 conn.log
+-rw-r--r-- 1 root root  3921 Dec 26 07:29 fast.log
+-rw-r--r-- 1 root root  1193 Dec 26 07:29 files.log
+-rw-r--r-- 1 root root   712 Dec 26 07:29 ftp.log
+-rw-r--r-- 1 root root  1258 Dec 26 07:29 http.log
+-rw-r--r-- 1 root root   565 Dec 26 07:29 irc.log
+-rw-r--r-- 1 root root   214 Dec 26 07:29 known_hosts.log
+-rw-r--r-- 1 root root   634 Dec 26 07:29 known_services.log
+-rw-r--r-- 1 root root 35756 Dec 26 07:29 loaded_scripts.log
+-rw-r--r-- 1 root root   753 Dec 26 07:29 notice.log
+-rw-r--r-- 1 root root   251 Dec 26 07:29 packet_filter.log
+-rw-r--r-- 1 root root  3163 Dec 26 07:29 snort-alert.txt
+-rw-r--r-- 1 root root     0 Dec 26 07:29 snort-console.log
+-rw-r--r-- 1 root root   893 Dec 26 07:29 software.log
+-rw-r--r-- 1 root root   857 Dec 26 07:29 ssh.log
+-rw-r--r-- 1 root root   920 Dec 26 07:29 stats.log
+-rw-r--r-- 1 root root  2409 Dec 26 07:29 suricata-console.log
+-rw-r--r-- 1 root root     0 Dec 26 07:29 suricata-fast.log
+-rw-r--r-- 1 root root    20 Dec 26 07:29 zeek-console.log
 artifacts/ids/Part2_Online:
 total 16
--rw-r--r-- 1 runner runner 1497 Dec 26 05:15 alerts-snort.txt
--rw-r--r-- 1 runner runner    0 Dec 26 05:15 alerts-suricata.txt
--rw-r--r-- 1 runner runner 9229 Dec 26 05:16 zeek-logs.tgz
+-rw-r--r-- 1 runner runner 3163 Dec 26 07:29 alerts-snort.txt
+-rw-r--r-- 1 runner runner    0 Dec 26 07:29 alerts-suricata.txt
+-rw-r--r-- 1 runner runner 9906 Dec 26 07:30 zeek-logs.tgz
 
 artifacts/ids/Part3_Offline:
 total 24
--rw-r--r-- 1 runner runner  1503 Dec 26 05:40 snort-offline-alerts.txt
--rw-r--r-- 1 runner runner  1803 Dec 26 05:40 suricata-offline-alerts.txt
--rw-r--r-- 1 runner runner 15574 Dec 26 05:40 zeek-offline-logs.tgz
+-rw-r--r-- 1 runner runner  1503 Dec 26 07:54 snort-offline-alerts.txt
+-rw-r--r-- 1 runner runner  1803 Dec 26 07:54 suricata-offline-alerts.txt
+-rw-r--r-- 1 runner runner 15582 Dec 26 07:54 zeek-offline-logs.tgz
 
 artifacts/ids/Part4_Custom:
 total 0
 
 artifacts/pcaps:
-total 27704
--rw-r--r-- 1 runner runner      399 Dec 26 04:35 part1-netcat-shell.txt
--rw-r--r-- 1 runner runner     2150 Dec 26 04:35 part1-netcat.pcap
--rw-r--r-- 1 runner runner     3400 Dec 26 04:27 part1-nmap-scan.txt
--rw-r--r-- 1 runner runner 10005878 Dec 26 04:27 part1-nmap.pcap
--rw-r--r-- 1 runner runner 18344702 Dec 26 05:16 part2-attacks.pcap
+total 57604
+-rw-r--r-- 1 runner runner      399 Dec 26 06:58 part1-netcat-shell.txt
+-rw-r--r-- 1 runner runner     2725 Dec 26 06:58 part1-netcat.pcap
+-rw-r--r-- 1 runner runner     3400 Dec 26 06:54 part1-nmap-scan.txt
+-rw-r--r-- 1 runner runner  9997017 Dec 26 06:54 part1-nmap.pcap
+-rw-r--r-- 1 runner runner 48972866 Dec 26 07:30 part2-attacks.pcap
 
 screenshots:
 total 804
--rw-r--r-- 1 runner runner  98581 Dec 26 04:24 shot-1.1.png
--rw-r--r-- 1 runner runner   4673 Dec 26 04:27 shot-1.11.png
--rw-r--r-- 1 runner runner 243777 Dec 26 04:35 shot-1.12.png
--rw-r--r-- 1 runner runner  46406 Dec 26 04:27 shot-1.6.png
--rw-r--r-- 1 runner runner   7317 Dec 26 04:27 shot-1.7.png
--rw-r--r-- 1 runner runner 258424 Dec 26 04:30 shot-1.8.png
--rw-r--r-- 1 runner runner  26654 Dec 26 04:35 shot-1.9.png
--rw-r--r-- 1 runner runner  12924 Dec 26 05:16 shot-2.13.png
--rw-r--r-- 1 runner runner  23112 Dec 26 05:16 shot-2.14.png
--rw-r--r-- 1 runner runner   7758 Dec 26 05:16 shot-2.15.png
--rw-r--r-- 1 runner runner  13018 Dec 26 05:40 shot-3.1.png
--rw-r--r-- 1 runner runner  15060 Dec 26 05:40 shot-3.2.png
--rw-r--r-- 1 runner runner  15162 Dec 26 05:40 shot-3.3.png
--rw-r--r-- 1 runner runner  17386 Dec 26 05:40 shot-3.4.png
-28M	artifacts
+-rw-r--r-- 1 runner runner  98581 Dec 26 06:52 shot-1.1.png
+-rw-r--r-- 1 runner runner   4915 Dec 26 06:55 shot-1.11.png
+-rw-r--r-- 1 runner runner 243207 Dec 26 06:59 shot-1.12.png
+-rw-r--r-- 1 runner runner  46638 Dec 26 06:55 shot-1.6.png
+-rw-r--r-- 1 runner runner   7362 Dec 26 06:55 shot-1.7.png
+-rw-r--r-- 1 runner runner 254730 Dec 26 06:57 shot-1.8.png
+-rw-r--r-- 1 runner runner  26755 Dec 26 06:58 shot-1.9.png
+-rw-r--r-- 1 runner runner  15755 Dec 26 07:30 shot-2.13.png
+-rw-r--r-- 1 runner runner  26438 Dec 26 07:30 shot-2.14.png
+-rw-r--r-- 1 runner runner   7890 Dec 26 07:30 shot-2.15.png
+-rw-r--r-- 1 runner runner  13018 Dec 26 07:54 shot-3.1.png
+-rw-r--r-- 1 runner runner  15060 Dec 26 07:54 shot-3.2.png
+-rw-r--r-- 1 runner runner  15162 Dec 26 07:54 shot-3.3.png
+-rw-r--r-- 1 runner runner  17471 Dec 26 07:54 shot-3.4.png
+57M	artifacts
 808K	screenshots
-e8ecc7adcabb44e092175746f2c15fd0e96cd57bef55914d2e4a8ac587df69ca  artifacts/pcaps/part1-netcat.pcap
-e8d262926b6e5eb646573cadf99e22919643539a300eeb623220781ca8356c3d  artifacts/pcaps/part1-nmap.pcap
-197c3af18d3ea9a7cb2d0f1bc40926fee07ab73b281eb6390cf973087fbc0ec3  artifacts/pcaps/part2-attacks.pcap
+88fe30f4405b8dd5d4c825b48b3aaefba1a204cc14db46aab3d570f4634b4007  artifacts/pcaps/part1-netcat.pcap
+c5c9d6cdfa957d2ea8c70462132f001d2745ec90cf52081c009266bf4d424294  artifacts/pcaps/part1-nmap.pcap
+6796f09213d2c58a43e08e04da00a9cfc5b828097fddfa65363ccf8ceadc5b45  artifacts/pcaps/part2-attacks.pcap

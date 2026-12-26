@@ -1,9 +1,9 @@
 m2vmdk=/tmp/m2/Metasploitable2-Linux/Metasploitable.vmdk
 ### pre-configure the Metasploitable 2 disk offline (interfaces, udev net rules)
-brw-rw---- 1 root disk 43, 0 Dec 26 04:01 /dev/nbd0
-brw-rw---- 1 root disk 43, 1 Dec 26 04:01 /dev/nbd0p1
-brw-rw---- 1 root disk 43, 2 Dec 26 04:01 /dev/nbd0p2
-brw-rw---- 1 root disk 43, 5 Dec 26 04:01 /dev/nbd0p5
+brw-rw---- 1 root disk 43, 0 Dec 26 06:29 /dev/nbd0
+brw-rw---- 1 root disk 43, 1 Dec 26 06:29 /dev/nbd0p1
+brw-rw---- 1 root disk 43, 2 Dec 26 06:29 /dev/nbd0p2
+brw-rw---- 1 root disk 43, 5 Dec 26 06:29 /dev/nbd0p5
 no /etc/passwd on /dev/nbd0p1
   2 logical volume(s) in volume group "metasploitable" now active
 root fs found on /dev/metasploitable/root
@@ -33,16 +33,16 @@ m2 disk configured
 /dev/nbd0 disconnected
 ### create the VMs
 Virtual machine 'Metasploitable2' is created and registered.
-UUID: b2e1e378-aec1-4c2c-9d36-c055ac5c57d1
+UUID: 96b5f914-c7e0-4e57-9c7f-00248fb5fdf2
 Settings file: '/home/runner/VirtualBox VMs/Metasploitable2/Metasploitable2.vbox'
 Warning: --audio is deprecated and will be removed soon. Use --audio-driver instead!
 kaliname=kali-linux-2026.4-virtualbox-amd64
 convert=0
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: b00aa04a-31cf-4bd9-9c1a-88b3c2be87cd
+UUID: dc7db5c6-a960-4bcc-853d-1ed3f00b017d
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable2" {b2e1e378-aec1-4c2c-9d36-c055ac5c57d1}
+"Metasploitable2" {96b5f914-c7e0-4e57-9c7f-00248fb5fdf2}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {b00aa04a-31cf-4bd9-9c1a-88b3c2be87cd}
+"Ubuntu-Sensor" {dc7db5c6-a960-4bcc-853d-1ed3f00b017d}
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       146G   60G   86G  42% /

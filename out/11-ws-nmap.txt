@@ -1,4 +1,4 @@
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 window=2097159
 shot_rc=0
--rw-rw-r-- 1 kali kali 258424 Dec 25 23:30 /tmp/shot-ws-nmap.png
+-rw-rw-r-- 1 kali kali 254730 Dec 26 01:57 /tmp/shot-ws-nmap.png

@@ -1,6 +1,6 @@
-# Nmap 7.991 scan initiated Fri Dec 25 23:24:31 2026 as: /usr/lib/nmap/nmap -sS -sV -O -T4 -Pn -p- -oN /home/kali/cne417/pcaps/part1-nmap-scan.txt -oX /home/kali/cne417/pcaps/part1-nmap-scan.xml 192.168.175.135
+# Nmap 7.991 scan initiated Sat Dec 26 01:52:23 2026 as: /usr/lib/nmap/nmap -sS -sV -O -T4 -Pn -p- -oN /home/kali/cne417/pcaps/part1-nmap-scan.txt -oX /home/kali/cne417/pcaps/part1-nmap-scan.xml 192.168.175.135
 Nmap scan report for 192.168.175.135
-Host is up (0.00093s latency).
+Host is up (0.00094s latency).
 Not shown: 65505 closed tcp ports (reset)
 PORT      STATE SERVICE     VERSION
 21/tcp    open  ftp         vsftpd 2.3.4
@@ -29,17 +29,17 @@ PORT      STATE SERVICE     VERSION
 8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
 8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
 8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
-37768/tcp open  nlockmgr    1-4 (RPC #100021)
-40265/tcp open  status      1 (RPC #100024)
-40706/tcp open  java-rmi    GNU Classpath grmiregistry
-54673/tcp open  mountd      1-3 (RPC #100005)
-MAC Address: 08:00:27:FB:7F:24 (Oracle VirtualBox virtual NIC)
+45161/tcp open  status      1 (RPC #100024)
+46223/tcp open  nlockmgr    1-4 (RPC #100021)
+50104/tcp open  java-rmi    GNU Classpath grmiregistry
+58072/tcp open  mountd      1-3 (RPC #100005)
+MAC Address: 08:00:27:9B:7D:AB (Oracle VirtualBox virtual NIC)
 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
 TCP/IP fingerprint:
-OS:SCAN(V=7.991%E=4%D=12/25%OT=21%CT=1%CU=41098%PV=Y%DS=1%DC=D%G=Y%M=080027
-OS:%TM=6B2F420F%P=x86_64-pc-linux-gnu)SEQ(SP=C2%GCD=1%ISR=D1%TI=Z%CI=Z%TS=7
-OS:)SEQ(SP=CA%GCD=1%ISR=D1%TI=Z%CI=Z%TS=7)SEQ(SP=CC%GCD=1%ISR=D3%TI=Z%CI=Z%
-OS:TS=7)SEQ(SP=CD%GCD=1%ISR=CE%TI=Z%CI=Z%TS=7)SEQ(SP=CE%GCD=1%ISR=D3%TI=Z%C
+OS:SCAN(V=7.991%E=4%D=12/26%OT=21%CT=1%CU=38646%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B2F64B9%P=x86_64-pc-linux-gnu)SEQ(SP=BE%GCD=1%ISR=D3%TI=Z%CI=Z%TS=7
+OS:)SEQ(SP=C3%GCD=1%ISR=C6%TI=Z%CI=Z%TS=7)SEQ(SP=C7%GCD=2%ISR=CE%TI=Z%CI=Z%
+OS:TS=7)SEQ(SP=CB%GCD=1%ISR=CE%TI=Z%CI=Z%TS=7)SEQ(SP=CB%GCD=1%ISR=CF%TI=Z%C
 OS:I=Z%II=I%TS=7)OPS(O1=M5B4ST11NW6%O2=M5B4ST11NW6%O3=M5B4NNT11NW6%O4=M5B4S
 OS:T11NW6%O5=M5B4ST11NW6%O6=M5B4ST11)WIN(W1=16A0%W2=16A0%W3=16A0%W4=16A0%W5
 OS:=16A0%W6=16A0)ECN(R=Y%DF=Y%T=40%W=16D0%O=M5B4NNSNW6%CC=N%Q=)T1(R=Y%DF=Y%
@@ -54,4 +54,4 @@ Network Distance: 1 hop
 Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Fri Dec 25 23:26:55 2026 -- 1 IP address (1 host up) scanned in 144.23 seconds
+# Nmap done at Sat Dec 26 01:54:49 2026 -- 1 IP address (1 host up) scanned in 145.71 seconds

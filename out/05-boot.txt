@@ -8,11 +8,11 @@ VM "Ubuntu-Sensor" has been successfully started.
 [sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
 kali ssh up
-"Metasploitable2" {b2e1e378-aec1-4c2c-9d36-c055ac5c57d1}
+"Metasploitable2" {96b5f914-c7e0-4e57-9c7f-00248fb5fdf2}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {b00aa04a-31cf-4bd9-9c1a-88b3c2be87cd}
+"Ubuntu-Sensor" {dc7db5c6-a960-4bcc-853d-1ed3f00b017d}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
 try 1 ms2=ok kali=ok sensor=ok
--rw-r--r-- 1 runner runner 7567 Dec 26 04:03 artifacts/m2-console.png
--rw-r--r-- 1 runner runner 18648 Dec 26 04:03 artifacts/sensor-console.png
+-rw-r--r-- 1 runner runner 7567 Dec 26 06:31 artifacts/m2-console.png
+-rw-r--r-- 1 runner runner 18713 Dec 26 06:31 artifacts/sensor-console.png

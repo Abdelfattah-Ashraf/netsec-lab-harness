@@ -1,5 +1,5 @@
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 window=2097159
 shot_rc=0
--rw-rw-r-- 1 kali kali 243777 Dec 25 23:35 /tmp/shot-ws-netcat.png
+-rw-rw-r-- 1 kali kali 243207 Dec 26 01:59 /tmp/shot-ws-netcat.png
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
