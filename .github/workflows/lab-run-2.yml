@@ -108,7 +108,7 @@ jobs:
             sudo qemu-nbd -d /dev/nbd0
             echo "### create the VMs"
             VBoxManage createvm --name Metasploitable3 --ostype Ubuntu_64 --register
-            VBoxManage modifyvm Metasploitable3 --memory 2048 --cpus 2 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
+            VBoxManage modifyvm Metasploitable3 --memory 2048 --cpus 1 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
             VBoxManage storagectl Metasploitable3 --name SATA --add sata --controller IntelAhci
             VBoxManage storageattach Metasploitable3 --storagectl SATA --port 0 --device 0 --type hdd --medium "$M2VMDK"
             VBoxManage modifyvm Metasploitable3 --natpf1 'ssh,tcp,,2220,,22'
@@ -213,10 +213,14 @@ jobs:
             echo "### copy helper scripts"
             rput kali scripts/kali-net.sh /tmp/kali-net.sh && echo kali-scp=ok
             rput ms2 scripts/ms3-net.sh /tmp/ms3-net.sh && echo m3-scp=ok
+            rput ms2 scripts/ms3-watch.sh /tmp/ms3-watch.sh && echo m3watch-scp=ok
             echo "### kali static"
             rsh kali "echo kali | sudo -S bash /tmp/kali-net.sh"
             echo "### target static"
             rsh ms2 "echo vagrant | sudo -S bash /tmp/ms3-net.sh"
+            echo "### keep network manager off the lab interface, watchdog the address"
+            rsh ms2 "echo vagrant | sudo -S bash /tmp/ms3-watch.sh"
+            rsh ms2 "ip -brief addr show eth1"
             echo "### sensor addressing"
             rsh sens 'ip -brief addr; echo cne417 | sudo -S cat /etc/netplan/99-labnet.yaml'
             echo "### ping matrix"
