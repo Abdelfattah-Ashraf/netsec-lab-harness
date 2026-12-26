@@ -397,14 +397,14 @@ jobs:
           . scripts/sshx.sh
           sshd_wait_all
           {
-            rput kali scripts/part2-six.rc /tmp/part2.rc && echo rc=ok
+            rput kali scripts/part2-modules.sh /tmp/part2-modules.sh && echo script=ok
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             echo "### engines live"
             rsh sens "echo cne417 | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -12
             echo "### capture started on the sensor"
             rsh sens "echo cne417 | sudo -S bash /tmp/sensor-cap.sh start /tmp/part2-sensor.pcap" 2>&1 | tail -5
             echo "### msfconsole"
-            RSH_TIMEOUT=900 RSH_RETRIES=2 rsh kali "echo kali | sudo -S bash -c 'rm -f /tmp/part2.status; timeout -k 10 780 msfconsole -q -r /tmp/part2.rc </dev/null > /tmp/part2-run.log 2>&1; echo rc=\$? > /tmp/part2.status; pkill -f msfconsole; true'" > out/14-msf-start.txt 2>&1
+            RSH_TIMEOUT=1500 RSH_RETRIES=1 rsh kali "echo kali | sudo -S bash -c 'timeout -k 10 1400 bash /tmp/part2-modules.sh > /tmp/part2-run.log 2>&1; echo rc=\$? > /tmp/part2.status; pkill -f msfconsole; true'" > out/14-msf-start.txt 2>&1
             cat out/14-msf-start.txt
             rsh kali 'cat /tmp/part2.status; cat /tmp/part2-run.log' > out/14-msf.txt 2>&1
             tail -40 out/14-msf.txt
