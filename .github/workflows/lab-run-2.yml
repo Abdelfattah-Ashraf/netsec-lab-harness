@@ -60,8 +60,8 @@ jobs:
         run: |
           set +e
           {
-            curl -fL --retry 3 -o /tmp/m2.zip 'https://downloads.sourceforge.net/project/metasploitable/Metasploitable2/metasploitable-linux-2.0.0.zip'
-            ls -l /tmp/m2.zip; mkdir -p /tmp/m2 && unzip -o -q /tmp/m2.zip -d /tmp/m2; find /tmp/m2 -name '*.vmdk' -o -name '*.vbox' | head
+            curl -fL --retry 3 -o /tmp/m3.box 'https://vagrantcloud.com/rapid7/boxes/metasploitable3-ub1404/versions/0.1.12-weekly/providers/virtualbox.box'
+            ls -l /tmp/m3.box; mkdir -p /tmp/m3 && tar xf /tmp/m3.box -C /tmp/m3; find /tmp/m3 -name '*.vmdk' -o -name '*.ovf' | head
             KALI=$(curl -sSL https://cdimage.kali.org/current/ | grep -oE 'kali-linux-[0-9.]+-virtualbox-amd64\.7z' | sort -u | head -1)
             echo "kali=$KALI"
             curl -fL --retry 3 -o /tmp/kali.7z "https://cdimage.kali.org/current/$KALI"
@@ -74,8 +74,8 @@ jobs:
         run: |
           set +e
           {
-            M2VMDK=$(find /tmp/m2 -name '*.vmdk' | head -1); echo "m2vmdk=$M2VMDK"
-            echo "### pre-configure the Metasploitable 2 disk offline (interfaces, udev net rules)"
+            M2VMDK=$(find /tmp/m3 -name '*.vmdk' | head -1); echo "m3vmdk=$M2VMDK"
+            echo "### pre-configure the Metasploitable 3 disk offline (interfaces, udev net rules)"
             sudo modprobe nbd max_part=8
             sudo qemu-nbd -c /dev/nbd0 "$M2VMDK"; sleep 4
             sudo partprobe /dev/nbd0 2>/dev/null; sleep 2
@@ -107,11 +107,11 @@ jobs:
             fi
             sudo qemu-nbd -d /dev/nbd0
             echo "### create the VMs"
-            VBoxManage createvm --name Metasploitable2 --ostype Ubuntu --register
-            VBoxManage modifyvm Metasploitable2 --memory 1024 --cpus 1 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
-            VBoxManage storagectl Metasploitable2 --name SCSI --add scsi --controller LsiLogic
-            VBoxManage storageattach Metasploitable2 --storagectl SCSI --port 0 --device 0 --type hdd --medium "$M2VMDK"
-            VBoxManage modifyvm Metasploitable2 --natpf1 'ssh,tcp,,2220,,22'
+            VBoxManage createvm --name Metasploitable3 --ostype Ubuntu_64 --register
+            VBoxManage modifyvm Metasploitable3 --memory 2048 --cpus 2 --vram 16 --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 labnet --nictype2 82540EM --nicpromisc2 allow-all --audio none --graphicscontroller vmsvga
+            VBoxManage storagectl Metasploitable3 --name SATA --add sata --controller IntelAhci
+            VBoxManage storageattach Metasploitable3 --storagectl SATA --port 0 --device 0 --type hdd --medium "$M2VMDK"
+            VBoxManage modifyvm Metasploitable3 --natpf1 'ssh,tcp,,2220,,22'
             KVBOX=$(find /tmp/kali -name '*.vbox' | head -1)
             VBoxManage registervm "$KVBOX"
             KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
@@ -174,7 +174,7 @@ jobs:
           set +e
           {
             KALINAME=$(VBoxManage list vms | grep -oE 'kali-linux-[^"]+' | head -1)
-            VBoxManage startvm Metasploitable2 --type headless
+            VBoxManage startvm Metasploitable3 --type headless
             VBoxManage startvm "$KALINAME" --type headless
             VBoxManage startvm 'Ubuntu-Sensor' --type headless
             sleep 90
@@ -185,18 +185,18 @@ jobs:
               if timeout 8 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
             done
             VBoxManage list runningvms
-            VBoxManage showvminfo Metasploitable2 --machinereadable | grep -E 'VMState=|^Forwarding' | head -5
+            VBoxManage showvminfo Metasploitable3 --machinereadable | grep -E 'VMState=|^Forwarding' | head -5
             LEGACY="-oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
             SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6"
             for i in $(seq 1 15); do
-              M=$(timeout 12 sshpass -p msfadmin ssh $SSHO $LEGACY -p 2220 msfadmin@127.0.0.1 'echo ok' 2>/dev/null)
+              M=$(timeout 12 sshpass -p vagrant ssh $SSHO $LEGACY -p 2220 vagrant@127.0.0.1 'echo ok' 2>/dev/null)
               K=$(timeout 12 sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'echo ok' 2>/dev/null)
               U=$(timeout 12 sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'echo ok' 2>/dev/null)
               echo "try $i ms2=$M kali=$K sensor=$U"
               [ "$M" = "ok" ] && [ "$K" = "ok" ] && [ "$U" = "ok" ] && break
               sleep 10
             done
-            VBoxManage controlvm Metasploitable2 screenshotpng artifacts/m2-console.png 2>/dev/null; ls -l artifacts/m2-console.png 2>/dev/null
+            VBoxManage controlvm Metasploitable3 screenshotpng artifacts/m3-console.png 2>/dev/null; ls -l artifacts/m3-console.png 2>/dev/null
             VBoxManage controlvm Ubuntu-Sensor screenshotpng artifacts/sensor-console.png 2>/dev/null; ls -l artifacts/sensor-console.png 2>/dev/null
           } 2>&1 | tee out/05-boot.txt
 
@@ -212,11 +212,11 @@ jobs:
             rsh sens 'ip -brief addr'
             echo "### copy helper scripts"
             rput kali scripts/kali-net.sh /tmp/kali-net.sh && echo kali-scp=ok
-            rput ms2 scripts/ms2-net.sh /tmp/ms2-net.sh && echo ms2-scp=ok
+            rput ms2 scripts/ms3-net.sh /tmp/ms3-net.sh && echo m3-scp=ok
             echo "### kali static"
             rsh kali "echo kali | sudo -S bash /tmp/kali-net.sh"
             echo "### target static"
-            rsh ms2 "echo msfadmin | sudo -S bash /tmp/ms2-net.sh"
+            rsh ms2 "echo vagrant | sudo -S bash /tmp/ms3-net.sh"
             echo "### sensor addressing"
             rsh sens 'ip -brief addr; echo cne417 | sudo -S cat /etc/netplan/99-labnet.yaml'
             echo "### ping matrix"
