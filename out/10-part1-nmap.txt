@@ -2,10 +2,10 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 scp=ok
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 [sudo] password for kali: lab_interface=eth1
-capture_start_utc=2026-12-26T20:52:39Z
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 15:52 -0500
+capture_start_utc=2026-12-26T23:02:15Z
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 18:02 -0500
 Nmap scan report for 192.168.175.135
-Host is up (0.0013s latency).
+Host is up (0.0016s latency).
 Not shown: 65524 filtered tcp ports (no-response)
 PORT     STATE  SERVICE     VERSION
 21/tcp   open   ftp         ProFTPD 1.3.5
@@ -19,37 +19,37 @@ PORT     STATE  SERVICE     VERSION
 6697/tcp open   irc         UnrealIRCd
 8080/tcp open   http        Jetty 8.1.7.v20120910
 8181/tcp closed intermapper
-MAC Address: 08:00:27:EE:CD:1B (Oracle VirtualBox virtual NIC)
+MAC Address: 08:00:27:24:59:82 (Oracle VirtualBox virtual NIC)
 Aggressive OS guesses: Linux 3.2 - 4.14 (95%), Linux 3.8 - 3.16 (95%), Linux 3.10 - 4.11 (92%), Linux 3.13 - 4.4 (92%), Linux 3.13 (91%), OpenWrt Chaos Calmer 15.05 (Linux 3.18) or Designated Driver (Linux 4.1 or 4.4) (91%), Linux 4.10 (91%), Android 5.0 - 6.0.1 (Linux 3.4) (91%), Android 8 - 9 (Linux 3.18 - 4.4) (91%), Linux 3.2 - 3.10 (91%)
 No exact OS matches for host (test conditions non-ideal).
 Network Distance: 1 hop
 Service Info: Hosts: 127.0.1.1, UBUNTU, irc.TestIRC.net; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 101.08 seconds
-scan_end_utc=2026-12-26T20:54:27Z
--rw-r--r-- 1 kali kali 9929711 Dec 26 15:54 /home/kali/cne417/pcaps/part1-nmap.pcap
+Nmap done: 1 IP address (1 host up) scanned in 99.82 seconds
+scan_end_utc=2026-12-26T23:04:01Z
+-rw-r--r-- 1 kali kali 9927611 Dec 26 18:04 /home/kali/cne417/pcaps/part1-nmap.pcap
 File name:           /home/kali/cne417/pcaps/part1-nmap.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
 Number of packets:   131 k
-File size:           9,929 kB
-Data size:           7,821 kB
-Capture duration:    100.587254 seconds
-Earliest packet time: 2026-12-26 15:52:46.378041
-Latest packet time:   2026-12-26 15:54:26.965295
-Data byte rate:      77 kBps
+File size:           9,927 kB
+Data size:           7,819 kB
+Capture duration:    99.407203 seconds
+Earliest packet time: 2026-12-26 18:02:21.942637
+Latest packet time:   2026-12-26 18:04:01.349840
+Data byte rate:      78 kBps
 --- tcpdump
 tcpdump: listening on eth1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
-131777 packets captured
-131777 packets received by filter
+131749 packets captured
+131749 packets received by filter
 0 packets dropped by kernel
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 9712
--rw-r--r-- 1 kali kali 9929711 Dec 26 15:54 part1-nmap.pcap
--rw-r--r-- 1 root root    1707 Dec 26 15:54 part1-nmap-scan.txt
--rw-r--r-- 1 root root    7961 Dec 26 15:54 part1-nmap-scan.xml
+total 9708
+-rw-r--r-- 1 kali kali 9927611 Dec 26 18:04 part1-nmap.pcap
+-rw-r--r-- 1 root root    1706 Dec 26 18:04 part1-nmap-scan.txt
+-rw-r--r-- 1 root root    7959 Dec 26 18:04 part1-nmap-scan.xml

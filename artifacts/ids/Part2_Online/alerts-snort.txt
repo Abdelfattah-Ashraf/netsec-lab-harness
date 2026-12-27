@@ -1,6 +1,12 @@
-12/26-21:15:16.043872  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36789 -> 192.168.175.135:22
-12/26-21:15:29.992645  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:41147 -> 192.168.175.135:80
-12/26-21:15:35.019999  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:43127 -> 192.168.175.135:80
-12/26-21:15:35.202178  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:58568 -> 192.168.175.131:4444
-12/26-21:18:37.964059  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:35365 -> 192.168.175.135:21
-12/26-21:18:38.038365  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38363 -> 192.168.175.135:21
+12/26-23:25:51.943005  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39917 -> 192.168.175.135:22
+12/26-23:26:03.712295  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:46173 -> 192.168.175.135:80
+12/26-23:26:08.743504  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42305 -> 192.168.175.135:80
+12/26-23:26:08.861097  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51093 -> 192.168.175.131:4444
+12/26-23:26:09.193669  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51094 -> 192.168.175.131:4444
+12/26-23:29:33.300189  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34073 -> 192.168.175.135:445
+12/26-23:29:33.518577  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43357 -> 192.168.175.135:445
+12/26-23:29:33.574596  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:42685 -> 192.168.175.135:445
+12/26-23:29:33.655803  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38497 -> 192.168.175.135:445
+12/26-23:29:33.721253  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:35363 -> 192.168.175.135:445
+12/26-23:30:00.386361  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43659 -> 192.168.175.135:21
+12/26-23:30:00.456758  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:45787 -> 192.168.175.135:21

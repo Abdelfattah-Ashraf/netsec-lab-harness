@@ -4,7 +4,7 @@ listener up after 2s
 LISTEN 0      1            0.0.0.0:4444      0.0.0.0:*
 --- what the listener received
 listening on [any] 4444 ...
-connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 58553
+connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 51075
 /bin/sh: 0: can't access tty; job control turned off
 $ uid=900(vagrant) gid=900(vagrant) groups=900(vagrant),27(sudo)
 $ ubuntu
@@ -15,10 +15,10 @@ File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   36
-File size:           3,601 bytes
-Data size:           3,001 bytes
-Capture duration:    26.292632 seconds
-Earliest packet time: 2026-12-26 15:57:03.187734
-Latest packet time:   2026-12-26 15:57:29.480366
-Data byte rate:      114 bytes/s
+Number of packets:   34
+File size:           3,048 bytes
+Data size:           2,480 bytes
+Capture duration:    26.364509 seconds
+Earliest packet time: 2026-12-26 18:04:54.388002
+Latest packet time:   2026-12-26 18:05:20.752511
+Data byte rate:      94 bytes/s

@@ -1,5 +1,5 @@
 listening on [any] 4444 ...
-connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 58553
+connect to [192.168.175.131] from (UNKNOWN) [192.168.175.135] 51075
 /bin/sh: 0: can't access tty; job control turned off
 $ uid=900(vagrant) gid=900(vagrant) groups=900(vagrant),27(sudo)
 $ ubuntu

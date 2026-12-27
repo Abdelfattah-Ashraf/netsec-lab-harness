@@ -1,64 +1,78 @@
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 --- files in /tmp/ids
-total 144
--rw-r--r-- 1 root root   942 Dec 26 21:18 alert
--rw-r--r-- 1 root root   459 Dec 26 21:20 analyzer.log
--rw-r--r-- 1 root root   321 Dec 26 21:20 capture_loss.log
--rw-r--r-- 1 root root  1752 Dec 26 21:20 conn.log
--rw-r--r-- 1 root root 16248 Dec 26 21:20 eve.json
--rw-r--r-- 1 root root  1122 Dec 26 21:18 fast.log
--rw-r--r-- 1 root root  1187 Dec 26 21:20 files.log
--rw-r--r-- 1 root root   899 Dec 26 21:20 ftp.log
--rw-r--r-- 1 root root  1648 Dec 26 21:20 http.log
--rw-r--r-- 1 root root   602 Dec 26 21:20 irc.log
--rw-r--r-- 1 root root   241 Dec 26 21:20 known_hosts.log
--rw-r--r-- 1 root root   557 Dec 26 21:20 known_services.log
--rw-r--r-- 1 root root 35783 Dec 26 21:20 loaded_scripts.log
--rw-r--r-- 1 root root   780 Dec 26 21:20 notice.log
--rw-r--r-- 1 root root   278 Dec 26 21:20 packet_filter.log
--rw-r--r-- 1 root root   396 Dec 26 21:20 reporter.log
--rw-r--r-- 1 root root     0 Dec 26 21:10 snort-console.log
--rw------- 1 root root   564 Dec 26 21:18 snort.log.1798319447
--rw-r--r-- 1 root root     5 Dec 26 21:10 snort.pid
--rw-r--r-- 1 root root  1050 Dec 26 21:20 software.log
--rw-r--r-- 1 root root   924 Dec 26 21:20 ssh.log
--rw-r--r-- 1 root root   920 Dec 26 21:20 stats.log
--rw-r--r-- 1 root root  2406 Dec 26 21:20 suricata-console.log
--rw-r--r-- 1 root root     5 Dec 26 21:10 suricata.pid
--rw-r--r-- 1 root root   168 Dec 26 21:20 zeek-console.log
--rw-r--r-- 1 root root     5 Dec 26 21:10 zeek.pid
---- snort alerts: 6 lines
-12/26-21:15:16.043872  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:36789 -> 192.168.175.135:22
-12/26-21:15:29.992645  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:41147 -> 192.168.175.135:80
-12/26-21:15:35.019999  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:43127 -> 192.168.175.135:80
-12/26-21:15:35.202178  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:58568 -> 192.168.175.131:4444
-12/26-21:18:37.964059  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:35365 -> 192.168.175.135:21
-12/26-21:18:38.038365  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38363 -> 192.168.175.135:21
---- suricata fast.log: 6 lines
-12/26/2026-21:15:16.043872  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:36789 -> 192.168.175.135:22
-12/26/2026-21:15:29.992645  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:41147 -> 192.168.175.135:80
-12/26/2026-21:15:35.019999  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43127 -> 192.168.175.135:80
-12/26/2026-21:15:35.202178  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:58568 -> 192.168.175.131:4444
-12/26/2026-21:18:37.964059  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:35365 -> 192.168.175.135:21
-12/26/2026-21:18:38.038365  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38363 -> 192.168.175.135:21
+total 160
+-rw-r--r-- 1 root root  1840 Dec 26 23:30 alert
+-rw-r--r-- 1 root root   460 Dec 26 23:31 analyzer.log
+-rw-r--r-- 1 root root   321 Dec 26 23:31 capture_loss.log
+-rw-r--r-- 1 root root  2512 Dec 26 23:31 conn.log
+-rw-r--r-- 1 root root   418 Dec 26 23:31 dce_rpc.log
+-rw-r--r-- 1 root root 23209 Dec 26 23:31 eve.json
+-rw-r--r-- 1 root root  2200 Dec 26 23:30 fast.log
+-rw-r--r-- 1 root root  1189 Dec 26 23:31 files.log
+-rw-r--r-- 1 root root   899 Dec 26 23:31 ftp.log
+-rw-r--r-- 1 root root  1722 Dec 26 23:31 http.log
+-rw-r--r-- 1 root root   241 Dec 26 23:31 known_hosts.log
+-rw-r--r-- 1 root root   702 Dec 26 23:31 known_services.log
+-rw-r--r-- 1 root root 35783 Dec 26 23:31 loaded_scripts.log
+-rw-r--r-- 1 root root   780 Dec 26 23:31 notice.log
+-rw-r--r-- 1 root root   950 Dec 26 23:31 ntlm.log
+-rw-r--r-- 1 root root   278 Dec 26 23:31 packet_filter.log
+-rw-r--r-- 1 root root   396 Dec 26 23:31 reporter.log
+-rw-r--r-- 1 root root   991 Dec 26 23:31 smb_mapping.log
+-rw-r--r-- 1 root root     0 Dec 26 23:19 snort-console.log
+-rw------- 1 root root  1104 Dec 26 23:30 snort.log.1798327176
+-rw-r--r-- 1 root root     5 Dec 26 23:19 snort.pid
+-rw-r--r-- 1 root root  1086 Dec 26 23:31 software.log
+-rw-r--r-- 1 root root   924 Dec 26 23:31 ssh.log
+-rw-r--r-- 1 root root   931 Dec 26 23:31 stats.log
+-rw-r--r-- 1 root root  2406 Dec 26 23:31 suricata-console.log
+-rw-r--r-- 1 root root     5 Dec 26 23:19 suricata.pid
+-rw-r--r-- 1 root root   168 Dec 26 23:31 zeek-console.log
+-rw-r--r-- 1 root root     5 Dec 26 23:19 zeek.pid
+--- snort alerts: 12 lines
+12/26-23:25:51.943005  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Priority: 0] {TCP} 192.168.175.131:39917 -> 192.168.175.135:22
+12/26-23:26:03.712295  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:46173 -> 192.168.175.135:80
+12/26-23:26:08.743504  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Priority: 0] {TCP} 192.168.175.131:42305 -> 192.168.175.135:80
+12/26-23:26:08.861097  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51093 -> 192.168.175.131:4444
+12/26-23:26:09.193669  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Priority: 0] {TCP} 192.168.175.135:51094 -> 192.168.175.131:4444
+12/26-23:29:33.300189  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:34073 -> 192.168.175.135:445
+12/26-23:29:33.518577  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43357 -> 192.168.175.135:445
+12/26-23:29:33.574596  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:42685 -> 192.168.175.135:445
+12/26-23:29:33.655803  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:38497 -> 192.168.175.135:445
+12/26-23:29:33.721253  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Priority: 0] {TCP} 192.168.175.131:35363 -> 192.168.175.135:445
+12/26-23:30:00.386361  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:43659 -> 192.168.175.135:21
+12/26-23:30:00.456758  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Priority: 0] {TCP} 192.168.175.131:45787 -> 192.168.175.135:21
+--- suricata fast.log: 12 lines
+12/26/2026-23:25:51.943005  [**] [1:1000005:1] CNE417 SSH connection attempt to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:39917 -> 192.168.175.135:22
+12/26/2026-23:26:03.712295  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:46173 -> 192.168.175.135:80
+12/26/2026-23:26:08.743504  [**] [1:1000013:1] CNE417 HTTP connection to lab web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:42305 -> 192.168.175.135:80
+12/26/2026-23:26:08.861097  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:51093 -> 192.168.175.131:4444
+12/26/2026-23:26:09.193669  [**] [1:1000003:1] CNE417 Connection to TCP/4444 (possible reverse shell / C2) [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.135:51094 -> 192.168.175.131:4444
+12/26/2026-23:29:33.300189  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:34073 -> 192.168.175.135:445
+12/26/2026-23:29:33.518577  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43357 -> 192.168.175.135:445
+12/26/2026-23:29:33.574596  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:42685 -> 192.168.175.135:445
+12/26/2026-23:29:33.655803  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:38497 -> 192.168.175.135:445
+12/26/2026-23:29:33.721253  [**] [1:1000006:1] CNE417 SMB session to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:35363 -> 192.168.175.135:445
+12/26/2026-23:30:00.386361  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:43659 -> 192.168.175.135:21
+12/26/2026-23:30:00.456758  [**] [1:1000016:1] CNE417 FTP control connection to lab target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.175.131:45787 -> 192.168.175.135:21
 --- zeek logs
 /tmp/ids/analyzer.log
 /tmp/ids/capture_loss.log
 /tmp/ids/conn.log
+/tmp/ids/dce_rpc.log
 /tmp/ids/fast.log
 /tmp/ids/files.log
 /tmp/ids/ftp.log
 /tmp/ids/http.log
-/tmp/ids/irc.log
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
 /tmp/ids/notice.log
+/tmp/ids/ntlm.log
 /tmp/ids/packet_filter.log
 /tmp/ids/reporter.log
+/tmp/ids/smb_mapping.log
 /tmp/ids/snort-console.log
 /tmp/ids/software.log
 /tmp/ids/ssh.log
 /tmp/ids/stats.log
-/tmp/ids/suricata-console.log
-/tmp/ids/zeek-console.log

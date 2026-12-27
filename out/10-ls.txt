@@ -1,5 +1,5 @@
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 9712
--rw-r--r-- 1 kali kali 9929711 Dec 26 15:54 part1-nmap.pcap
--rw-r--r-- 1 root root    1707 Dec 26 15:54 part1-nmap-scan.txt
--rw-r--r-- 1 root root    7961 Dec 26 15:54 part1-nmap-scan.xml
+total 9708
+-rw-r--r-- 1 kali kali 9927611 Dec 26 18:04 part1-nmap.pcap
+-rw-r--r-- 1 root root    1706 Dec 26 18:04 part1-nmap-scan.txt
+-rw-r--r-- 1 root root    7959 Dec 26 18:04 part1-nmap-scan.xml
